@@ -8,6 +8,7 @@ dependencies = [
     "numpy>=1.26",
     "networkx>=3.2",
     "scikit-learn>=1.4",
+    "scipy>=1.12",
     "pyyaml>=6.0",
     "matplotlib>=3.8",
 ]
@@ -24,6 +25,7 @@ packages = [
     "experiments",
     "experiments.exp1_link_prediction",
     "experiments.exp2_corruption_detection",
+    "experiments.exp2_corruption_detection.diagnostics",
     "experiments.generalization",
     "scripts",
 ]

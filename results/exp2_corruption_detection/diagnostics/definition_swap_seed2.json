@@ -1,0 +1,1222 @@
+{
+  "seed": 2,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split": {
+      "train_frac": 0.7,
+      "val_frac": 0.15
+    },
+    "corruption": {
+      "train_levels": [
+        "single_swap",
+        "multi_swap",
+        "neighbor_swap",
+        "definition_swap",
+        "structural_hard"
+      ],
+      "eval_levels": [
+        "single_swap",
+        "multi_swap",
+        "neighbor_swap",
+        "definition_swap",
+        "structural_hard"
+      ]
+    },
+    "model": {
+      "dim": 32,
+      "dropout": 0.3,
+      "lr": 0.02,
+      "weight_decay": 0.0005,
+      "max_epochs": 300,
+      "patience": 40
+    },
+    "paths": {
+      "results_dir": "results/exp2_corruption_detection",
+      "checkpoints_dir": "results/checkpoints/exp2_corruption_detection",
+      "splits_dir": "data/processed/splits"
+    },
+    "diagnostics": {
+      "results_dir": "results/exp2_corruption_detection/diagnostics"
+    }
+  },
+  "git_commit": "03a495b169f2b3107e0060abac5da0f52870caf2",
+  "timestamp_utc": "2026-08-11T03:00:00.051841+00:00",
+  "diagnostic": "definition_swap_read_only",
+  "checkpoint": "results/checkpoints/exp2_corruption_detection/corruption_seed2.pt",
+  "split": "data/processed/splits/exp2_seed2.json",
+  "n_test_examples": 407,
+  "reference_statistics_scope": "train split only",
+  "reconstruction_verified_against_saved_auc": true,
+  "comparisons": {
+    "length": {
+      "own": {
+        "mean": 7.3071253071253075,
+        "median": 7.0,
+        "std": 1.96942809431981,
+        "min": 2.0,
+        "max": 14.0,
+        "n": 407
+      },
+      "borrowed": {
+        "mean": 7.179361179361179,
+        "median": 7.0,
+        "std": 2.0352583968099336,
+        "min": 2.0,
+        "max": 16.0,
+        "n": 407
+      },
+      "borrowed_minus_own": {
+        "mean": -0.12776412776412777,
+        "median": 0.0,
+        "std": 2.9614045846350443,
+        "min": -9.0,
+        "max": 10.0,
+        "n": 407
+      }
+    },
+    "embedding_norm": {
+      "own": {
+        "mean": 0.12823459122522166,
+        "median": 0.11858713626861572,
+        "std": 0.05124293156258206,
+        "min": 0.028156593441963196,
+        "max": 0.43973082304000854,
+        "n": 407
+      },
+      "borrowed": {
+        "mean": 0.13242323590437963,
+        "median": 0.1278110146522522,
+        "std": 0.05176577553430788,
+        "min": 0.02621021494269371,
+        "max": 0.36147740483283997,
+        "n": 407
+      },
+      "borrowed_minus_own": {
+        "mean": 0.004188644679157974,
+        "median": 0.004588007926940918,
+        "std": 0.07271904274800857,
+        "min": -0.25159333646297455,
+        "max": 0.259149432182312,
+        "n": 407
+      }
+    },
+    "centroid_cosine_distance": {
+      "own": {
+        "mean": 0.22543858036240771,
+        "median": 0.14255633722021066,
+        "std": 0.2469753384613212,
+        "min": 0.009371644131091594,
+        "max": 1.746344954392184,
+        "n": 407
+      },
+      "borrowed": {
+        "mean": 0.17254959270455492,
+        "median": 0.12893631783305082,
+        "std": 0.18780876403836796,
+        "min": 0.006452583199312523,
+        "max": 1.4841057345806479,
+        "n": 407
+      },
+      "borrowed_minus_own": {
+        "mean": -0.052888987657852764,
+        "median": -0.025721004504206668,
+        "std": 0.3083497855057698,
+        "min": -1.4870962830191239,
+        "max": 1.2807303459284638,
+        "n": 407
+      }
+    },
+    "centroid_l2_distance": {
+      "own": {
+        "mean": 0.0833701977258054,
+        "median": 0.07530988065963921,
+        "std": 0.043999908978563096,
+        "min": 0.017184234980069664,
+        "max": 0.3751790876190258,
+        "n": 407
+      },
+      "borrowed": {
+        "mean": 0.07766788818671017,
+        "median": 0.07082831604679808,
+        "std": 0.04191217249735167,
+        "min": 0.02006555587478229,
+        "max": 0.3040203235846835,
+        "n": 407
+      },
+      "borrowed_minus_own": {
+        "mean": -0.005702309539095223,
+        "median": -0.0060850277436744205,
+        "std": 0.06193852085450854,
+        "min": -0.27553520490595707,
+        "max": 0.21474671416328095,
+        "n": 407
+      }
+    },
+    "mean_token_frequency": {
+      "own": {
+        "mean": 346.58090401954047,
+        "median": 368.2,
+        "std": 121.85459118879841,
+        "min": 3.0,
+        "max": 609.3333333333334,
+        "n": 407
+      },
+      "borrowed": {
+        "mean": 341.525050420505,
+        "median": 359.625,
+        "std": 123.9212860022607,
+        "min": 6.0,
+        "max": 613.0,
+        "n": 407
+      },
+      "borrowed_minus_own": {
+        "mean": -5.055853599035419,
+        "median": -11.0,
+        "std": 173.10603961361272,
+        "min": -486.6666666666667,
+        "max": 595.3333333333334,
+        "n": 407
+      }
+    },
+    "median_token_frequency": {
+      "own": {
+        "mean": 57.746928746928745,
+        "median": 23.0,
+        "std": 87.97358931439214,
+        "min": 1.0,
+        "max": 490.0,
+        "n": 407
+      },
+      "borrowed": {
+        "mean": 49.8980343980344,
+        "median": 23.0,
+        "std": 77.41832532981782,
+        "min": 1.0,
+        "max": 388.0,
+        "n": 407
+      },
+      "borrowed_minus_own": {
+        "mean": -7.848894348894349,
+        "median": -0.5,
+        "std": 109.02416675271577,
+        "min": -396.0,
+        "max": 362.5,
+        "n": 407
+      }
+    }
+  },
+  "score_delta_own_minus_borrowed": {
+    "mean": -0.0072176298469817605,
+    "median": -0.011665984988212585,
+    "std": 0.06071726706169843,
+    "min": -0.19381752610206604,
+    "max": 0.16817882657051086,
+    "n": 407
+  },
+  "score_delta_fraction_positive": 0.43734643734643736,
+  "correlations_with_score_delta": {
+    "length": {
+      "pearson_r": 0.11717720300883952,
+      "pearson_p": 0.018037736619800213,
+      "spearman_r": 0.12466921755062094,
+      "spearman_p": 0.01182920154507457,
+      "n": 407
+    },
+    "embedding_norm": {
+      "pearson_r": -0.844032126494976,
+      "pearson_p": 1.199200004187338e-111,
+      "spearman_r": -0.7850103270995765,
+      "spearman_p": 2.980021027980746e-86,
+      "n": 407
+    },
+    "centroid_cosine_distance": {
+      "pearson_r": 0.4428227600651771,
+      "pearson_p": 5.645868521514171e-21,
+      "spearman_r": 0.4236223592207365,
+      "spearman_p": 3.731261987554653e-19,
+      "n": 407
+    },
+    "centroid_l2_distance": {
+      "pearson_r": -0.30946154882835003,
+      "pearson_p": 1.7563515289939616e-10,
+      "spearman_r": -0.10866379933317052,
+      "spearman_p": 0.028382276216633952,
+      "n": 407
+    },
+    "mean_token_frequency": {
+      "pearson_r": 0.0748038233780666,
+      "pearson_p": 0.1319182493842283,
+      "spearman_r": 0.058519257185651756,
+      "spearman_p": 0.23881243494627585,
+      "n": 407
+    },
+    "median_token_frequency": {
+      "pearson_r": -0.20144908566144004,
+      "pearson_p": 4.246796506389929e-05,
+      "spearman_r": -0.30529412565040775,
+      "spearman_p": 3.1553217012016137e-10,
+      "n": 407
+    }
+  },
+  "corruption_detector": {
+    "roc_auc": 0.44648020815096984,
+    "pr_auc": 0.47840663563262076,
+    "n_pos": 407,
+    "n_neg": 407
+  },
+  "scalar_feature_baseline": {
+    "roc_auc": 0.5400545732241064,
+    "pr_auc": 0.5595511671947051,
+    "n_pos": 407,
+    "n_neg": 407
+  },
+  "scalar_feature_baseline_standardized_coefficients": {
+    "length": 0.015281054159510534,
+    "embedding_norm": 0.08910178489888457,
+    "centroid_cosine_distance": 0.10624632430606894,
+    "centroid_l2_distance": -0.12053366352909699,
+    "mean_token_frequency": -0.01165068236414104,
+    "median_token_frequency": 0.0063696634327936085
+  },
+  "sample_before_after_pooling": [
+    {
+      "word": "assist",
+      "own": {
+        "tokens": [
+          "to",
+          "help",
+          "or",
+          "give",
+          "support",
+          "to",
+          "an",
+          "action",
+          "or",
+          "process"
+        ],
+        "token_embedding_norms": [
+          0.1797361522912979,
+          0.03917442262172699,
+          0.5147095322608948,
+          0.09443583339452744,
+          0.1171995997428894,
+          0.1797361522912979,
+          0.09821365773677826,
+          0.46038973331451416,
+          0.5147095322608948,
+          0.501017689704895
+        ],
+        "token_train_frequencies": [
+          471,
+          2,
+          1818,
+          11,
+          8,
+          471,
+          133,
+          50,
+          1818,
+          44
+        ],
+        "after_mean_pool": {
+          "length": 10.0,
+          "embedding_norm": 0.1488703042268753,
+          "centroid_cosine_distance": 0.036930077994859145,
+          "centroid_l2_distance": 0.047978790667850824,
+          "mean_token_frequency": 482.6,
+          "median_token_frequency": 91.5
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "setting",
+          "something",
+          "free",
+          "or",
+          "letting",
+          "it",
+          "go"
+        ],
+        "token_embedding_norms": [
+          0.03647932782769203,
+          1.299870491027832,
+          0.0682934820652008,
+          0.5147095322608948,
+          0.058300770819187164,
+          0.08958113938570023,
+          0.12265373021364212
+        ],
+        "token_train_frequencies": [
+          3,
+          360,
+          13,
+          1818,
+          1,
+          7,
+          3
+        ],
+        "after_mean_pool": {
+          "length": 7.0,
+          "embedding_norm": 0.14097191393375397,
+          "centroid_cosine_distance": 0.17531387230525164,
+          "centroid_l2_distance": 0.07973589656099364,
+          "mean_token_frequency": 315.0,
+          "median_token_frequency": 7.0
+        }
+      },
+      "own_probability": 0.19099099934101105,
+      "borrowed_probability": 0.214480459690094,
+      "score_delta": -0.023489460349082947
+    },
+    {
+      "word": "carry",
+      "own": {
+        "tokens": [
+          "to",
+          "move",
+          "or",
+          "support",
+          "something",
+          "from",
+          "one",
+          "point",
+          "to",
+          "another"
+        ],
+        "token_embedding_norms": [
+          0.1797361522912979,
+          0.07820754498243332,
+          0.5147095322608948,
+          0.1171995997428894,
+          1.299870491027832,
+          0.39867109060287476,
+          0.2056889683008194,
+          0.13981252908706665,
+          0.1797361522912979,
+          0.32660749554634094
+        ],
+        "token_train_frequencies": [
+          471,
+          12,
+          1818,
+          8,
+          360,
+          103,
+          43,
+          23,
+          471,
+          42
+        ],
+        "after_mean_pool": {
+          "length": 10.0,
+          "embedding_norm": 0.22264307737350464,
+          "centroid_cosine_distance": 0.13575332119458317,
+          "centroid_l2_distance": 0.13502714075522693,
+          "mean_token_frequency": 335.1,
+          "median_token_frequency": 73.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "the",
+          "principle",
+          "of",
+          "fairness",
+          "and",
+          "moral",
+          "rightness"
+        ],
+        "token_embedding_norms": [
+          0.19186078011989594,
+          0.04266432300209999,
+          0.21579572558403015,
+          0.08788208663463593,
+          0.09530536085367203,
+          0.02995271235704422,
+          0.062095195055007935
+        ],
+        "token_train_frequencies": [
+          416,
+          3,
+          490,
+          0,
+          121,
+          2,
+          0
+        ],
+        "after_mean_pool": {
+          "length": 7.0,
+          "embedding_norm": 0.0686224102973938,
+          "centroid_cosine_distance": 1.415122873169933,
+          "centroid_l2_distance": 0.15831999764533053,
+          "mean_token_frequency": 147.42857142857142,
+          "median_token_frequency": 3.0
+        }
+      },
+      "own_probability": 0.26786890625953674,
+      "borrowed_probability": 0.1087842583656311,
+      "score_delta": 0.15908464789390564
+    },
+    {
+      "word": "clarify",
+      "own": {
+        "tokens": [
+          "to",
+          "make",
+          "something",
+          "clear",
+          "or",
+          "easier",
+          "to",
+          "understand"
+        ],
+        "token_embedding_norms": [
+          0.1797361522912979,
+          0.1741703450679779,
+          1.299870491027832,
+          0.03091256693005562,
+          0.5147095322608948,
+          0.05411157011985779,
+          0.1797361522912979,
+          0.031799811869859695
+        ],
+        "token_train_frequencies": [
+          471,
+          14,
+          360,
+          5,
+          1818,
+          2,
+          471,
+          4
+        ],
+        "after_mean_pool": {
+          "length": 8.0,
+          "embedding_norm": 0.14656947553157806,
+          "centroid_cosine_distance": 0.13058046247432786,
+          "centroid_l2_distance": 0.07316292471236821,
+          "mean_token_frequency": 393.125,
+          "median_token_frequency": 187.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "to",
+          "combine",
+          "or",
+          "unite",
+          "into",
+          "one",
+          "whole"
+        ],
+        "token_embedding_norms": [
+          0.1797361522912979,
+          0.05229952186346054,
+          0.5147095322608948,
+          0.022379085421562195,
+          0.1607225090265274,
+          0.2056889683008194,
+          0.3772867023944855
+        ],
+        "token_train_frequencies": [
+          471,
+          1,
+          1818,
+          1,
+          43,
+          43,
+          33
+        ],
+        "after_mean_pool": {
+          "length": 7.0,
+          "embedding_norm": 0.10859104245901108,
+          "centroid_cosine_distance": 0.02780895318660903,
+          "centroid_l2_distance": 0.027882720475133314,
+          "mean_token_frequency": 344.2857142857143,
+          "median_token_frequency": 43.0
+        }
+      },
+      "own_probability": 0.21344763040542603,
+      "borrowed_probability": 0.17559926211833954,
+      "score_delta": 0.03784836828708649
+    },
+    {
+      "word": "conducting",
+      "own": {
+        "tokens": [
+          "directing",
+          "or",
+          "managing",
+          "the",
+          "movement",
+          "or",
+          "behavior",
+          "of",
+          "something"
+        ],
+        "token_embedding_norms": [
+          0.10464878380298615,
+          0.5147095322608948,
+          0.06152355298399925,
+          0.19186078011989594,
+          0.3663195073604584,
+          0.5147095322608948,
+          0.12288787215948105,
+          0.21579572558403015,
+          1.299870491027832
+        ],
+        "token_train_frequencies": [
+          5,
+          1818,
+          2,
+          416,
+          22,
+          1818,
+          8,
+          490,
+          360
+        ],
+        "after_mean_pool": {
+          "length": 9.0,
+          "embedding_norm": 0.15897589921951294,
+          "centroid_cosine_distance": 0.016562143822512865,
+          "centroid_l2_distance": 0.048762114928688226,
+          "mean_token_frequency": 548.7777777777778,
+          "median_token_frequency": 360.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "stood",
+          "for",
+          "or",
+          "symbolized",
+          "something",
+          "else"
+        ],
+        "token_embedding_norms": [
+          0.06799617409706116,
+          0.08067524433135986,
+          0.5147095322608948,
+          0.05517338961362839,
+          1.299870491027832,
+          0.17561283707618713
+        ],
+        "token_train_frequencies": [
+          1,
+          85,
+          1818,
+          1,
+          360,
+          20
+        ],
+        "after_mean_pool": {
+          "length": 6.0,
+          "embedding_norm": 0.14204885065555573,
+          "centroid_cosine_distance": 0.15503909773053415,
+          "centroid_l2_distance": 0.07603177010609923,
+          "mean_token_frequency": 380.8333333333333,
+          "median_token_frequency": 52.5
+        }
+      },
+      "own_probability": 0.21176861226558685,
+      "borrowed_probability": 0.21282941102981567,
+      "score_delta": -0.0010607987642288208
+    },
+    {
+      "word": "depending",
+      "own": {
+        "tokens": [
+          "relying",
+          "on",
+          "or",
+          "being",
+          "influenced",
+          "by",
+          "something",
+          "else"
+        ],
+        "token_embedding_norms": [
+          0.042197007685899734,
+          0.09395066648721695,
+          0.5147095322608948,
+          0.46763619780540466,
+          0.08214783668518066,
+          0.05269700288772583,
+          1.299870491027832,
+          0.17561283707618713
+        ],
+        "token_train_frequencies": [
+          1,
+          32,
+          1818,
+          50,
+          2,
+          66,
+          360,
+          20
+        ],
+        "after_mean_pool": {
+          "length": 8.0,
+          "embedding_norm": 0.18532723188400269,
+          "centroid_cosine_distance": 0.14255633722021066,
+          "centroid_l2_distance": 0.10416536359896962,
+          "mean_token_frequency": 293.625,
+          "median_token_frequency": 41.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "supplying",
+          "or",
+          "making",
+          "available"
+        ],
+        "token_embedding_norms": [
+          0.04399719834327698,
+          0.5147095322608948,
+          0.19478870928287506,
+          0.12684451043605804
+        ],
+        "token_train_frequencies": [
+          2,
+          1818,
+          16,
+          8
+        ],
+        "after_mean_pool": {
+          "length": 4.0,
+          "embedding_norm": 0.13901425898075104,
+          "centroid_cosine_distance": 0.14253358002237682,
+          "centroid_l2_distance": 0.07156207492756826,
+          "mean_token_frequency": 461.0,
+          "median_token_frequency": 12.0
+        }
+      },
+      "own_probability": 0.2459753006696701,
+      "borrowed_probability": 0.16768759489059448,
+      "score_delta": 0.07828770577907562
+    },
+    {
+      "word": "entry",
+      "own": {
+        "tokens": [
+          "the",
+          "act",
+          "of",
+          "going",
+          "in",
+          "or",
+          "being",
+          "admitted"
+        ],
+        "token_embedding_norms": [
+          0.19186078011989594,
+          0.4931166172027588,
+          0.21579572558403015,
+          0.1432635635137558,
+          0.12346307933330536,
+          0.5147095322608948,
+          0.46763619780540466,
+          0.09810465574264526
+        ],
+        "token_train_frequencies": [
+          416,
+          70,
+          490,
+          1,
+          270,
+          1818,
+          50,
+          0
+        ],
+        "after_mean_pool": {
+          "length": 8.0,
+          "embedding_norm": 0.1017707958817482,
+          "centroid_cosine_distance": 0.09871278793382487,
+          "centroid_l2_distance": 0.05082257828261372,
+          "mean_token_frequency": 389.375,
+          "median_token_frequency": 170.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "serving",
+          "to",
+          "describe",
+          "or",
+          "give",
+          "details",
+          "about",
+          "something"
+        ],
+        "token_embedding_norms": [
+          0.0272747203707695,
+          0.1797361522912979,
+          0.0595003217458725,
+          0.5147095322608948,
+          0.09443583339452744,
+          0.042785100638866425,
+          0.0639571025967598,
+          1.299870491027832
+        ],
+        "token_train_frequencies": [
+          3,
+          471,
+          2,
+          1818,
+          11,
+          3,
+          16,
+          360
+        ],
+        "after_mean_pool": {
+          "length": 8.0,
+          "embedding_norm": 0.1474006026983261,
+          "centroid_cosine_distance": 0.12793256918062446,
+          "centroid_l2_distance": 0.07305279685179383,
+          "mean_token_frequency": 335.5,
+          "median_token_frequency": 13.5
+        }
+      },
+      "own_probability": 0.16544277966022491,
+      "borrowed_probability": 0.2197643220424652,
+      "score_delta": -0.054321542382240295
+    },
+    {
+      "word": "existence",
+      "own": {
+        "tokens": [
+          "the",
+          "state",
+          "of",
+          "being",
+          "real",
+          "or",
+          "present"
+        ],
+        "token_embedding_norms": [
+          0.19186078011989594,
+          0.41166186332702637,
+          0.21579572558403015,
+          0.46763619780540466,
+          0.05189000815153122,
+          0.5147095322608948,
+          0.14905962347984314
+        ],
+        "token_train_frequencies": [
+          416,
+          61,
+          490,
+          50,
+          7,
+          1818,
+          15
+        ],
+        "after_mean_pool": {
+          "length": 7.0,
+          "embedding_norm": 0.1423332542181015,
+          "centroid_cosine_distance": 0.03368388359335195,
+          "centroid_l2_distance": 0.04199363184165939,
+          "mean_token_frequency": 408.14285714285717,
+          "median_token_frequency": 61.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "accepted",
+          "taken",
+          "in",
+          "or",
+          "obtained",
+          "from",
+          "another",
+          "source"
+        ],
+        "token_embedding_norms": [
+          0.05380980670452118,
+          0.04872490465641022,
+          0.12346307933330536,
+          0.5147095322608948,
+          0.1075243428349495,
+          0.39867109060287476,
+          0.32660749554634094,
+          0.03974203020334244
+        ],
+        "token_train_frequencies": [
+          7,
+          7,
+          270,
+          1818,
+          7,
+          103,
+          42,
+          7
+        ],
+        "after_mean_pool": {
+          "length": 8.0,
+          "embedding_norm": 0.12879996001720428,
+          "centroid_cosine_distance": 0.02657328056080821,
+          "centroid_l2_distance": 0.030660404997803262,
+          "mean_token_frequency": 282.625,
+          "median_token_frequency": 24.5
+        }
+      },
+      "own_probability": 0.20089441537857056,
+      "borrowed_probability": 0.2079315036535263,
+      "score_delta": -0.0070370882749557495
+    },
+    {
+      "word": "fulfilling",
+      "own": {
+        "tokens": [
+          "satisfying",
+          "or",
+          "meeting",
+          "a",
+          "required",
+          "condition",
+          "or",
+          "purpose"
+        ],
+        "token_embedding_norms": [
+          0.10900641977787018,
+          0.5147095322608948,
+          0.04671485349535942,
+          0.20785561203956604,
+          0.1762203425168991,
+          0.09471755474805832,
+          0.5147095322608948,
+          0.2641299068927765
+        ],
+        "token_train_frequencies": [
+          0,
+          1818,
+          3,
+          520,
+          13,
+          17,
+          1818,
+          17
+        ],
+        "after_mean_pool": {
+          "length": 8.0,
+          "embedding_norm": 0.14570283889770508,
+          "centroid_cosine_distance": 0.14564354039288407,
+          "centroid_l2_distance": 0.07608828286039683,
+          "mean_token_frequency": 525.75,
+          "median_token_frequency": 17.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "moved",
+          "or",
+          "passed",
+          "from",
+          "one",
+          "place",
+          "to",
+          "another"
+        ],
+        "token_embedding_norms": [
+          0.06947904825210571,
+          0.5147095322608948,
+          0.09518486261367798,
+          0.39867109060287476,
+          0.2056889683008194,
+          0.24099689722061157,
+          0.1797361522912979,
+          0.32660749554634094
+        ],
+        "token_train_frequencies": [
+          8,
+          1818,
+          0,
+          103,
+          43,
+          33,
+          471,
+          42
+        ],
+        "after_mean_pool": {
+          "length": 8.0,
+          "embedding_norm": 0.14119985699653625,
+          "centroid_cosine_distance": 0.017119630520555096,
+          "centroid_l2_distance": 0.03392763130287027,
+          "mean_token_frequency": 314.75,
+          "median_token_frequency": 42.5
+        }
+      },
+      "own_probability": 0.1675170660018921,
+      "borrowed_probability": 0.20926903188228607,
+      "score_delta": -0.04175196588039398
+    },
+    {
+      "word": "incomplete",
+      "own": {
+        "tokens": [
+          "lacking",
+          "some",
+          "necessary",
+          "part",
+          "or",
+          "detail"
+        ],
+        "token_embedding_norms": [
+          0.08714307844638824,
+          0.08988559991121292,
+          0.1442526876926422,
+          0.26403170824050903,
+          0.5147095322608948,
+          0.0431768000125885
+        ],
+        "token_train_frequencies": [
+          11,
+          0,
+          6,
+          37,
+          1818,
+          4
+        ],
+        "after_mean_pool": {
+          "length": 6.0,
+          "embedding_norm": 0.09766775369644165,
+          "centroid_cosine_distance": 0.11931740336624119,
+          "centroid_l2_distance": 0.05568592048229406,
+          "mean_token_frequency": 312.6666666666667,
+          "median_token_frequency": 8.5
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "made",
+          "effective",
+          "use",
+          "of"
+        ],
+        "token_embedding_norms": [
+          0.45193225145339966,
+          0.09642577171325684,
+          0.11542456597089767,
+          0.21579572558403015
+        ],
+        "token_train_frequencies": [
+          30,
+          2,
+          12,
+          490
+        ],
+        "after_mean_pool": {
+          "length": 4.0,
+          "embedding_norm": 0.12924465537071228,
+          "centroid_cosine_distance": 0.1710603398860021,
+          "centroid_l2_distance": 0.07296188944102702,
+          "mean_token_frequency": 133.5,
+          "median_token_frequency": 21.0
+        }
+      },
+      "own_probability": 0.16326703131198883,
+      "borrowed_probability": 0.2119847983121872,
+      "score_delta": -0.048717767000198364
+    },
+    {
+      "word": "obtaining",
+      "own": {
+        "tokens": [
+          "the",
+          "process",
+          "of",
+          "getting",
+          "or",
+          "securing",
+          "something"
+        ],
+        "token_embedding_norms": [
+          0.19186078011989594,
+          0.501017689704895,
+          0.21579572558403015,
+          0.05346105992794037,
+          0.5147095322608948,
+          0.08088719099760056,
+          1.299870491027832
+        ],
+        "token_train_frequencies": [
+          416,
+          44,
+          490,
+          1,
+          1818,
+          1,
+          360
+        ],
+        "after_mean_pool": {
+          "length": 7.0,
+          "embedding_norm": 0.1929246038198471,
+          "centroid_cosine_distance": 0.11031109919971127,
+          "centroid_l2_distance": 0.10365319333468082,
+          "mean_token_frequency": 447.14285714285717,
+          "median_token_frequency": 360.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "circular",
+          "bands",
+          "or",
+          "loops",
+          "forming",
+          "a",
+          "closed",
+          "curve"
+        ],
+        "token_embedding_norms": [
+          0.12318754196166992,
+          0.09079328924417496,
+          0.5147095322608948,
+          0.06958040595054626,
+          0.0892886370420456,
+          0.20785561203956604,
+          0.03625718876719475,
+          0.0831880122423172
+        ],
+        "token_train_frequencies": [
+          2,
+          0,
+          1818,
+          1,
+          17,
+          520,
+          4,
+          1
+        ],
+        "after_mean_pool": {
+          "length": 8.0,
+          "embedding_norm": 0.0757848396897316,
+          "centroid_cosine_distance": 0.6596779517450893,
+          "centroid_l2_distance": 0.1157497256271159,
+          "mean_token_frequency": 295.375,
+          "median_token_frequency": 3.0
+        }
+      },
+      "own_probability": 0.24575914442539215,
+      "borrowed_probability": 0.12414722144603729,
+      "score_delta": 0.12161192297935486
+    },
+    {
+      "word": "possibility",
+      "own": {
+        "tokens": [
+          "a",
+          "condition",
+          "or",
+          "fact",
+          "of",
+          "being",
+          "able",
+          "to",
+          "occur"
+        ],
+        "token_embedding_norms": [
+          0.20785561203956604,
+          0.09471755474805832,
+          0.5147095322608948,
+          0.07330182194709778,
+          0.21579572558403015,
+          0.46763619780540466,
+          0.1279134750366211,
+          0.1797361522912979,
+          0.15782859921455383
+        ],
+        "token_train_frequencies": [
+          520,
+          17,
+          1818,
+          2,
+          490,
+          50,
+          9,
+          471,
+          9
+        ],
+        "after_mean_pool": {
+          "length": 9.0,
+          "embedding_norm": 0.09943793714046478,
+          "centroid_cosine_distance": 0.0503186903460725,
+          "centroid_l2_distance": 0.03846384025924894,
+          "mean_token_frequency": 376.22222222222223,
+          "median_token_frequency": 50.0
+        }
+      },
+      "borrowed": {
+        "tokens": [
+          "to",
+          "represent",
+          "or",
+          "express",
+          "an",
+          "idea",
+          "through",
+          "a",
+          "sign",
+          "or",
+          "symbol"
+        ],
+        "token_embedding_norms": [
+          0.1797361522912979,
+          0.06964190304279327,
+          0.5147095322608948,
+          0.03234122693538666,
+          0.09821365773677826,
+          0.19037103652954102,
+          0.4032832980155945,
+          0.20785561203956604,
+          0.04034707695245743,
+          0.5147095322608948,
+          0.03934912756085396
+        ],
+        "token_train_frequencies": [
+          471,
+          2,
+          1818,
+          2,
+          133,
+          10,
+          34,
+          520,
+          3,
+          1818,
+          4
+        ],
+        "after_mean_pool": {
+          "length": 11.0,
+          "embedding_norm": 0.11033467203378677,
+          "centroid_cosine_distance": 0.15229229452210347,
+          "centroid_l2_distance": 0.06306001798233164,
+          "mean_token_frequency": 437.72727272727275,
+          "median_token_frequency": 34.0
+        }
+      },
+      "own_probability": 0.1710316389799118,
+      "borrowed_probability": 0.15881793200969696,
+      "score_delta": 0.012213706970214844
+    }
+  ],
+  "shared_sample_words": [
+    "assist",
+    "carry",
+    "clarify",
+    "conducting",
+    "depending",
+    "entry",
+    "existence",
+    "fulfilling",
+    "incomplete",
+    "obtaining",
+    "possibility"
+  ]
+}

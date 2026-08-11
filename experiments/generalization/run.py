@@ -58,10 +58,13 @@ def run_one_seed(g, config: dict, seed: int, device: torch.device) -> dict:
     ind_split = inductive_node_split_with_context(
         g, seed=seed, held_out_frac=ind_cfg["held_out_frac"], context_frac=ind_cfg["context_frac"]
     )
-    ind_sampler = NegativeSampler(g, ind_split.graph_edges, g.edges, seed=seed)
+    ind_train_sampler = NegativeSampler(g, ind_split.graph_edges, g.edges, seed=seed)
+    ind_eval_sampler = NegativeSampler(
+        g, ind_split.graph_edges, g.edges, seed=seed + 1_000_000
+    )
     ind_ckpt = Path(config["paths"]["checkpoints_dir"]) / f"inductive_seed{seed}.pt"
     out["inductive"] = run_inductive_test(
-        g, ind_split, ind_sampler, device,
+        g, ind_split, ind_train_sampler, ind_eval_sampler, device,
         tuple(ind_cfg["train_levels"]), tuple(ind_cfg["eval_levels"]), ind_cfg["eval_pool_size"],
         config["gnn"], str(ind_ckpt),
     )

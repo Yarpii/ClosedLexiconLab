@@ -26,3 +26,6 @@ paths:
   results_dir: results/exp2_corruption_detection
   checkpoints_dir: results/checkpoints/exp2_corruption_detection
   splits_dir: data/processed/splits
+
+diagnostics:
+  results_dir: results/exp2_corruption_detection/diagnostics

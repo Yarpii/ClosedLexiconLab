@@ -55,8 +55,13 @@ def run_one_seed(g, vocab, config: dict, seed: int, device: torch.device) -> dic
     # val/test word are never informed by that word's (or other held-out words')
     # graph connectivity -- only by connectivity among train words.
     train_graph_edges = induced_subgraph_edges(g, set(split.train_words))
-    sampler = NegativeSampler(g, train_graph_edges, g.edges, seed=seed)
-    generator = CorruptionGenerator(g, sampler, seed=seed)
+    def corruption_generator(stream: int) -> CorruptionGenerator:
+        stream_seed = seed + stream * 1_000_000
+        sampler = NegativeSampler(g, train_graph_edges, g.edges, seed=stream_seed)
+        return CorruptionGenerator(g, sampler, seed=stream_seed)
+
+    train_generator = corruption_generator(0)
+    val_generator = corruption_generator(1)
 
     corr_cfg = config["corruption"]
     model_cfg = config["model"]
@@ -64,7 +69,8 @@ def run_one_seed(g, vocab, config: dict, seed: int, device: torch.device) -> dic
     ckpt_path = Path(config["paths"]["checkpoints_dir"]) / f"corruption_seed{seed}.pt"
 
     train_info = train_corruption_detector(
-        model, g, vocab, split.train_words, split.val_words, generator, device,
+        model, g, vocab, split.train_words, split.val_words,
+        train_generator, val_generator, device,
         tuple(corr_cfg["train_levels"]),
         lr=model_cfg["lr"], weight_decay=model_cfg["weight_decay"],
         max_epochs=model_cfg["max_epochs"], patience=model_cfg["patience"], checkpoint_path=str(ckpt_path),
@@ -72,7 +78,8 @@ def run_one_seed(g, vocab, config: dict, seed: int, device: torch.device) -> dic
     load_checkpoint(model, ckpt_path, device)
 
     test_results = evaluate_corruption_detector(
-        model, g, vocab, split.test_words, generator, tuple(corr_cfg["eval_levels"]), device
+        model, g, vocab, split.test_words, corruption_generator(2),
+        tuple(corr_cfg["eval_levels"]), device
     )
 
     return {

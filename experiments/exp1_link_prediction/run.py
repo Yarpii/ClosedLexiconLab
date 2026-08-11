@@ -62,7 +62,14 @@ def run_one_seed(g, config: dict, seed: int, device: torch.device) -> dict:
     eval_levels = tuple(neg_cfg["eval_levels"])
     pool_size = neg_cfg["eval_pool_size"]
 
-    sampler = NegativeSampler(g, split.train_edges, g.edges, seed=seed)
+    # NegativeSampler is stateful. Give every training run its own stream and
+    # recreate the same evaluation stream for every model. Reusing one sampler
+    # made examples depend on which models happened to run first.
+    def training_sampler() -> NegativeSampler:
+        return NegativeSampler(g, split.train_edges, g.edges, seed=seed)
+
+    def evaluation_sampler() -> NegativeSampler:
+        return NegativeSampler(g, split.train_edges, g.edges, seed=seed + 1_000_000)
 
     results: dict[str, dict] = {}
     param_counts: dict[str, int] = {}
@@ -72,7 +79,9 @@ def run_one_seed(g, config: dict, seed: int, device: torch.device) -> dict:
         baseline = baseline_cls(seed=seed) if baseline_cls is RandomBaseline else baseline_cls()
         baseline.fit(g.n_nodes, split.train_edges)
         score_fn = lambda pairs, b=baseline: b.score_batch(pairs)
-        results[baseline.name] = evaluate_link_prediction(score_fn, split.test_edges, sampler, eval_levels, pool_size)
+        results[baseline.name] = evaluate_link_prediction(
+            score_fn, split.test_edges, evaluation_sampler(), eval_levels, pool_size
+        )
         param_counts[baseline.name] = 0
 
     # --- learned embedding baseline (no message passing) ---
@@ -84,7 +93,7 @@ def run_one_seed(g, config: dict, seed: int, device: torch.device) -> dict:
     emb_ckpt = Path(config["paths"]["checkpoints_dir"]) / f"embedding_seed{seed}.pt"
     emb_train_info = train_link_predictor(
         embedding_model, dummy_x, train_src, train_dst, split.train_edges, split.val_edges,
-        sampler, g.n_nodes, device, train_levels,
+        training_sampler(), g.n_nodes, device, train_levels,
         lr=emb_cfg["lr"], weight_decay=emb_cfg["weight_decay"],
         max_epochs=emb_cfg["max_epochs"], patience=emb_cfg["patience"], checkpoint_path=str(emb_ckpt),
     )
@@ -98,7 +107,7 @@ def run_one_seed(g, config: dict, seed: int, device: torch.device) -> dict:
             return m.score(src, dst).cpu().tolist()
 
     results["embedding_dot_product"] = evaluate_link_prediction(
-        embedding_score_fn, split.test_edges, sampler, eval_levels, pool_size
+        embedding_score_fn, split.test_edges, evaluation_sampler(), eval_levels, pool_size
     )
     results["embedding_dot_product"]["_training"] = emb_train_info
 
@@ -113,7 +122,7 @@ def run_one_seed(g, config: dict, seed: int, device: torch.device) -> dict:
     gnn_ckpt = Path(config["paths"]["checkpoints_dir"]) / f"gnn_seed{seed}.pt"
     gnn_train_info = train_link_predictor(
         gnn_model, x_struct, train_src, train_dst, split.train_edges, split.val_edges,
-        sampler, g.n_nodes, device, train_levels,
+        training_sampler(), g.n_nodes, device, train_levels,
         lr=gnn_cfg["lr"], weight_decay=gnn_cfg["weight_decay"],
         max_epochs=gnn_cfg["max_epochs"], patience=gnn_cfg["patience"], checkpoint_path=str(gnn_ckpt),
     )
@@ -128,7 +137,9 @@ def run_one_seed(g, config: dict, seed: int, device: torch.device) -> dict:
         with torch.no_grad():
             return m.score_pairs(h, src, dst).cpu().tolist()
 
-    results["directed_gnn"] = evaluate_link_prediction(gnn_score_fn, split.test_edges, sampler, eval_levels, pool_size)
+    results["directed_gnn"] = evaluate_link_prediction(
+        gnn_score_fn, split.test_edges, evaluation_sampler(), eval_levels, pool_size
+    )
     results["directed_gnn"]["_training"] = gnn_train_info
 
     return {"seed": seed, "results": results, "param_counts": param_counts, "n_test_edges": len(split.test_edges)}

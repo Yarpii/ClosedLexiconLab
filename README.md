@@ -168,11 +168,11 @@ params — see [Why not PyTorch Geometric](#why-not-pytorch-geometric)).
 
 | model | easy | degree_aware | hard_structural | lexical | pooled |
 |---|---|---|---|---|---|
-| random | 0.497±0.004 | 0.499±0.006 | 0.505±0.006 | 0.498±0.002 | 0.500±0.002 |
+| random | 0.497±0.004 | 0.499±0.006 | 0.501±0.006 | 0.499±0.005 | 0.499±0.000 |
 | degree_popularity | 0.709±0.007 | 0.555±0.003 | 0.554±0.012 | **0.448±0.012** | 0.604±0.006 |
 | directed_common_neighbor | 0.567±0.002 | 0.565±0.002 | **0.303±0.005** | **0.288±0.002** | 0.508±0.002 |
-| embedding_dot_product | 0.527±0.012 | 0.573±0.006 | 0.637±0.003 | **0.650±0.001** | 0.570±0.004 |
-| **directed_gnn** | **0.714±0.016** | 0.566±0.005 | 0.614±0.021 | 0.497±0.019 | **0.622±0.012** |
+| embedding_dot_product | 0.515±0.004 | 0.584±0.002 | 0.633±0.002 | **0.652±0.003** | 0.570±0.001 |
+| **directed_gnn** | **0.717±0.016** | 0.564±0.007 | 0.610±0.024 | 0.489±0.023 | **0.621±0.014** |
 
 MRR (same runs): random 0.09–0.28, degree_popularity 0.18–0.34, common_neighbor
 0.15–0.17, embedding 0.17–0.46, directed_gnn 0.18–0.36 (full table with PR-AUC and
@@ -181,14 +181,14 @@ Hits@{1,5,10} per level in `results/exp1_link_prediction/exp1_aggregate.json`).
 **Honest reading of this table, not just the winning numbers:**
 
 - The GNN beats every baseline on `easy` and on the pooled average, and clearly beats
-  `directed_common_neighbor` on `hard_structural` (0.614 vs 0.303) — the classic
+  `directed_common_neighbor` on `hard_structural` (0.610 vs 0.303) — the classic
   common-neighbor heuristic actively *fails* on hard negatives, because those
   negatives were specifically chosen to share neighbors with the true target, which is
   exactly the signal that heuristic relies on.
 - The GNN does **not** win everywhere. On `lexical` negatives it is statistically
-  indistinguishable from random (0.497), while the much simpler
-  `embedding_dot_product` baseline reaches 0.650 there and also beats the GNN on
-  `hard_structural` (0.637 vs 0.614). A likely reason: the GNN's node features are
+  indistinguishable from random (0.489), while the much simpler
+  `embedding_dot_product` baseline reaches 0.652 there and also beats the GNN on
+  `hard_structural` (0.633 vs 0.610). A likely reason: the GNN's node features are
   purely structural (log-degree only, by design — see
   [Node features](#node-features-and-why-theyre-purely-structural)), so it has no way
   to represent the specific local-vocabulary signal that lexical negatives are built
@@ -220,12 +220,12 @@ higher-capacity sequence encoder, and the corruption levels being detected are a
 
 | corruption level | ROC-AUC | PR-AUC |
 |---|---|---|
-| single_swap (1 token replaced) | 0.583 ± 0.004 | 0.577 |
-| multi_swap (all dependency tokens replaced) | **0.892 ± 0.005** | 0.906 |
-| neighbor_swap (topologically-close replacement) | 0.564 ± 0.010 | 0.554 |
-| definition_swap (whole definition borrowed from elsewhere) | **0.416 ± 0.005** | 0.466 |
-| structural_hard (degree-matched replacement) | 0.565 ± 0.011 | 0.559 |
-| pooled (all levels) | 0.604 ± 0.002 | 0.580 |
+| single_swap (1 token replaced) | 0.587 ± 0.007 | 0.579 |
+| multi_swap (all dependency tokens replaced) | **0.893 ± 0.012** | 0.911 |
+| neighbor_swap (topologically-close replacement) | 0.562 ± 0.007 | 0.554 |
+| definition_swap (whole definition borrowed from elsewhere) | **0.434 ± 0.009** | 0.470 |
+| structural_hard (degree-matched replacement) | 0.564 ± 0.005 | 0.555 |
+| pooled (all levels) | 0.608 ± 0.002 | 0.581 |
 
 **Honest reading — including the one result that doesn't fit the story:**
 
@@ -234,8 +234,8 @@ higher-capacity sequence encoder, and the corruption levels being detected are a
 - `single_swap`, `neighbor_swap`, `structural_hard` are all modest (0.56–0.58) —
   consistent, above-chance, but far from strong. A single token swap is diluted by
   averaging over the rest of the (typically 8–12 token) definition.
-- `definition_swap` scores **0.416 — below chance, consistently across all 3 seeds**
-  (std 0.005, not noise). This was not expected: swapping in a *completely unrelated*
+- `definition_swap` scores **0.434 — below chance, consistently across all 3 seeds**
+  (std 0.009, not noise). This was not expected: swapping in a *completely unrelated*
   real definition should intuitively be the easiest corruption to catch. It is
   reported here as-is rather than tuned away. A plausible (not confirmed) explanation:
   under mean-pooling, a real definition borrowed from elsewhere still averages to a
@@ -245,15 +245,52 @@ higher-capacity sequence encoder, and the corruption levels being detected are a
   target word's own (possibly distinctive) real definition, inverting the intended
   signal. This is flagged as an open question, not resolved.
 
+### Follow-up diagnosis of `definition_swap`
+
+A read-only follow-up replays the exact saved test corruptions and uses the existing
+checkpoints without retraining (`scripts/run_definition_swap_diagnosis.py`). The
+recomputed neural ROC-AUC matches every saved seed result exactly. Its main finding is
+that the mean-pooling/genericity hypothesis is **partially supported**, but is not a
+complete explanation:
+
+| seed | detector ROC-AUC | scalar-only baseline ROC-AUC | correct-pair score delta > 0 |
+|---|---:|---:|---:|
+| 0 | 0.428 | 0.569 | 41.3% |
+| 1 | 0.426 | 0.456 | 41.5% |
+| 2 | 0.446 | 0.540 | 43.7% |
+
+Across all seeds, `score(own) - score(borrowed)` is very strongly negatively related
+to the borrowed-minus-own mean-vector norm (Pearson `r = -0.848, -0.933, -0.844`)
+and positively related to borrowed-minus-own cosine distance from the train-definition
+centroid (`r = 0.463, 0.626, 0.443`; all `p < 1e-20`). In other words, a borrowed
+definition that mean-pools to a higher-norm, more centroid-typical vector is especially
+likely to be preferred by the detector. Length and mean token frequency show little
+consistent relationship, while median token frequency has a smaller consistent
+effect.
+
+The scalar control does **not** consistently reproduce the detector's inversion: it
+is above chance for seeds 0 and 2 but below chance for seed 1. Therefore genericity
+and pooled-vector geometry explain a substantial, stable part of the behavior, but
+the selected scalar statistics alone do not explain the entire anomaly; the learned
+word/definition interaction still contributes something not captured by this control.
+The before/after-pooling export uses the 11 target words shared by all three test
+splits (the full cross-seed intersection, rather than cherry-picking 20 unavailable
+shared examples). Full per-seed distributions, Pearson/Spearman tests, token-level
+details, and baseline coefficients are in the exports for
+[seed 0](results/exp2_corruption_detection/diagnostics/definition_swap_seed0.json),
+[seed 1](results/exp2_corruption_detection/diagnostics/definition_swap_seed1.json),
+[seed 2](results/exp2_corruption_detection/diagnostics/definition_swap_seed2.json),
+and the compact [per-seed summary](results/exp2_corruption_detection/diagnostics/definition_swap_summary.json).
+
 ## Generalization tests
 
 All results below use `directed_gnn` (Experiment 1's architecture and, where noted,
 its trained checkpoint), 3 seeds, mean ± std unless stated otherwise.
 
 - **Held-out edges (standard test split)**: see Experiment 1's table above — GNN
-  pooled ROC-AUC 0.622 ± 0.012.
+  pooled ROC-AUC 0.621 ± 0.014.
 - **Hard-negative-only evaluation**: already broken out above per level
-  (`hard_structural` 0.614 ± 0.021, `lexical` 0.497 ± 0.019) — not hidden behind the
+  (`hard_structural` 0.610 ± 0.024, `lexical` 0.489 ± 0.023) — not hidden behind the
   pooled number.
 - **Held-out nodes (inductive split)** — 270 nodes (10%) held out entirely from
   training loss; each keeps 50% of its real edges visible as message-passing
@@ -263,14 +300,14 @@ its trained checkpoint), 3 seeds, mean ± std unless stated otherwise.
 
   | level | probe ROC-AUC |
   |---|---|
-  | easy | 0.628 ± 0.016 |
-  | degree_aware | 0.548 ± 0.019 |
-  | hard_structural | 0.561 ± 0.017 |
-  | lexical | 0.468 ± 0.020 |
-  | pooled | 0.569 ± 0.016 |
+  | easy | 0.640 ± 0.023 |
+  | degree_aware | 0.553 ± 0.021 |
+  | hard_structural | 0.577 ± 0.017 |
+  | lexical | 0.479 ± 0.020 |
+  | pooled | 0.579 ± 0.020 |
 
   Genuine but limited generalization to nodes never seen during training: pooled
-  0.569 vs. 0.622 transductive — a real drop, not a collapse to chance. This only
+  0.579 vs. 0.621 transductive — a real drop, not a collapse to chance. This only
   works because node features are purely structural (see below); a plain per-node
   embedding table (like the `embedding_dot_product` baseline) has no defined behavior
   at all for a node it never trained a row for.
@@ -281,10 +318,10 @@ its trained checkpoint), 3 seeds, mean ± std unless stated otherwise.
 
   | degree bucket (low → high) | pooled ROC-AUC |
   |---|---|
-  | bucket_0 (lowest) | 0.612 ± 0.013 |
-  | bucket_1 | 0.642 ± 0.012 |
-  | bucket_2 | 0.650 ± 0.014 |
-  | bucket_3 (highest) | 0.694 ± 0.009 |
+  | bucket_0 (lowest) | 0.614 ± 0.012 |
+  | bucket_1 | 0.642 ± 0.013 |
+  | bucket_2 | 0.649 ± 0.018 |
+  | bucket_3 (highest) | 0.689 ± 0.014 |
 
   A real, monotonic gap: the model is measurably better at reconstructing edges for
   **popular** words than for the long tail of low-degree words. Aggregate numbers
@@ -298,8 +335,8 @@ its trained checkpoint), 3 seeds, mean ± std unless stated otherwise.
 
   | | pooled ROC-AUC |
   |---|---|
-  | real graph | 0.622 ± 0.012 |
-  | randomized graph (9 trials) | 0.531 ± 0.022 |
+  | real graph | 0.621 ± 0.014 |
+  | randomized graph (9 trials) | 0.530 ± 0.021 |
 
   Performance drops substantially (though not all the way to 0.5) on the randomized
   graph, supporting that the model is picking up on graph structure specific to this
@@ -376,6 +413,11 @@ result file stamped with seed, config, git commit hash, and timestamp
 `torch.cuda.is_available()`; the environment this was built in only had a CPU-only
 PyTorch wheel available (network constraints — see commit history), so all reported
 numbers above are CPU runs; nothing in the code path is GPU-specific.
+
+Training, validation, and test corruption/negative samplers use separate deterministic
+random streams. Every Experiment 1 model is evaluated against the same sampled
+candidate pairs; test candidates therefore do not depend on model order, early-stopping
+epoch, or how many random samples a preceding training run consumed.
 
 Two hyperparameter choices were tuned by measurement, not guessed, and are documented
 inline in the relevant `config.yaml`: the embedding baseline's learning rate/patience

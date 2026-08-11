@@ -47,6 +47,7 @@ def train_corruption_detector(
     train_words: tuple[int, ...],
     val_words: tuple[int, ...],
     generator: CorruptionGenerator,
+    val_generator: CorruptionGenerator | None,
     device: torch.device,
     train_levels: tuple[str, ...],
     lr: float,
@@ -60,7 +61,11 @@ def train_corruption_detector(
     loss_fn = nn.BCEWithLogitsLoss()
     stopper = EarlyStopping(patience=patience)
 
-    val_word_ids, val_token_lists, val_labels = _build_examples(g, vocab, val_words, generator, train_levels)
+    # Validation must not advance the training corruption stream.
+    val_generator = val_generator or generator
+    val_word_ids, val_token_lists, val_labels = _build_examples(
+        g, vocab, val_words, val_generator, train_levels
+    )
     val_word_t = torch.tensor(val_word_ids, dtype=torch.long, device=device)
     val_padded, val_lengths = pad_token_batch(val_token_lists, vocab.pad_idx, device=device)
     val_labels_t = torch.tensor(val_labels, dtype=torch.float32, device=device)

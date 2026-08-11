@@ -1,0 +1,202 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "shared_sample_words": [
+    "assist",
+    "carry",
+    "clarify",
+    "conducting",
+    "depending",
+    "entry",
+    "existence",
+    "fulfilling",
+    "incomplete",
+    "obtaining",
+    "possibility"
+  ],
+  "per_seed": [
+    {
+      "seed": 0,
+      "corruption_detector": {
+        "roc_auc": 0.42835151434660035,
+        "pr_auc": 0.45384971111146877,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "scalar_feature_baseline": {
+        "roc_auc": 0.5694631419447145,
+        "pr_auc": 0.5932552992252436,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "score_delta_fraction_positive": 0.41277641277641275,
+      "correlations_with_score_delta": {
+        "length": {
+          "pearson_r": 0.11703745400546063,
+          "pearson_p": 0.01817651303329925,
+          "spearman_r": 0.10764874684423485,
+          "spearman_p": 0.029903542930740712,
+          "n": 407
+        },
+        "embedding_norm": {
+          "pearson_r": -0.8481128268685707,
+          "pearson_p": 8.70192746555434e-114,
+          "spearman_r": -0.7914025561084385,
+          "spearman_p": 1.350835587576718e-88,
+          "n": 407
+        },
+        "centroid_cosine_distance": {
+          "pearson_r": 0.4632899929658625,
+          "pearson_p": 4.785916412060122e-23,
+          "spearman_r": 0.5425014791140551,
+          "spearman_p": 1.6055220150035754e-32,
+          "n": 407
+        },
+        "centroid_l2_distance": {
+          "pearson_r": -0.24098971882528566,
+          "pearson_p": 8.67556825201094e-07,
+          "spearman_r": 0.019202139891795065,
+          "spearman_p": 0.6993242945768284,
+          "n": 407
+        },
+        "mean_token_frequency": {
+          "pearson_r": 0.01851251755304466,
+          "pearson_p": 0.7096253975231563,
+          "spearman_r": 0.018575341663569993,
+          "spearman_p": 0.708684748047571,
+          "n": 407
+        },
+        "median_token_frequency": {
+          "pearson_r": -0.1918255024717394,
+          "pearson_p": 9.850079121372452e-05,
+          "spearman_r": -0.35240538751247386,
+          "spearman_p": 2.4083826692461653e-13,
+          "n": 407
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "corruption_detector": {
+        "roc_auc": 0.42603939655536704,
+        "pr_auc": 0.4774960219682074,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "scalar_feature_baseline": {
+        "roc_auc": 0.45631123640951654,
+        "pr_auc": 0.46865580222753334,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "score_delta_fraction_positive": 0.4152334152334152,
+      "correlations_with_score_delta": {
+        "length": {
+          "pearson_r": -0.013621447080410905,
+          "pearson_p": 0.7841077648879178,
+          "spearman_r": -0.009767440587752635,
+          "spearman_p": 0.84425848300405,
+          "n": 407
+        },
+        "embedding_norm": {
+          "pearson_r": -0.9329028948495774,
+          "pearson_p": 9.840058174347501e-182,
+          "spearman_r": -0.9435309496161424,
+          "spearman_p": 2.0158156165125493e-196,
+          "n": 407
+        },
+        "centroid_cosine_distance": {
+          "pearson_r": 0.6258163404764417,
+          "pearson_p": 1.2345444055715758e-45,
+          "spearman_r": 0.7183944831003655,
+          "spearman_p": 8.040857897537345e-66,
+          "n": 407
+        },
+        "centroid_l2_distance": {
+          "pearson_r": 0.3909781506119079,
+          "pearson_p": 2.573865574253121e-16,
+          "spearman_r": 0.40624944377479877,
+          "spearman_p": 1.3223770108290435e-17,
+          "n": 407
+        },
+        "mean_token_frequency": {
+          "pearson_r": -0.031167777591346413,
+          "pearson_p": 0.5306561496857737,
+          "spearman_r": -0.04180856158853347,
+          "spearman_p": 0.400219246616533,
+          "n": 407
+        },
+        "median_token_frequency": {
+          "pearson_r": -0.25035971658942585,
+          "pearson_p": 3.1043305496633703e-07,
+          "spearman_r": -0.3558064774581351,
+          "spearman_p": 1.3661640452249736e-13,
+          "n": 407
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "corruption_detector": {
+        "roc_auc": 0.44648020815096984,
+        "pr_auc": 0.47840663563262076,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "scalar_feature_baseline": {
+        "roc_auc": 0.5400545732241064,
+        "pr_auc": 0.5595511671947051,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "score_delta_fraction_positive": 0.43734643734643736,
+      "correlations_with_score_delta": {
+        "length": {
+          "pearson_r": 0.11717720300883952,
+          "pearson_p": 0.018037736619800213,
+          "spearman_r": 0.12466921755062094,
+          "spearman_p": 0.01182920154507457,
+          "n": 407
+        },
+        "embedding_norm": {
+          "pearson_r": -0.844032126494976,
+          "pearson_p": 1.199200004187338e-111,
+          "spearman_r": -0.7850103270995765,
+          "spearman_p": 2.980021027980746e-86,
+          "n": 407
+        },
+        "centroid_cosine_distance": {
+          "pearson_r": 0.4428227600651771,
+          "pearson_p": 5.645868521514171e-21,
+          "spearman_r": 0.4236223592207365,
+          "spearman_p": 3.731261987554653e-19,
+          "n": 407
+        },
+        "centroid_l2_distance": {
+          "pearson_r": -0.30946154882835003,
+          "pearson_p": 1.7563515289939616e-10,
+          "spearman_r": -0.10866379933317052,
+          "spearman_p": 0.028382276216633952,
+          "n": 407
+        },
+        "mean_token_frequency": {
+          "pearson_r": 0.0748038233780666,
+          "pearson_p": 0.1319182493842283,
+          "spearman_r": 0.058519257185651756,
+          "spearman_p": 0.23881243494627585,
+          "n": 407
+        },
+        "median_token_frequency": {
+          "pearson_r": -0.20144908566144004,
+          "pearson_p": 4.246796506389929e-05,
+          "spearman_r": -0.30529412565040775,
+          "spearman_p": 3.1553217012016137e-10,
+          "n": 407
+        }
+      }
+    }
+  ]
+}

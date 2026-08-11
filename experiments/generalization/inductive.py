@@ -40,7 +40,8 @@ def _nx_graph(n_nodes: int, edges):
 def run_inductive_test(
     g: LexiconGraph,
     split: InductiveContextSplit,
-    sampler: NegativeSampler,
+    train_sampler: NegativeSampler,
+    eval_sampler: NegativeSampler,
     device: torch.device,
     train_levels: tuple[str, ...],
     eval_levels: tuple[str, ...],
@@ -64,7 +65,7 @@ def run_inductive_test(
         pairs, labels = [(u, v) for u, v in positives], [1] * len(positives)
         for level in levels:
             for u, v in positives:
-                neg = sampler.sample(u, v, level)
+                neg = train_sampler.sample(u, v, level)
                 if neg is not None:
                     pairs.append((u, neg))
                     labels.append(0)
@@ -120,7 +121,9 @@ def run_inductive_test(
         with torch.no_grad():
             return m.score_pairs(h, src, dst).cpu().tolist()
 
-    probe_results = evaluate_link_prediction(score_fn, split.probe_edges, sampler, eval_levels, pool_size)
+    probe_results = evaluate_link_prediction(
+        score_fn, split.probe_edges, eval_sampler, eval_levels, pool_size
+    )
     return {
         "n_held_out_nodes": len(split.held_out_nodes),
         "n_context_edges": len(split.graph_edges) - len(split.loss_train_edges),
