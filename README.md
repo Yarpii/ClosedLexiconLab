@@ -1,699 +1,386 @@
-# Closed Lexicon Lab
+# closed-lexicon-lab
 
-**Self-supervised learning from a self-referential lexicon**
+Self-supervised link prediction and definition-corruption detection on a closed,
+self-referential lexicon (~2707 words, each defined only in terms of other words in
+the same list) — with no pretrained language models, no external embeddings, and no
+externally-assigned semantic labels anywhere in the primary pipeline.
 
-Closed Lexicon Lab is an experimental deep-learning and graph-learning project that investigates whether useful predictive structure can emerge from a dictionary-like dataset without externally supplied semantic labels.
+## Research question
 
-The project starts from a simple constraint:
+**Can a neural network learn local/structural coherence within this closed lexicon —
+without externally-assigned semantic labels — in a way that demonstrably generalizes
+to hidden relations, rather than only reproducing density/degree?**
 
-> Words are defined primarily using other words from the same vocabulary.
+This is explicitly *not* the question "does the model learn meaning". See
+[Scientific integrity / what this does and doesn't show](#what-this-does-and-doesnt-show)
+below — none of the claims in this document go further than that scope, on purpose.
 
-Instead of importing pretrained embeddings, language models, human similarity scores, or manually created yes/no labels, the system attempts to learn directly from the internal structure of the lexicon itself.
+## Background: what earlier research on this dataset already established
 
-The central research question is:
+Prior analysis of this exact `word = definition` dataset found a directed
+"definition graph" (`word -> each word in its own definition that is itself an
+entry`) with one giant strongly-connected component covering ~97% of nodes, and
+showed via two null models (Erdos-Renyi, degree-preserving configuration model) that
+this is largely a trivial consequence of graph density, not semantic signal. That
+finding is the *starting point* here, not the goal — see
+[Graph construction](#graph-construction--sanity-check) for how it's reused (not
+re-derived as a headline result) in this codebase.
 
-> **Can a neural network learn binary semantic consistency from a self-referential lexicon without externally supplied semantic labels?**
+## Repository layout
 
-This repository treats that as an empirical question rather than an assumption.
-
----
-
-## Why this project exists
-
-A dictionary is not just a collection of isolated definitions.
-
-It can also be represented as a directed graph:
-
-```text
-word
- ├── definition word
- ├── definition word
- └── definition word
+```
+data/            dataset loader/parser, LexiconSource adapter, text vocabulary
+graph/           graph construction, descriptive stats, null models (sanity check)
+training/        splits, negative/corruption sampling, metrics, training loops
+models/          baselines, learned embeddings, directed GNN, corruption detector
+experiments/     exp1_link_prediction/, exp2_corruption_detection/, generalization/
+tests/           unit tests (pytest) -- run before trusting any result below
+results/         JSON result exports (checked into results/*.json, not raw)
+scripts/         CLI entrypoints (build_graph.py, run_exp1.py, run_exp2.py, ...)
+PLAN.md          the plan written before implementation, kept as-is
 ```
 
-For example:
+## Dataset format and the adapter
 
-```text
-accurate
-    ↓
-correct
-    ↓
-conforming
-    ↓
-standard
+`data/raw/knowledge-sample.txt`: one `word = definition` entry per logical line,
+plain text. `data/adapter.py` defines `LexiconSource` as the seam — swap in a
+different wordlist in the same format by pointing `PlainTextLexiconSource` at a
+different path; nothing downstream (graph/training/models) needs to change. A
+different *format* (CSV, JSON, ...) needs a new `LexiconSource` subclass, not changes
+to existing code.
+
+### Real edge cases found by inspecting the file (not assumed up front)
+
+Before writing the parser, the raw file was inspected directly (see `PLAN.md`).
+Two real corruptions were found and are handled explicitly in `data/loader.py`,
+logged (never silently fixed), and covered by unit tests in `tests/test_loader.py`:
+
+1. **5 lines** have the word "means" replaced by a bare `=` inside the definition
+   text (e.g. `instrument = a tool or = used to perform an action`) — almost
+   certainly an upstream generation bug (a `" means "` → `" = "` replace that also
+   hit the word "means" itself, not just the field delimiter). Fixed by substituting
+   "means" back in wherever a stray `=` appears inside definition text.
+2. **1 line** glues two records together with no newline between them
+   (`question`'s definition runs directly into `questions = ...`). Fixed using the
+   already-known vocabulary (built from the unambiguous lines first) to find the
+   correct split point, with a documented duplicate-key policy (first occurrence
+   wins) since `questions` also has its own separate, differently-worded entry.
+
+Both fixes are driven by structural signatures in the text, not hardcoded to these
+specific words, so an unresolved `=` in a differently-corrupted dataset is logged as
+an error and the raw text is kept (no data silently dropped) rather than crashing.
+
+Result: 2707 unique entries, matching the node count from the prior research
+described above — see [Graph construction](#graph-construction--sanity-check) for
+why the *edge* count differs somewhat from that prior work despite the same node
+count.
+
+## Graph construction & sanity check
+
+`graph/build.py`: directed edge `word -> dep` iff `dep` is a token in `word`'s
+definition and `dep` is itself a vocabulary entry (`dep != word`, multi-occurrences
+collapsed to one edge) — exactly the definition given in the project brief, with no
+additional stopword filtering.
+
+Measured on this dataset: **2707 nodes, 12405 edges** (mean out/in-degree 4.58),
+giant SCC = 2700 nodes (**99.7%**), 8 SCCs total, 0 isolated nodes.
+
+This is higher than the previously-reported ~11061 edges / ~97% giant SCC on
+"the same dataset". The likely reason, checked directly: the top in-degree nodes
+here include not just the hub *content* words the prior research listed (`act`,
+`state`, `action`, `time`, `parts`, `having`, `multiple`, `place`, `process`, ...)
+but also a handful of very generic connector words that happen to be lexicon entries
+themselves and are used as filler across huge numbers of definitions —
+`something` (in-degree 511), `from` (154), `one` (72), `not` (64), `through` (59),
+`toward` (59), `between` (57), `without` (57). Whether such connector words count as
+"dependency edges" is exactly the kind of tokenization/scope choice that shifts edge
+count without changing the graph's fundamental character. Rather than tune the
+graph-building rule to match an old number, the literal definition from the project
+brief was kept, and the sanity check was **recomputed fresh on this exact graph**
+instead of assumed from the earlier run:
+
+| | giant SCC fraction |
+|---|---|
+| real graph | 0.9974 |
+| Erdos-Renyi (same n, m), 5 trials | 0.9794 ± 0.0026 |
+| degree-preserving configuration model, 5 trials | 0.9971 ± 0.0010 |
+
+Same qualitative conclusion as the prior work: giant-SCC size is barely
+distinguishable from a random graph with the same density/degree sequence. **This
+number is used nowhere below as evidence of learned structure** — it is reused
+directly, unmodified, as the "randomized-graph" sanity-check null model in the
+generalization tests (`graph/null_models.py`, shared by
+`experiments/generalization/randomized_graph.py`).
+
+## Negative sampling — three required difficulty levels + one optional
+
+A non-observed pair is documented throughout the code as *"not written down as this
+word's dependency in this dataset"*, never as *"semantically impossible"* — see
+`training/negatives.py`'s module docstring. All degree/structural statistics used to
+build negatives are computed on the **train graph only**; a val/test edge's
+degree-aware or hard-structural negatives are never informed by full-graph structure
+that includes the very edges being predicted (`training/negatives.py`,
+`NegativeSampler._build_degree_buckets` / `_two_hop_candidates`).
+
+1. **easy** — uniform random non-edge.
+2. **degree_aware** — a same-degree-bucket (train-graph degree, 10 buckets) node.
+3. **hard_structural** — a node within `u`'s 2-hop train-graph neighborhood (shares
+   an intermediate node with a real path from `u`) that isn't the true target.
+4. **lexical** *(optional, implemented)* — a node drawn from the definitions of
+   `u`'s train-graph neighbors (a second graph hop, still no external labels).
+
+### A measured caveat about Hits@K comparisons across levels
+
+The hard_structural/lexical candidate pools are **much smaller** than easy/degree_aware
+ones for most words (2-hop neighborhoods and neighbor-definition vocabularies are
+small for typical, non-hub words):
+
+| level | mean candidate pool size (target 49) |
+|---|---|
+| easy | 49.0 |
+| degree_aware | 49.0 |
+| hard_structural | 13.4 (median 11; 42% of queries have <10 candidates) |
+| lexical | 12.9 (median 11; 41% of queries have <10 candidates) |
+
+Hits@10 on hard_structural/lexical is measured against a much smaller field, so it is
+**not directly comparable** to Hits@10 on easy/degree_aware — e.g. the random
+baseline's Hits@10 is ~0.20 on easy/degree_aware but ~0.77 on hard_structural/lexical,
+purely because a random guess is much more likely to land in the top 10 when there
+are only ~11 candidates total. ROC-AUC, PR-AUC, and MRR remain informative across
+levels and are the metrics to trust for cross-level comparison; **Hits@10 should only
+be compared within a level, against that level's own random-baseline row**, not
+across levels. This is reported here rather than hidden because it changes how the
+result tables below should be read.
+
+## Experiment 1: edge reconstruction / link prediction
+
+70/15/15 train/val/test split of the 12405 real edges (seeded, deterministic,
+persisted to `data/processed/splits/exp1_seed{N}.json`) — chosen to leave a test set
+large enough (~1860 edges) for stable ranking metrics while keeping most of the graph
+for training. Models: `random`, `degree_popularity`, `directed_common_neighbor`
+(directed adaptation: `|successors(u) ∩ predecessors(v)|`, i.e. length-2 directed
+paths, since standard common-neighbors is undirected), `embedding_dot_product` (a
+learned per-node embedding table with no message passing — 173k params, transductive
+only), and `directed_gnn` (hand-rolled directed GraphSAGE-style network, 11.8k
+params — see [Why not PyTorch Geometric](#why-not-pytorch-geometric)).
+
+**3 seeds (0, 1, 2), mean ± std, test set, ROC-AUC (pooled = all 4 levels combined):**
+
+| model | easy | degree_aware | hard_structural | lexical | pooled |
+|---|---|---|---|---|---|
+| random | 0.497±0.004 | 0.499±0.006 | 0.505±0.006 | 0.498±0.002 | 0.500±0.002 |
+| degree_popularity | 0.709±0.007 | 0.555±0.003 | 0.554±0.012 | **0.448±0.012** | 0.604±0.006 |
+| directed_common_neighbor | 0.567±0.002 | 0.565±0.002 | **0.303±0.005** | **0.288±0.002** | 0.508±0.002 |
+| embedding_dot_product | 0.527±0.012 | 0.573±0.006 | 0.637±0.003 | **0.650±0.001** | 0.570±0.004 |
+| **directed_gnn** | **0.714±0.016** | 0.566±0.005 | 0.614±0.021 | 0.497±0.019 | **0.622±0.012** |
+
+MRR (same runs): random 0.09–0.28, degree_popularity 0.18–0.34, common_neighbor
+0.15–0.17, embedding 0.17–0.46, directed_gnn 0.18–0.36 (full table with PR-AUC and
+Hits@{1,5,10} per level in `results/exp1_link_prediction/exp1_aggregate.json`).
+
+**Honest reading of this table, not just the winning numbers:**
+
+- The GNN beats every baseline on `easy` and on the pooled average, and clearly beats
+  `directed_common_neighbor` on `hard_structural` (0.614 vs 0.303) — the classic
+  common-neighbor heuristic actively *fails* on hard negatives, because those
+  negatives were specifically chosen to share neighbors with the true target, which is
+  exactly the signal that heuristic relies on.
+- The GNN does **not** win everywhere. On `lexical` negatives it is statistically
+  indistinguishable from random (0.497), while the much simpler
+  `embedding_dot_product` baseline reaches 0.650 there and also beats the GNN on
+  `hard_structural` (0.637 vs 0.614). A likely reason: the GNN's node features are
+  purely structural (log-degree only, by design — see
+  [Node features](#node-features-and-why-theyre-purely-structural)), so it has no way
+  to represent the specific local-vocabulary signal that lexical negatives are built
+  from, while the embedding table can directly memorize per-node idiosyncrasies. This
+  is reported as a real, unforced result, not smoothed into "the GNN wins overall".
+- `degree_popularity` scores *below* random on `lexical` (0.448) — a popularity
+  shortcut actively hurts once negatives are drawn from a plausible local context
+  instead of the whole vocabulary.
+
+## Experiment 2: definition consistency / corruption detection
+
+Word-level 70/15/15 split (independent of Experiment 1's edge split, persisted to
+`data/processed/splits/exp2_seed{N}.json`). `CorruptionGenerator`
+(`training/corruption.py`) reuses `NegativeSampler`'s degree-aware and
+hard-structural logic for corruption levels 5 and 3 respectively, so "hard" means the
+same thing in both experiments. Hard/degree corruption candidates for a val/test
+word are computed on the **subgraph induced by train words only**
+(`training/splits.induced_subgraph_edges`), so a held-out word's own connectivity
+never informs which corruption candidates are considered plausible for it.
+
+Model: `CorruptionDetector` (90.7k params) — word and definition tokens share one
+embedding table trained from scratch (no pretrained vectors, see `data/text_vocab.py`);
+the definition encoder is a **mean-pool**, not a recurrent/attention encoder, on
+purpose (~2700 positive training examples total is a real overfitting risk for a
+higher-capacity sequence encoder, and the corruption levels being detected are about
+*which* tokens appear, not their order).
+
+**3 seeds, mean ± std, test set (407 words), ROC-AUC:**
+
+| corruption level | ROC-AUC | PR-AUC |
+|---|---|---|
+| single_swap (1 token replaced) | 0.583 ± 0.004 | 0.577 |
+| multi_swap (all dependency tokens replaced) | **0.892 ± 0.005** | 0.906 |
+| neighbor_swap (topologically-close replacement) | 0.564 ± 0.010 | 0.554 |
+| definition_swap (whole definition borrowed from elsewhere) | **0.416 ± 0.005** | 0.466 |
+| structural_hard (degree-matched replacement) | 0.565 ± 0.011 | 0.559 |
+| pooled (all levels) | 0.604 ± 0.002 | 0.580 |
+
+**Honest reading — including the one result that doesn't fit the story:**
+
+- `multi_swap` is detected well (0.89): replacing *all* dependency tokens leaves a
+  strong signal for a mean-pooled representation to pick up.
+- `single_swap`, `neighbor_swap`, `structural_hard` are all modest (0.56–0.58) —
+  consistent, above-chance, but far from strong. A single token swap is diluted by
+  averaging over the rest of the (typically 8–12 token) definition.
+- `definition_swap` scores **0.416 — below chance, consistently across all 3 seeds**
+  (std 0.005, not noise). This was not expected: swapping in a *completely unrelated*
+  real definition should intuitively be the easiest corruption to catch. It is
+  reported here as-is rather than tuned away. A plausible (not confirmed) explanation:
+  under mean-pooling, a real definition borrowed from elsewhere still averages to a
+  "typical definition-shaped" vector, and the classifier may have partly learned "does
+  this look like a generic/average definition" rather than "does this belong to word
+  W specifically" — borrowed real definitions can look *more* generic than the
+  target word's own (possibly distinctive) real definition, inverting the intended
+  signal. This is flagged as an open question, not resolved.
+
+## Generalization tests
+
+All results below use `directed_gnn` (Experiment 1's architecture and, where noted,
+its trained checkpoint), 3 seeds, mean ± std unless stated otherwise.
+
+- **Held-out edges (standard test split)**: see Experiment 1's table above — GNN
+  pooled ROC-AUC 0.622 ± 0.012.
+- **Hard-negative-only evaluation**: already broken out above per level
+  (`hard_structural` 0.614 ± 0.021, `lexical` 0.497 ± 0.019) — not hidden behind the
+  pooled number.
+- **Held-out nodes (inductive split)** — 270 nodes (10%) held out entirely from
+  training loss; each keeps 50% of its real edges visible as message-passing
+  *context* (never used for loss), the other 50% (~1140 "probe" edges/seed) scored
+  only after training, using the same frozen aggregation weights
+  (`experiments/generalization/inductive.py`):
+
+  | level | probe ROC-AUC |
+  |---|---|
+  | easy | 0.628 ± 0.016 |
+  | degree_aware | 0.548 ± 0.019 |
+  | hard_structural | 0.561 ± 0.017 |
+  | lexical | 0.468 ± 0.020 |
+  | pooled | 0.569 ± 0.016 |
+
+  Genuine but limited generalization to nodes never seen during training: pooled
+  0.569 vs. 0.622 transductive — a real drop, not a collapse to chance. This only
+  works because node features are purely structural (see below); a plain per-node
+  embedding table (like the `embedding_dot_product` baseline) has no defined behavior
+  at all for a node it never trained a row for.
+
+- **Degree-bucket evaluation** (4 train-degree quartiles of the edge's source word,
+  Experiment 1's test edges, Experiment 1's trained checkpoint,
+  `experiments/generalization/degree_bucket.py`):
+
+  | degree bucket (low → high) | pooled ROC-AUC |
+  |---|---|
+  | bucket_0 (lowest) | 0.612 ± 0.013 |
+  | bucket_1 | 0.642 ± 0.012 |
+  | bucket_2 | 0.650 ± 0.014 |
+  | bucket_3 (highest) | 0.694 ± 0.009 |
+
+  A real, monotonic gap: the model is measurably better at reconstructing edges for
+  **popular** words than for the long tail of low-degree words. Aggregate numbers
+  above over-represent how well this generalizes to rare words.
+
+- **Shuffled-label / randomized-graph sanity check** — same architecture, same
+  training procedure, same split methodology, applied to a fresh
+  degree-preserving-configuration-model reshuffling of the real graph each trial (3
+  trials/seed, 9 total, reusing `graph/null_models.py`,
+  `experiments/generalization/randomized_graph.py`):
+
+  | | pooled ROC-AUC |
+  |---|---|
+  | real graph | 0.622 ± 0.012 |
+  | randomized graph (9 trials) | 0.531 ± 0.022 |
+
+  Performance drops substantially (though not all the way to 0.5) on the randomized
+  graph, supporting that the model is picking up on graph structure specific to this
+  lexicon's actual definitions, not merely degree/density patterns that a
+  degree-preserving shuffle would preserve. The residual ~0.53 (rather than exactly
+  0.5) is consistent with the model still exploiting *some* degree signal even on
+  the shuffled graph, since degree is literally its only input feature.
+
+## Node features and why they're purely structural
+
+`models/gnn.py`'s `DirectedGraphSAGELinkPredictor` takes `[log1p(out_degree),
+log1p(in_degree)]` as its only per-node input — no learnable per-node ID embedding
+table. This is a deliberate trade-off, not an oversight: a shared, node-agnostic
+input feature is what makes the *same* architecture usable, unmodified, for the
+inductive generalization test above (a held-out node has no ID-embedding row to fall
+back on, but does have degree computed from whatever context edges are visible). The
+`embedding_dot_product` baseline is where a per-node lookup table is deliberately
+tested instead, precisely to make this trade-off visible in the results rather than
+asserted.
+
+## Why not PyTorch Geometric
+
+The graph is tiny (2707 nodes, ~12.4k edges). A directed mean-aggregation layer is
+~30 lines of `torch.index_add`-based scatter-mean and is easy to audit end-to-end
+(`models/gnn.py`); pulling in PyG adds a large dependency with its own build/version
+surface for no architectural benefit at this scale. PyG would earn its place for a
+much larger graph or an architecture that needs its optimized sparse/attention
+kernels — neither applies here. In- and out-neighborhoods are aggregated separately
+(never symmetrized into an undirected graph), and the final scorer applies distinct
+learned projections to a node's "source role" vs. "target role", so
+`score(u, v) != score(v, u)` in general.
+
+## What this does and doesn't show
+
+This project measures **reconstruction of held-out relations in one specific closed
+lexicon**, **detection of synthetic structural corruption**, and **generalization
+beyond directly observed edges/definitions** — under multiple difficulty levels, with
+null-model and randomized-graph controls. It does not measure, and this document
+never claims, that any model "understands" or "learns the meaning of" these words.
+Every result above is reported per negative-difficulty / corruption level and per
+generalization test **separately**, including the ones that look bad
+(`directed_common_neighbor` on hard negatives, `directed_gnn` on lexical negatives,
+`definition_swap` below chance, the real-vs-randomized-graph gap not reaching all the
+way to chance) — a model or metric that only looks good in a pooled average is called
+out as such above, not hidden behind it.
+
+Scope restrictions honored throughout: no pretrained language models, no external
+embeddings (GloVe/word2vec/BERT/sentence-transformers/API embeddings), no
+externally-assigned semantic labels of any kind. All embeddings (node, token, word)
+are trained from scratch on this dataset alone.
+
+## Reproducing
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # or use --without-pip + get-pip.py
+                                                       # bootstrap if ensurepip is unavailable
+pip install -e ".[dev]"
+
+pytest tests/ -v                       # 53 tests, ~1s
+
+python scripts/build_graph.py          # graph stats + null-model sanity check -> results/graph_stats.json
+python scripts/run_exp1.py             # -> results/exp1_link_prediction/
+python scripts/run_exp2.py             # -> results/exp2_corruption_detection/
+python scripts/run_generalization.py   # requires run_exp1.py to have run first (reuses its checkpoints/splits)
+# or: python scripts/run_all.py
 ```
 
-Every definition creates relationships between concepts.
-
-If most of the words used inside those definitions are themselves present in the same vocabulary, the result becomes a largely self-referential network.
-
-That raises an interesting question:
-
-**How much learnable structure exists inside such a closed lexical system by itself?**
-
-Closed Lexicon Lab explores that question using graph analysis, self-supervised learning, controlled corruption, link prediction, and binary consistency classification.
-
----
-
-# Core Principle
-
-The primary experiments use no manually created semantic labels.
-
-Instead, the lexicon creates its own training signal.
-
-Observed relations become positive examples:
-
-```text
-act → action
-1
-```
-
-Artificially corrupted or non-observed relations become training negatives:
-
-```text
-act → unrelated_target
-0
-```
-
-The network therefore learns a binary distinction:
-
-```text
-1 = structurally consistent with the observed lexicon
-0 = generated corruption / non-observed relation
-```
-
-These labels should **not** be interpreted as absolute truth and falsehood.
-
-A missing dictionary edge does not necessarily mean that two concepts are semantically unrelated.
-
-The binary task is instead used as a self-supervised mechanism for learning and testing structural consistency.
-
----
-
-# No pretrained semantic knowledge
-
-The primary experiments intentionally exclude external semantic knowledge.
-
-They do not use:
-
-* pretrained language models
-* BERT
-* sentence transformers
-* OpenAI embeddings
-* pretrained word vectors
-* external semantic similarity datasets
-* manually assigned semantic labels
-* LLM-generated correctness labels
-
-The goal is to determine what can be learned from the lexicon itself.
-
-Optional later experiments may introduce textual neural encoders, but those models must be trained from scratch on the local dataset if they are intended to remain part of the closed-lexicon experiment.
-
----
-
-# Dataset
-
-The initial dataset contains approximately:
-
-```text
-~2,700 words
-~11,000 directed definition relationships
-```
-
-Each word has a definition composed primarily of other words contained within the same vocabulary.
-
-The dataset is converted into a directed lexical graph:
-
-```text
-G = (V, E)
-
-V = vocabulary words
-E = word → definition-word relationships
-```
-
-The dataset loader is intentionally kept separate from the rest of the system so that additional lexicons can later be tested using the same experimental framework.
-
----
-
-# Earlier observation: the giant closed ring
-
-An early graph analysis revealed that approximately 97% of the vocabulary belonged to one giant strongly connected component.
-
-At first glance this appeared to suggest an unusually strong circular lexical structure.
-
-However, null-model experiments showed that this result was largely explained by graph density.
-
-Observed values were approximately:
-
-| Graph                              | Giant SCC |
-| ---------------------------------- | --------: |
-| Real lexical graph                 |    ~97.0% |
-| Random graph with similar density  |    ~96.6% |
-| Degree-preserving randomized graph |    ~97.5% |
-
-With an average directed degree of approximately 4.1, a giant strongly connected component is expected from random graph theory.
-
-This was an important negative result.
-
-The project therefore does **not** use giant-SCC size as evidence of semantic organization.
-
-Instead, the focus shifted toward a harder question:
-
-> Can local predictive structure be learned beyond what graph density, degree distribution, memorization, or trivial negative sampling can explain?
-
-That question forms the basis of the current experiments.
-
----
-
-# Experiment 1 — Lexical Link Prediction
-
-The primary experiment treats definition relations as a link-prediction problem.
-
-Given:
-
-```text
-word A
-word B
-```
-
-the model estimates:
-
-```text
-P(A → B)
-```
-
-A subset of genuine lexical edges is hidden before training.
-
-For example:
-
-```text
-trust → confidence
-```
-
-may be removed from the training graph entirely.
-
-The model must then determine whether that hidden relationship is plausible based on the remaining structure.
-
-The important part is that evaluation is performed on relationships the model did not observe during training.
-
----
-
-## Edge splitting
-
-Edges are divided into deterministic:
-
-```text
-train
-validation
-test
-```
-
-sets.
-
-Held-out validation and test edges are removed from the graph representation available during training wherever required to prevent information leakage.
-
-The exact split is stored so experiments can be reproduced.
-
----
-
-# Negative Sampling
-
-Random negative examples alone are too easy.
-
-For example:
-
-```text
-process → pineapple
-```
-
-may allow a network to achieve impressive-looking accuracy without learning meaningful structure.
-
-Closed Lexicon Lab therefore uses several levels of negative difficulty.
-
-## Easy negatives
-
-Randomly selected non-observed edges.
-
-```text
-process → unrelated_word
-```
-
-These provide a basic sanity check but are not considered sufficient evidence of learning.
-
-## Degree-aware negatives
-
-The corrupted target is replaced with a node having similar graph frequency or degree.
-
-This prevents the model from solving the task primarily through node popularity.
-
-## Structural hard negatives
-
-Targets are selected from graph-topologically plausible alternatives.
-
-They may:
-
-* share neighbors
-* occupy similar graph regions
-* have comparable degrees
-* occur at short graph distance
-* have similar structural roles
-
-These negatives are intentionally difficult.
-
-## Local lexical hard negatives
-
-Where possible, difficult corruptions may also be generated using only information contained inside the dataset itself.
-
-No external semantic model is used to select them.
-
----
-
-# Experiment 2 — Definition Consistency
-
-The second experiment evaluates entire definitions.
-
-Input:
-
-```text
-(word, definition)
-```
-
-Output:
-
-```text
-P(definition is structurally consistent with word)
-```
-
-Positive examples are real definitions.
-
-Negative examples are generated automatically.
-
-Possible corruptions include:
-
-* replacing one dependency
-* replacing several dependencies
-* swapping graph-neighbor words
-* replacing high-frequency definition concepts
-* combining parts of definitions from different words
-* replacing a dependency with a structurally plausible alternative
-* exchanging definitions between related nodes
-
-The goal is not merely to distinguish real text from random noise.
-
-Results are therefore reported separately for each corruption difficulty.
-
----
-
-# The 1 / 0 Learning Idea
-
-The project deliberately reduces the training signal to a minimal binary distinction.
-
-```text
-1
-```
-
-means:
-
-> This relationship was observed as internally consistent with the lexicon.
-
-```text
-0
-```
-
-means:
-
-> This example was generated by controlled corruption or negative sampling.
-
-The interesting question is whether repeated exposure to these binary structural decisions is sufficient for a neural network to build representations that generalize to previously unseen lexical relationships.
-
-The system is therefore not given an explicit theory of meaning.
-
-It is only given repeated internal distinctions between observed structure and controlled violations of that structure.
-
----
-
-# Models
-
-The project intentionally begins with small models.
-
-The dataset is small enough that large neural architectures would create severe overfitting risk and make interpretation harder.
-
-Planned model progression:
-
-```text
-random baseline
-        ↓
-degree/popularity baseline
-        ↓
-graph heuristics
-        ↓
-learned node embeddings
-        ↓
-small MLP edge scorer
-        ↓
-graph neural network
-        ↓
-optional text + graph model
-```
-
-Candidate graph architectures include:
-
-* GraphSAGE
-* GCN
-* GAT
-* custom directed message passing
-
-The exact architecture is less important than proving that it improves over simpler baselines.
-
----
-
-# Baselines
-
-A neural network is only interesting if it beats simpler explanations.
-
-Closed Lexicon Lab therefore compares learned models against:
-
-* random prediction
-* node degree
-* target popularity
-* graph distance
-* common-neighbor-style heuristics
-* simple node embeddings
-* dot-product scoring
-* randomized graph controls
-* degree-preserving null models
-
-If a neural model cannot outperform these baselines, that result is reported directly.
-
----
-
-# Evaluation
-
-Accuracy alone is not sufficient.
-
-The project evaluates both binary classification and ranking performance.
-
-Metrics may include:
-
-```text
-ROC-AUC
-PR-AUC
-MRR
-Hits@1
-Hits@5
-Hits@10
-Precision@K
-Recall@K
-```
-
-Results are also separated by negative difficulty.
-
-For example:
-
-```text
-Easy negatives
-Degree-aware negatives
-Structural hard negatives
-```
-
-A model that scores 99% against random negatives but fails against hard negatives is not considered successful.
-
----
-
-# Generalization Tests
-
-A major goal is distinguishing learning from memorization.
-
-Experiments therefore include tests such as:
-
-## Held-out edges
-
-Real relations are completely removed from training and later reconstructed.
-
-## Hard-negative-only evaluation
-
-Models are evaluated without easy random negatives.
-
-## Degree buckets
-
-Performance is measured separately for:
-
-```text
-low-degree words
-medium-degree words
-high-degree words
-```
-
-This helps expose models that simply memorize hubs.
-
-## Inductive evaluation
-
-Where dataset size allows, selected nodes or relation groups may be excluded from training.
-
-The model is then tested on structures it has not directly observed.
-
-## Randomized graph controls
-
-Training can be repeated on randomized or degree-preserving shuffled graphs.
-
-If performance survives structural randomization, the model may be exploiting artifacts rather than lexical organization.
-
-## Label sanity checks
-
-Shuffled-label experiments should cause predictive performance to collapse toward chance.
-
-If they do not, leakage or an implementation problem may exist.
-
----
-
-# Scientific Constraints
-
-The project follows several rules intended to prevent accidental overclaiming.
-
-### No hidden external knowledge
-
-Primary models must not import pretrained semantic representations.
-
-### No train/test leakage
-
-Held-out relations must remain genuinely unseen.
-
-### No success through trivial negatives
-
-Hard negatives are part of the main evaluation.
-
-### No cherry-picked seeds
-
-Important experiments are repeated over multiple random seeds.
-
-Results are reported as:
-
-```text
-mean ± standard deviation
-```
-
-### No hidden failures
-
-Negative results remain results.
-
-If the system fails to generalize, that is reported rather than disguised through easier evaluation.
-
----
-
-# What this project does NOT claim
-
-Closed Lexicon Lab does not claim to prove:
-
-* machine understanding
-* consciousness
-* grounded semantics
-* human-like language acquisition
-* philosophical truth or falsity
-* that graph connectivity itself creates meaning
-
-A successful experiment would support a narrower claim:
-
-> A model can learn predictive regularities from the internal structure of a self-referential lexicon and use them to reconstruct or discriminate lexical relationships that were not directly observed during training.
-
-That is the claim the experiments are designed to test.
-
----
-
-# Reproducibility
-
-Experiments should be reproducible by default.
-
-The project aims to provide:
-
-* fixed random seeds
-* deterministic dataset splits
-* stored split manifests
-* configuration files
-* experiment metadata
-* model checkpoints
-* CPU execution
-* optional automatic GPU acceleration
-* JSON result exports
-* CSV summaries
-* parameter counts
-* training curves
-* early stopping
-* explicit logging
-* multiple-seed evaluation
-
-The initial dataset is intentionally small enough that core experiments should remain practical on ordinary hardware.
-
----
-
-# Planned Repository Structure
-
-```text
-closed-lexicon-lab/
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── graph/
-│   ├── build_graph.py
-│   ├── statistics.py
-│   ├── scc.py
-│   └── null_models.py
-│
-├── training/
-│   ├── splits.py
-│   ├── positives.py
-│   ├── negatives.py
-│   └── hard_negatives.py
-│
-├── models/
-│   ├── baselines.py
-│   ├── embeddings.py
-│   ├── edge_mlp.py
-│   └── graph_model.py
-│
-├── experiments/
-│   ├── edge_reconstruction.py
-│   ├── definition_consistency.py
-│   ├── null_model.py
-│   └── inductive_generalization.py
-│
-├── evaluation/
-│   ├── metrics.py
-│   └── ranking.py
-│
-├── results/
-│
-├── scripts/
-│
-├── tests/
-│
-├── configs/
-│
-└── README.md
-```
-
-The exact structure may evolve during implementation.
-
----
-
-# Example
-
-Suppose the real lexicon contains:
-
-```text
-accurate → correct
-```
-
-During training this edge may be hidden.
-
-The model receives the remaining graph and later ranks possible targets:
-
-```text
-accurate → correct       0.91
-accurate → exact         0.78
-accurate → state         0.21
-accurate → furniture     0.03
-```
-
-If `correct` was genuinely held out and the model ranks it highly, the system has reconstructed an unseen lexical relation from surrounding structure.
-
-That is considerably more interesting than simply memorizing existing dictionary edges.
-
----
-
-# Research Questions
-
-Closed Lexicon Lab currently focuses on several questions:
-
-1. Can hidden definition relationships be reconstructed from the rest of the lexical graph?
-
-2. Does a neural graph model outperform graph heuristics and simple embeddings?
-
-3. How much performance disappears when random negatives are replaced by hard structural negatives?
-
-4. Do useful representations emerge despite the lexicon being highly self-referential?
-
-5. How much apparent performance can be explained purely by node degree or graph density?
-
-6. Does degree-preserving graph randomization destroy predictive performance?
-
-7. Can binary structural supervision produce useful internal representations without external semantic labels?
-
-8. Which lexical relations are easiest and hardest to reconstruct?
-
-9. Do low-frequency words benefit from information propagated through highly connected lexical concepts?
-
-10. What structural information, if any, remains predictive after trivial graph statistics are controlled for?
-
----
-
-# Status
-
-This project is experimental.
-
-The original embedding experiment showed that simple word-context training on a small single-definition dataset was insufficient for reliable semantic similarity.
-
-Subsequent graph analysis revealed a giant strongly connected component, but null-model testing demonstrated that this was largely expected from graph density.
-
-Those negative results directly motivated the current design.
-
-Instead of asking whether the lexicon merely looks highly connected, Closed Lexicon Lab now asks whether its specific relationships contain enough information to support **out-of-sample prediction**.
-
-That experiment is the real test.
-
----
-
-# Philosophy
-
-The purpose of this repository is not to make the dataset appear more intelligent than it is.
-
-The purpose is to keep removing simpler explanations.
-
-If a result can be explained by:
-
-```text
-density
-degree
-memorization
-data leakage
-easy negatives
-random chance
-```
-
-then that explanation should win.
-
-Only whatever remains after those controls becomes interesting.
-
----
-
-## License
-
-License to be determined.
-
----
-
-## Experimental Disclaimer
-
-This repository contains exploratory research software.
-
-Results should be interpreted as properties of the tested dataset, graph construction, sampling strategy, and model configuration unless independently reproduced on additional lexicons.
+Each script accepts `--seeds 0 1 2 ...` to override the config's seed list. All
+configs are YAML under `experiments/*/config.yaml` — no hyperparameters are hardcoded
+in the training code. Every run writes seeded, deterministic split artifacts
+(`data/processed/splits/`), model checkpoints (`results/checkpoints/`), and a JSON
+result file stamped with seed, config, git commit hash, and timestamp
+(`training/utils.run_metadata`). GPU is used automatically via
+`torch.cuda.is_available()`; the environment this was built in only had a CPU-only
+PyTorch wheel available (network constraints — see commit history), so all reported
+numbers above are CPU runs; nothing in the code path is GPU-specific.
+
+Two hyperparameter choices were tuned by measurement, not guessed, and are documented
+inline in the relevant `config.yaml`: the embedding baseline's learning rate/patience
+(the default `lr=0.01, patience=20` left it stuck at chance under full-batch
+gradient descent — sparse per-node rows only get gradient when their node appears in
+a batch, so it converges much slower than the GNN's shared weights) and the GNN's/
+corruption model's patience (too-short patience was measured to trip early stopping
+before validation performance plateaus).

@@ -1,0 +1,100 @@
+{
+  "n_nodes": 2707,
+  "n_edges": 12405,
+  "mean_out_degree": 4.58256372367935,
+  "mean_in_degree": 4.58256372367935,
+  "n_sccs": 8,
+  "giant_scc_size": 2700,
+  "giant_scc_fraction": 0.9974141115626154,
+  "n_isolated_nodes": 0,
+  "top_in_degree_words": [
+    [
+      "something",
+      511
+    ],
+    [
+      "from",
+      154
+    ],
+    [
+      "act",
+      108
+    ],
+    [
+      "state",
+      86
+    ],
+    [
+      "being",
+      78
+    ],
+    [
+      "action",
+      76
+    ],
+    [
+      "one",
+      72
+    ],
+    [
+      "time",
+      68
+    ],
+    [
+      "into",
+      66
+    ],
+    [
+      "another",
+      65
+    ],
+    [
+      "parts",
+      65
+    ],
+    [
+      "not",
+      64
+    ],
+    [
+      "having",
+      61
+    ],
+    [
+      "multiple",
+      59
+    ],
+    [
+      "through",
+      59
+    ],
+    [
+      "toward",
+      59
+    ],
+    [
+      "between",
+      57
+    ],
+    [
+      "place",
+      57
+    ],
+    [
+      "process",
+      57
+    ],
+    [
+      "without",
+      57
+    ]
+  ],
+  "null_model_comparison": {
+    "real_giant_scc_fraction": 0.9974141115626154,
+    "erdos_renyi_giant_scc_fraction_mean": 0.9793867750277059,
+    "erdos_renyi_giant_scc_fraction_std": 0.0026267290483385558,
+    "config_model_giant_scc_fraction_mean": 0.9971185814554857,
+    "config_model_giant_scc_fraction_std": 0.0010290645199249574,
+    "n_trials": 5
+  }
+}

@@ -1,0 +1,33 @@
+[project]
+name = "closed-lexicon-lab"
+version = "0.1.0"
+description = "Self-supervised link prediction and corruption detection on a closed, self-referential lexicon."
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "networkx>=3.2",
+    "scikit-learn>=1.4",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = [
+    "data",
+    "graph",
+    "training",
+    "models",
+    "experiments",
+    "experiments.exp1_link_prediction",
+    "experiments.exp2_corruption_detection",
+    "experiments.generalization",
+    "scripts",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

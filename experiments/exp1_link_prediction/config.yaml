@@ -1,0 +1,40 @@
+# Experiment 1: edge reconstruction / link prediction.
+seeds: [0, 1, 2]
+
+split:
+  train_frac: 0.70
+  val_frac: 0.15
+  # remaining 0.15 -> test
+
+negatives:
+  train_levels: [easy, degree_aware, hard_structural]  # mixed 1:1:1 during training
+  eval_levels: [easy, degree_aware, hard_structural, lexical]  # all 4 reported at eval time
+  eval_pool_size: 49  # candidate pool size per query for ranking metrics (1 true + 49 negatives)
+
+gnn:
+  hidden_dim: 32
+  n_layers: 2
+  dropout: 0.3
+  lr: 0.01
+  weight_decay: 0.0005
+  max_epochs: 400
+  patience: 40
+  val_check_every: 1
+  # patience=20 was measured to stop training well before val ROC-AUC plateaus
+  # (0.52 vs 0.63 achievable); patience=40 lets it reach a real plateau.
+
+embedding_baseline:
+  dim: 32
+  lr: 0.1
+  weight_decay: 0.0001
+  max_epochs: 500
+  patience: 60
+  # Full-batch gradient descent on a sparse per-node embedding table converges much
+  # slower than the GNN's shared aggregation weights (each node's row only gets a
+  # gradient when that node appears in a batch). lr=0.01/patience=20 left it stuck at
+  # chance (val ROC-AUC ~0.49-0.53); lr=0.1/patience=60 reaches ~0.59 before plateauing.
+
+paths:
+  results_dir: results/exp1_link_prediction
+  checkpoints_dir: results/checkpoints/exp1_link_prediction
+  splits_dir: data/processed/splits

@@ -1,0 +1,43 @@
+# Generalization tests: inductive held-out-node eval, degree-bucket eval on
+# Experiment 1's trained GNN, and a randomized-graph (degree-preserving configuration
+# model) sanity check re-using graph/null_models.py.
+seeds: [0, 1, 2]
+
+inductive:
+  held_out_frac: 0.10
+  context_frac: 0.50
+  train_levels: [easy, degree_aware, hard_structural]
+  eval_levels: [easy, degree_aware, hard_structural, lexical]
+  eval_pool_size: 49
+
+degree_bucket:
+  n_buckets: 4
+  eval_pool_size: 49
+  eval_level: pooled  # use easy+degree_aware+hard_structural mixed pool for the bucket breakdown
+
+randomized_graph:
+  n_trials: 3
+  train_levels: [easy, degree_aware, hard_structural]
+  eval_levels: [easy, degree_aware, hard_structural, lexical]
+  eval_pool_size: 49
+  split:
+    train_frac: 0.70
+    val_frac: 0.15
+
+gnn:
+  # Matches experiments/exp1_link_prediction/config.yaml's tuned GNN hyperparameters
+  # (patience=20 was measured to stop before val ROC-AUC plateaus).
+  hidden_dim: 32
+  n_layers: 2
+  dropout: 0.3
+  lr: 0.01
+  weight_decay: 0.0005
+  max_epochs: 400
+  patience: 40
+
+paths:
+  exp1_results_dir: results/exp1_link_prediction
+  exp1_checkpoints_dir: results/checkpoints/exp1_link_prediction
+  exp1_splits_dir: data/processed/splits
+  results_dir: results/generalization
+  checkpoints_dir: results/checkpoints/generalization

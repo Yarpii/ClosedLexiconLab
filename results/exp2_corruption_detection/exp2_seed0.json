@@ -1,0 +1,139 @@
+{
+  "seed": 0,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split": {
+      "train_frac": 0.7,
+      "val_frac": 0.15
+    },
+    "corruption": {
+      "train_levels": [
+        "single_swap",
+        "multi_swap",
+        "neighbor_swap",
+        "definition_swap",
+        "structural_hard"
+      ],
+      "eval_levels": [
+        "single_swap",
+        "multi_swap",
+        "neighbor_swap",
+        "definition_swap",
+        "structural_hard"
+      ]
+    },
+    "model": {
+      "dim": 32,
+      "dropout": 0.3,
+      "lr": 0.02,
+      "weight_decay": 0.0005,
+      "max_epochs": 300,
+      "patience": 40
+    },
+    "paths": {
+      "results_dir": "results/exp2_corruption_detection",
+      "checkpoints_dir": "results/checkpoints/exp2_corruption_detection",
+      "splits_dir": "data/processed/splits"
+    }
+  },
+  "git_commit": "1c6e361e62a22846610ff5df3cb3db3f7d8267ce",
+  "timestamp_utc": "2026-08-11T02:27:55.933959+00:00",
+  "results": {
+    "single_swap": {
+      "classification": {
+        "roc_auc": 0.5781018901412022,
+        "pr_auc": 0.5758049284435532,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "multi_swap": {
+      "classification": {
+        "roc_auc": 0.8959969574220188,
+        "pr_auc": 0.9145207677647558,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "neighbor_swap": {
+      "classification": {
+        "roc_auc": 0.5691975200574709,
+        "pr_auc": 0.5522759117214584,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "definition_swap": {
+      "classification": {
+        "roc_auc": 0.4129333711643294,
+        "pr_auc": 0.4529252011507566,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "structural_hard": {
+      "classification": {
+        "roc_auc": 0.5661790895206128,
+        "pr_auc": 0.5639013131092041,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "pooled_all_levels": {
+      "classification": {
+        "roc_auc": 0.6044817656611268,
+        "pr_auc": 0.5770176532712383,
+        "n_pos": 2035,
+        "n_neg": 2035
+      },
+      "n_words": 407
+    }
+  },
+  "training": {
+    "n_epochs_trained": 94,
+    "best_val_roc_auc": 0.6169465408041933,
+    "history_tail": [
+      {
+        "epoch": 89,
+        "train_loss": 0.4146777093410492,
+        "val_loss": 0.4449792206287384,
+        "val_roc_auc": 0.6147152321094906
+      },
+      {
+        "epoch": 90,
+        "train_loss": 0.4155585765838623,
+        "val_loss": 0.44518470764160156,
+        "val_roc_auc": 0.6136936106190396
+      },
+      {
+        "epoch": 91,
+        "train_loss": 0.41178715229034424,
+        "val_loss": 0.44507017731666565,
+        "val_roc_auc": 0.6124014171661529
+      },
+      {
+        "epoch": 92,
+        "train_loss": 0.4115612506866455,
+        "val_loss": 0.44773736596107483,
+        "val_roc_auc": 0.6117692737023466
+      },
+      {
+        "epoch": 93,
+        "train_loss": 0.41012343764305115,
+        "val_loss": 0.44650253653526306,
+        "val_roc_auc": 0.6116564342740664
+      }
+    ]
+  },
+  "param_count": 90689,
+  "n_test_words": 407
+}
