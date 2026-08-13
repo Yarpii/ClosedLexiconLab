@@ -5,13 +5,34 @@ self-referential lexicon (~2707 words, each defined only in terms of other words
 the same list) — with no pretrained language models, no external embeddings, and no
 externally-assigned semantic labels anywhere in the primary pipeline.
 
+> **Research release status:** experiments 1–20, seeded result summaries, figures,
+> tests, and a 500k-entry data-pipeline stress test are included. Before a public
+> upload, document the provenance and redistribution terms of the bundled raw
+> lexicon; see [Data and artifact terms](DATA_AND_ARTIFACTS.md).
+
+## Start here
+
+- [Research paper](docs/PAPER.md) — compact methods, results, claims, and limitations
+- [Reproducibility guide](docs/REPRODUCIBILITY.md) — environment and exact commands
+- [Results index](docs/RESULTS_INDEX.md) — experiment-to-artifact map
+- [Data card](docs/DATA_CARD.md) and [model card](docs/MODEL_CARD.md)
+- [Contributing](CONTRIBUTING.md), [citation](CITATION.cff), and [license](LICENSE)
+- [Publication checklist](docs/PUBLICATION_CHECKLIST.md) — three owner decisions before upload
+
+The main finding is not that a small model has acquired general language
+understanding. It is narrower and experimentally useful: informed word rows enable
+closed-lexicon compatibility learning; contrastive retrieval, ordered character
+encoding, and definition content each contribute measurable signal; and controlled
+three-step knowledge is present even when a decoder trained only on shorter chains
+cannot freely express it. Length-matched training repairs that last bottleneck.
+
 ## Research question
 
 **Can a neural network learn local/structural coherence within this closed lexicon —
 without externally-assigned semantic labels — in a way that demonstrably generalizes
 to hidden relations, rather than only reproducing density/degree?**
 
-This is explicitly *not* the question "does the model learn meaning". See
+This is explicitly *not* a claim that the model has general language understanding. See
 [Scientific integrity / what this does and doesn't show](#what-this-does-and-doesnt-show)
 below — none of the claims in this document go further than that scope, on purpose.
 
@@ -207,76 +228,66 @@ hard-structural logic for corruption levels 5 and 3 respectively, so "hard" mean
 same thing in both experiments. Hard/degree corruption candidates for a val/test
 word are computed on the **subgraph induced by train words only**
 (`training/splits.induced_subgraph_edges`), so a held-out word's own connectivity
-never informs which corruption candidates are considered plausible for it.
+never informs which corruption candidates are considered plausible for it. Whole
+definition swaps are also split-local: train targets borrow only train definitions,
+validation targets only validation definitions, and test targets only test
+definitions.
 
 Model: `CorruptionDetector` (90.7k params) — word and definition tokens share one
 embedding table trained from scratch (no pretrained vectors, see `data/text_vocab.py`);
 the definition encoder is a **mean-pool**, not a recurrent/attention encoder, on
-purpose (~2700 positive training examples total is a real overfitting risk for a
+purpose (~1900 positive training examples per split is a real overfitting risk for a
 higher-capacity sequence encoder, and the corruption levels being detected are about
 *which* tokens appear, not their order).
 
-**3 seeds, mean ± std, test set (407 words), ROC-AUC:**
+### Data-integrity correction and full rerun
+
+An audit found that the original `definition_swap` implementation sampled borrowed
+definitions from all 2,707 words, despite the word-level split. Consequently every
+test definition had appeared as a negative training example—typically 66–86 times.
+This directly contradicted its positive test label and caused the earlier systematic
+below-chance result. The generator now requires a split-local definition pool, with
+regression tests enforcing the boundary. All Experiment 2 controls, diagnostics,
+encoder/objective ablations, aggregates, and figures below were regenerated from
+scratch after the fix. The superseded pre-fix metrics are not used in any conclusion.
+
+**Corrected 3-seed result, mean ± std, test set (407 words):**
 
 | corruption level | ROC-AUC | PR-AUC |
 |---|---|---|
-| single_swap (1 token replaced) | 0.587 ± 0.007 | 0.579 |
-| multi_swap (all dependency tokens replaced) | **0.893 ± 0.012** | 0.911 |
-| neighbor_swap (topologically-close replacement) | 0.562 ± 0.007 | 0.554 |
-| definition_swap (whole definition borrowed from elsewhere) | **0.434 ± 0.009** | 0.470 |
-| structural_hard (degree-matched replacement) | 0.564 ± 0.005 | 0.555 |
-| pooled (all levels) | 0.608 ± 0.002 | 0.581 |
+| single_swap (1 token replaced) | 0.607 ± 0.009 | 0.595 ± 0.008 |
+| multi_swap (all dependency tokens replaced) | **0.915 ± 0.010** | **0.928 ± 0.008** |
+| neighbor_swap (topologically-close replacement) | 0.575 ± 0.009 | 0.565 ± 0.013 |
+| definition_swap (whole definition borrowed within split) | 0.494 ± 0.010 | 0.506 ± 0.014 |
+| structural_hard (degree-matched replacement) | 0.570 ± 0.006 | 0.555 ± 0.011 |
+| pooled (all levels) | **0.632 ± 0.004** | 0.599 ± 0.002 |
 
-**Honest reading — including the one result that doesn't fit the story:**
+**Honest reading:**
 
-- `multi_swap` is detected well (0.89): replacing *all* dependency tokens leaves a
+- `multi_swap` is detected well (0.915): replacing *all* dependency tokens leaves a
   strong signal for a mean-pooled representation to pick up.
-- `single_swap`, `neighbor_swap`, `structural_hard` are all modest (0.56–0.58) —
+- `single_swap`, `neighbor_swap`, and `structural_hard` are modest (0.57–0.61):
   consistent, above-chance, but far from strong. A single token swap is diluted by
-  averaging over the rest of the (typically 8–12 token) definition.
-- `definition_swap` scores **0.434 — below chance, consistently across all 3 seeds**
-  (std 0.009, not noise). This was not expected: swapping in a *completely unrelated*
-  real definition should intuitively be the easiest corruption to catch. It is
-  reported here as-is rather than tuned away. A plausible (not confirmed) explanation:
-  under mean-pooling, a real definition borrowed from elsewhere still averages to a
-  "typical definition-shaped" vector, and the classifier may have partly learned "does
-  this look like a generic/average definition" rather than "does this belong to word
-  W specifically" — borrowed real definitions can look *more* generic than the
-  target word's own (possibly distinctive) real definition, inverting the intended
-  signal. This is flagged as an open question, not resolved.
+  averaging over the rest of a definition.
+- Correcting the leakage moves `definition_swap` from the invalid pre-fix
+  `0.434 ± 0.009` to `0.494 ± 0.010`. The inversion is gone, but the detector still
+  does not learn held-out word/definition compatibility. That remaining chance-level
+  result is now the valid scientific finding.
 
 ### Follow-up diagnosis of `definition_swap`
 
-A read-only follow-up replays the exact saved test corruptions and uses the existing
-checkpoints without retraining (`scripts/run_definition_swap_diagnosis.py`). The
-recomputed neural ROC-AUC matches every saved seed result exactly. Its main finding is
-that the mean-pooling/genericity hypothesis is **partially supported**, but is not a
-complete explanation:
+A read-only follow-up replays the corrected test corruptions and verifies them against
+the saved metrics (`scripts/run_definition_swap_diagnosis.py`):
 
 | seed | detector ROC-AUC | scalar-only baseline ROC-AUC | correct-pair score delta > 0 |
 |---|---:|---:|---:|
-| 0 | 0.428 | 0.569 | 41.3% |
-| 1 | 0.426 | 0.456 | 41.5% |
-| 2 | 0.446 | 0.540 | 43.7% |
+| 0 | 0.505 | 0.510 | 49.9% |
+| 1 | 0.481 | 0.468 | 46.9% |
+| 2 | 0.495 | 0.522 | 47.9% |
 
-Across all seeds, `score(own) - score(borrowed)` is very strongly negatively related
-to the borrowed-minus-own mean-vector norm (Pearson `r = -0.848, -0.933, -0.844`)
-and positively related to borrowed-minus-own cosine distance from the train-definition
-centroid (`r = 0.463, 0.626, 0.443`; all `p < 1e-20`). In other words, a borrowed
-definition that mean-pools to a higher-norm, more centroid-typical vector is especially
-likely to be preferred by the detector. Length and mean token frequency show little
-consistent relationship, while median token frequency has a smaller consistent
-effect.
-
-The scalar control does **not** consistently reproduce the detector's inversion: it
-is above chance for seeds 0 and 2 but below chance for seed 1. Therefore genericity
-and pooled-vector geometry explain a substantial, stable part of the behavior, but
-the selected scalar statistics alone do not explain the entire anomaly; the learned
-word/definition interaction still contributes something not captured by this control.
-The before/after-pooling export uses the 11 target words shared by all three test
-splits (the full cross-seed intersection, rather than cherry-picking 20 unavailable
-shared examples). Full per-seed distributions, Pearson/Spearman tests, token-level
-details, and baseline coefficients are in the exports for
+Both the detector and the standalone scalar baseline are now around chance, and the
+detector prefers the correct member of a pair about half the time. Full per-seed
+distributions, correlations, token-level details, and coefficients are exported for
 [seed 0](results/exp2_corruption_detection/diagnostics/definition_swap_seed0.json),
 [seed 1](results/exp2_corruption_detection/diagnostics/definition_swap_seed1.json),
 [seed 2](results/exp2_corruption_detection/diagnostics/definition_swap_seed2.json),
@@ -284,59 +295,19 @@ and the compact [per-seed summary](results/exp2_corruption_detection/diagnostics
 
 #### Paired-delta control
 
-The original scalar baseline classifies definitions one at a time. A follow-up asks
-the more direct question: can the six *borrowed-minus-own* scalar deltas reproduce
-which member of each pair the frozen detector prefers? A default, untuned logistic
-regression is fit per seed on train pairs. For ROC-AUC, every pair is represented in
-both orientations (`delta` and `-delta`); otherwise ground truth would always be
-“own” and contain only one class.
+A logistic regression on six borrowed-minus-own scalar deltas can still reproduce
+the detector's *preference*, but no longer predicts correctness:
 
-| seed | vs. detector ROC-AUC | vs. detector accuracy | vs. ground-truth ROC-AUC | vs. ground-truth accuracy |
-|---|---:|---:|---:|---:|
-| 0 | 0.986 | 0.931 | 0.388 | 0.413 |
-| 1 | 0.999 | 0.990 | 0.393 | 0.415 |
-| 2 | 0.994 | 0.956 | 0.417 | 0.432 |
-
-This resolves the apparent conflict: absolute scalar features do not reliably label
-an individual definition, but their *relative geometry within a swapped pair* almost
-fully reproduces the detector's preference—and reproduces its error, not coherence.
-The dominant standardized coefficient is pooled-vector norm (`-7.69`, `-11.63`,
-`-8.72` for borrowed-minus-own), followed by positive cosine-distance coefficients
-(`3.17`, `3.09`, `4.26`). Their signs match the earlier pairwise correlations:
-higher borrowed norm pushes the model toward the borrowed definition, while a
-borrowed vector farther from the train centroid pushes it back toward the real one.
-All paired metrics and six coefficients are included in the same per-seed diagnostic
-exports linked above.
-
-#### Inference-only norm-normalization rescore
-
-As a causal probe, the existing checkpoints were evaluated again after L2-normalizing
-the mean-pooled definition vector immediately before the frozen classifier head. No
-weights, splits, or corruption examples changed; replayed unnormalized metrics were
-verified against all five saved per-seed results before rescoring.
-
-| level | seed 0 ROC-AUC | seed 1 ROC-AUC | seed 2 ROC-AUC |
+| seed | preference ROC-AUC | preference accuracy | correctness ROC-AUC |
 |---|---:|---:|---:|
-| single_swap | 0.594 → 0.583 | 0.589 → 0.547 | 0.578 → 0.549 |
-| multi_swap | 0.897 → 0.892 | 0.904 → 0.836 | 0.877 → 0.863 |
-| neighbor_swap | 0.554 → 0.550 | 0.570 → 0.528 | 0.562 → 0.532 |
-| definition_swap | **0.428 → 0.437** | **0.426 → 0.441** | **0.446 → 0.447** |
-| structural_hard | 0.570 → 0.564 | 0.558 → 0.523 | 0.565 → 0.538 |
+| 0 | 0.969 | 0.897 | 0.499 |
+| 1 | 0.999 | 0.980 | 0.471 |
+| 2 | 1.000 | 0.990 | 0.480 |
 
-`definition_swap` improves only partially (`+0.001` to `+0.015`) and remains below
-chance for every seed. Meanwhile all four other levels decline, with the largest
-drop on seed 1's `multi_swap` (`-0.068`). The normalized paired-delta control's norm
-coefficient falls from `-7.69/-11.63/-8.72` to `-0.056/-0.075/-0.017`, confirming
-that the intervention removes the intended signal, but scalar deltas still reproduce
-the normalized detector's preference with ROC-AUC `0.828/0.991/0.891`. Directional
-geometry—particularly centroid distance—therefore survives normalization.
-
-Under the stated decision rule, fixed blanket normalization is **not** a clean cheap
-fix: norm is a real contributor but not the whole mechanism, and norm was useful for
-the other corruption levels. The evidence supports testing a larger encoder or
-training-objective change next, rather than baking unconditional L2 normalization
-into a retrained model without further study. PR-AUC changes and the normalized
-paired-control coefficients are included in the same per-seed exports.
+This is a model-behavior diagnostic, not evidence of a successful shortcut: scalar
+geometry explains which arbitrary choice the chance-level detector makes, but that
+choice has no useful relation to the correct definition. Inference-only L2
+normalization also does not help (`0.505→0.489`, `0.481→0.470`, `0.495→0.477`).
 
 #### Encoder/objective 2×2 ablation
 
@@ -353,67 +324,725 @@ Primary result below is `ROC-AUC mean±std / PR-AUC mean±std` over seeds 0/1/2:
 
 | cell | single | multi | neighbor | definition | structural | pooled |
 |---|---|---|---|---|---|---|
-| A0×B0 mean+BCE | 0.587±0.007 / 0.579±0.012 | **0.893±0.012 / 0.911±0.004** | **0.562±0.007 / 0.554±0.014** | 0.434±0.009 / 0.470±0.011 | 0.564±0.005 / 0.555±0.001 | **0.608±0.002 / 0.581±0.007** |
-| A0×B1 mean+pairwise | 0.581±0.008 / 0.574±0.009 | 0.884±0.007 / 0.907±0.003 | 0.556±0.010 / 0.554±0.012 | **0.439±0.020 / 0.468±0.015** | 0.557±0.004 / 0.551±0.003 | 0.603±0.003 / 0.579±0.006 |
-| A1×B0 BiGRU+BCE | 0.580±0.000 / 0.572±0.003 | 0.869±0.006 / 0.887±0.006 | 0.559±0.010 / 0.554±0.013 | 0.435±0.023 / **0.475±0.019** | **0.565±0.004 / 0.554±0.001** | 0.601±0.006 / 0.579±0.009 |
-| A1×B1 BiGRU+pairwise | 0.580±0.007 / 0.577±0.005 | 0.868±0.011 / 0.894±0.006 | 0.557±0.010 / 0.554±0.009 | 0.427±0.004 / 0.468±0.008 | 0.560±0.004 / 0.553±0.001 | 0.599±0.004 / 0.578±0.006 |
+| A0×B0 mean+BCE | **0.607±0.009 / 0.595±0.008** | **0.915±0.010 / 0.928±0.008** | **0.575±0.009 / 0.565±0.013** | 0.494±0.010 / **0.506±0.014** | 0.570±0.006 / 0.555±0.011 | **0.632±0.004 / 0.599±0.002** |
+| A0×B1 mean+pairwise | 0.599±0.007 / 0.588±0.005 | 0.910±0.019 / 0.922±0.018 | 0.567±0.007 / 0.561±0.009 | 0.494±0.006 / 0.503±0.009 | 0.569±0.002 / **0.563±0.008** | 0.628±0.004 / **0.598±0.002** |
+| A1×B0 BiGRU+BCE | 0.601±0.010 / 0.582±0.003 | 0.879±0.010 / 0.888±0.013 | 0.574±0.002 / **0.567±0.007** | **0.503±0.003 / 0.503±0.002** | **0.573±0.013 / 0.562±0.018** | 0.626±0.004 / 0.594±0.003 |
+| A1×B1 BiGRU+pairwise | 0.597±0.010 / 0.578±0.019 | 0.891±0.014 / 0.897±0.019 | 0.574±0.013 / 0.565±0.011 | **0.503±0.008 / 0.503±0.006** | 0.571±0.004 / 0.560±0.008 | 0.627±0.004 / 0.594±0.009 |
 
-Per-seed values (`ROC-AUC / PR-AUC`) show that no aggregate hides a consistently
-successful seed:
-
-| cell/seed | single | multi | neighbor | definition | structural | pooled |
-|---|---|---|---|---|---|---|
-| A0×B0 / 0 | 0.594/0.582 | 0.897/0.914 | 0.554/0.540 | 0.428/0.454 | 0.570/0.556 | 0.609/0.574 |
-| A0×B0 / 1 | 0.589/0.592 | 0.904/0.915 | 0.570/0.572 | 0.426/0.477 | 0.558/0.554 | 0.609/0.591 |
-| A0×B0 / 2 | 0.578/0.563 | 0.877/0.905 | 0.562/0.549 | 0.446/0.478 | 0.565/0.555 | 0.606/0.579 |
-| A0×B1 / 0 | 0.592/0.585 | 0.889/0.908 | 0.542/0.540 | 0.411/0.448 | 0.562/0.554 | 0.599/0.571 |
-| A0×B1 / 1 | 0.576/0.573 | 0.889/0.910 | 0.564/0.569 | 0.452/0.481 | 0.553/0.547 | 0.607/0.586 |
-| A0×B1 / 2 | 0.575/0.564 | 0.874/0.904 | 0.561/0.552 | 0.454/0.476 | 0.557/0.553 | 0.604/0.579 |
-| A1×B0 / 0 | 0.581/0.573 | 0.860/0.880 | 0.546/0.537 | 0.425/0.458 | 0.560/0.552 | 0.594/0.569 |
-| A1×B0 / 1 | 0.580/0.568 | 0.876/0.893 | 0.562/0.568 | 0.466/0.501 | 0.565/0.555 | 0.610/0.590 |
-| A1×B0 / 2 | 0.580/0.575 | 0.870/0.889 | 0.570/0.556 | 0.413/0.465 | 0.569/0.555 | 0.600/0.577 |
-| A1×B1 / 0 | 0.586/0.580 | 0.870/0.898 | 0.544/0.543 | 0.428/0.460 | 0.555/0.552 | 0.597/0.572 |
-| A1×B1 / 1 | 0.584/0.581 | 0.881/0.900 | 0.562/0.566 | 0.432/0.480 | 0.561/0.553 | 0.604/0.586 |
-| A1×B1 / 2 | 0.571/0.570 | 0.853/0.886 | 0.566/0.554 | 0.422/0.466 | 0.565/0.553 | 0.595/0.575 |
-
-The shortcut diagnostic also remains high:
-
-| cell | seed 0 | seed 1 | seed 2 | mean±std |
-|---|---:|---:|---:|---:|
-| A0×B0 | 0.986 | 0.999 | 0.994 | 0.993±0.006 |
-| A0×B1 | 0.998 | 0.999 | 0.997 | 0.998±0.001 |
-| A1×B0 | 0.941 | 0.995 | 0.746 | 0.894±0.107 |
-| A1×B1 | 1.000 | 0.998 | 0.996 | 0.998±0.002 |
-
-Neither factor fixes the anomaly. Pairwise training alone changes mean
-`definition_swap` ROC-AUC by only `+0.005` while slightly lowering every other
-aggregate and making scalar deltas even more predictive of model preference. The
-BiGRU alone changes it by `+0.001`, lowers `multi_swap` and pooled performance, and
-reduces shortcut predictability inconsistently (only seed 2 falls substantially).
-Their interaction is negative: A1×B1 reaches `0.427`, below the control, while its
-shortcut AUC returns to `0.998`. Parameter count rises only from 90,689 to 95,489,
-so this is a deliberately small encoder comparison rather than a capacity contest.
-
-The documented outcome is therefore that neither order preservation, the pairwise
-objective, nor their combination gets `definition_swap` meaningfully above chance
-while preserving the other levels. The shortcut appears more deeply tied to this
-dataset/task construction than either isolated design choice resolves. Per-seed
-training histories, metadata, parameter counts, full metrics, and paired-control
-coefficients are exported under
+The corrected ablation is consistent across seeds: mean+BCE remains best overall,
+while both BiGRU cells reach only `0.503` on `definition_swap`, a negligible change
+from chance. Pairwise training does not improve the task. Order preservation and the
+alternative objective therefore do not solve the remaining lack of transferable
+word/definition matching. Parameter count rises only from 90,689 to 95,489, so this
+remains a small encoder comparison rather than a capacity contest. Per-seed training
+histories, metadata, full metrics, and paired-control coefficients are exported under
 [the encoder-ablation results directory](results/exp2_corruption_detection/encoder_ablation/aggregate.json).
 
 ![Visual summary of the encoder/objective ablation](results/exp2_corruption_detection/encoder_ablation/ablation_summary.png)
 
 The left panel shows performance per corruption type (the dashed line is chance),
-the middle panel isolates the unusually large `definition_swap` deficit, and the
-right panel shows how strongly simple scalar deltas still predict the detector's
-preference. Training curves can be generated with
-`python scripts/plot_encoder_ablation.py`. Existing result files retained only the
-last five epochs. They are therefore shown as four separate model panels, aligned
-from four epochs before stopping to the stopping epoch (`0`); future runs export and
-show the complete history.
+the middle panel isolates the remaining `definition_swap` performance gap, and the
+right panel shows how strongly scalar deltas predict the detector's preference—not
+whether that preference is correct. Regenerate both figures with
+`python scripts/plot_encoder_ablation.py`. The reruns contain complete histories.
 
-![Training and validation curves (tail view for the existing runs)](results/exp2_corruption_detection/encoder_ablation/training_curves.png)
+![Complete validation curves for the corrected runs](results/exp2_corruption_detection/encoder_ablation/training_curves.png)
+
+## Experiment 3: is the task learnable with an informed word representation?
+
+Experiment 2 holds target words out entirely. Because the model represents a target
+as an embedding-table row, many held-out targets receive little or no semantic
+training signal: about 15–16% never occur in a train definition, and roughly half
+occur at most once. Experiment 3 separates model capability from this information
+bottleneck in two ways.
+
+First, a deliberately **transductive known-word ceiling** trains on all 2,707 real
+word/definition entries, then evaluates independent validation and test corruption
+streams. This is a valid closed-lexicon consistency test, but not an unseen-word
+generalization claim: the positive dictionary entries are known and may be memorized.
+
+| corruption level | unseen target words (Exp. 2) | known target words (Exp. 3) |
+|---|---:|---:|
+| single_swap | 0.607 ± 0.009 | **0.884 ± 0.005** |
+| multi_swap | 0.915 ± 0.010 | **0.986 ± 0.002** |
+| neighbor_swap | 0.575 ± 0.009 | **0.895 ± 0.005** |
+| definition_swap | 0.494 ± 0.010 | **0.933 ± 0.002** |
+| structural_hard | 0.570 ± 0.006 | **0.849 ± 0.005** |
+| pooled | 0.632 ± 0.004 | **0.909 ± 0.003** |
+
+The same 90,689-parameter mean+BCE model therefore can learn word/definition
+compatibility when its target-word rows are informed. The corrected chance-level
+inductive result is not primarily a capacity or optimization failure. All three
+known-word curves were still improving when the predeclared 300-epoch ceiling was
+reached, so `0.933` is a conservative measured ceiling rather than evidence that the
+model has exhausted this easier protocol.
+
+Second, the corrected Experiment-2 checkpoints are evaluated by how often each
+held-out target word occurs inside train definitions:
+
+| train-definition mentions | mean words/seed | definition ROC-AUC | pairwise accuracy |
+|---|---:|---:|---:|
+| 0 | 63 | 0.459 ± 0.018 | 0.483 ± 0.039 |
+| 1 | 148 | 0.467 ± 0.014 | 0.448 ± 0.011 |
+| 2–5 | 146 | 0.500 ± 0.026 | 0.479 ± 0.023 |
+| 6+ | 50 | **0.578 ± 0.049** | **0.594 ± 0.054** |
+
+This exposure association supports the information-bottleneck hypothesis, though it
+is observational: frequently mentioned words may also be easier or more central.
+The next honest inductive model should construct the target representation from
+train-only incoming definition contexts (with a character/subword fallback for zero-
+exposure words), then train an explicit word-to-definition retrieval objective.
+
+![Known-word ceiling and inductive exposure analysis](results/exp3_known_word_consistency/known_vs_inductive.png)
+
+Full seeded outputs and histories are under
+[`results/exp3_known_word_consistency/`](results/exp3_known_word_consistency/aggregate.json).
+
+## Experiment 4: train-only context and character fallback
+
+The first inductive follow-up removes the atomic target-ID dependency. Held-out words
+are encoded from their characters and, when enabled, up to eight definitions of
+**training words** that mention the target. A target's own definition is never a
+context source, val/test definitions are excluded, and the target token itself is
+removed from each context. Across seeds, 2,318–2,339 of 2,707 words have at least one
+such context; all others use the character fallback.
+
+Two heads are tested: the existing flexible classifier and a cosine head that can
+score only direct geometric agreement between target and definition representations.
+
+| target encoder / head | definition ROC-AUC | pooled ROC-AUC |
+|---|---:|---:|
+| ID-only inductive control | 0.494 ± 0.010 | 0.632 ± 0.004 |
+| character / classifier | 0.499 ± 0.009 | **0.633 ± 0.005** |
+| context+character / classifier | 0.499 ± 0.006 | 0.631 ± 0.004 |
+| character / cosine | 0.522 ± 0.035 | 0.626 ± 0.004 |
+| context+character / cosine | 0.492 ± 0.007 | 0.623 ± 0.002 |
+| known-word ceiling (Exp. 3) | **0.933 ± 0.002** | **0.909 ± 0.003** |
+
+The character-cosine mean is driven by one seed (`0.489/0.570/0.506`) and is not a
+stable improvement. More importantly, adding the flat incoming-text context helps
+neither head. This rejects the simplest context hypothesis: concatenating referring
+definitions into a mean-pooled bag loses source identity, edge direction, and which
+tokens co-occurred in which definition. It does not mean the closed-lexicon graph is
+uninformative; Experiment 3's exposure trend remains, but exploiting it requires an
+encoder that preserves relational structure—e.g. message passing over referring
+word nodes or attention over separate context definitions—plus an explicit retrieval
+objective.
+
+![Context encoder ablation](results/exp4_context_encoder/context_encoder_summary.png)
+
+Full histories and metrics are in
+[`results/exp4_context_encoder/`](results/exp4_context_encoder/aggregate.json).
+
+## Experiment 5: directed graph context and retrieval
+
+Experiment 5 preserves each lexicon reference as a directed edge. Message-passing
+edges may originate only from train-word definitions; held-out definitions cannot
+send messages or reveal their contents. A two-layer directed GraphSAGE target encoder
+is compared under ordinary BCE, pairwise cosine matching, and full in-split InfoNCE.
+The latter ranks each train word's own definition against every other train definition
+on every update. Evaluation includes the corrected corruption suite and 50-way held-
+out definition retrieval (random expectation: MRR about `0.09`, Hits@1 `0.02`).
+
+| graph objective | definition ROC-AUC | pooled ROC-AUC | retrieval MRR | Hits@1 |
+|---|---:|---:|---:|---:|
+| BCE | 0.495 ± 0.010 | **0.631 ± 0.002** | 0.087 ± 0.004 | 0.014 ± 0.005 |
+| pairwise cosine | 0.491 ± 0.007 | 0.625 ± 0.003 | 0.085 ± 0.001 | 0.013 ± 0.004 |
+| full InfoNCE | **0.523 ± 0.015** | 0.512 ± 0.014 | **0.099 ± 0.009** | **0.022 ± 0.009** |
+| BCE + 0.05 InfoNCE | 0.492 ± 0.006 | 0.623 ± 0.001 | 0.086 ± 0.002 | 0.016 ± 0.003 |
+| BCE + 0.10 InfoNCE | 0.492 ± 0.005 | 0.621 ± 0.002 | 0.088 ± 0.003 | 0.020 ± 0.005 |
+
+BCE and pairwise training reproduce the earlier chance-level matching result despite
+preserving graph direction. Full InfoNCE is the first graph variant to move both
+matching measurements in the intended direction: definition ROC-AUC is
+`0.502/0.530/0.536` and retrieval MRR is `0.090/0.098/0.110` across seeds. The gain is
+small and retrieval remains close to random, so this is evidence of a weak transferable
+signal—not a solved inductive task. InfoNCE also sacrifices the non-relational
+corruption signals because it is trained only for matching.
+
+A predeclared multitask follow-up combines BCE with InfoNCE weights `0.05` and `0.10`.
+Checkpoint selection averages validation corruption ROC-AUC with validation retrieval
+pair-accuracy, so neither task can dominate selection. Both variants retain much of
+BCE's pooled performance but lose InfoNCE's small matching gain. The objectives do
+not share this single representation constructively under simple weighted addition;
+a larger weight would mostly approach the already measured pure-InfoNCE endpoint.
+
+Each test word has only about three incoming references from train definitions on
+average, and 60–65 of 407 have none. With this 2,707-entry sample, two message-passing
+layers therefore have little evidence to aggregate. Scaling the lexicon should be
+tested by controlled data-size curves before increasing model capacity: if incoming
+coverage and retrieval rise together, the larger 400k–500k lexicon is exactly the
+missing resource; if not, the next change should be definition-level attention or a
+joint multitask BCE+InfoNCE objective.
+
+![Graph retrieval results](results/exp5_graph_retrieval/graph_retrieval_summary.png)
+
+Full seeded metrics are under
+[`results/exp5_graph_retrieval/`](results/exp5_graph_retrieval/aggregate_graph_infonce.json).
+
+## Experiment 6: hard negatives, full retrieval, and gradient conflict
+
+The pure-InfoNCE hypothesis is stress-tested in three ways. First, retrieval expands
+from 50 candidates to all 407 held-out definitions. Second, real definitions owned by
+directly connected graph words receive 2× denominator weight during InfoNCE. Third,
+the saved joint-λ=.10 checkpoints are used to measure cosine similarity between BCE
+and InfoNCE gradients on the same 512 train words.
+
+| model | definition ROC-AUC | 50-way MRR | full 407-way MRR | full Hits@1 |
+|---|---:|---:|---:|---:|
+| pure InfoNCE | 0.523 ± 0.015 | 0.099 ± 0.009 | **0.0199 ± 0.0045** | **0.0049 ± 0.0035** |
+| graph-hard InfoNCE | 0.512 ± 0.009 | 0.092 ± 0.002 | 0.0169 ± 0.0007 | 0.0025 ± 0.0000 |
+| random expectation | 0.500 | ≈0.090 | ≈0.0162 | ≈0.0025 |
+
+Pure InfoNCE's small signal survives the harder full candidate set, but remains weak
+and seed-dependent; hard-negative reweighting reduces it. Direct graph neighbors are
+not automatically useful semantic confounders in this sparse sample, so emphasizing
+them adds difficulty faster than it adds learnable evidence.
+
+The gradient diagnosis also refines the earlier “BCE pulls in the opposite direction”
+interpretation:
+
+| parameter group | mean BCE/InfoNCE gradient cosine |
+|---|---:|
+| all trainable parameters | +0.552 |
+| character + word encoder | +0.542 |
+| directed graph layers | **+0.194** |
+| definition embedding | +0.476 |
+
+The objectives are not globally antagonistic. Their graph-layer gradients are only
+weakly aligned (`0.069/0.471/0.041` per seed), while BCE supplies an easier and much
+denser optimization signal. The retrieval feature is therefore more plausibly
+under-supported or dominated than actively reversed. This shifts the next decision
+toward controlled graph-coverage scaling and separate retrieval capacity, not more
+loss-weight tuning.
+
+![Hard retrieval and gradient diagnostics](results/exp6_hard_retrieval/hard_retrieval_summary.png)
+
+Full outputs are under
+[`results/exp6_hard_retrieval/`](results/exp6_hard_retrieval/aggregate.json).
+
+## Experiment 7: does information density control retrieval?
+
+Pure graph InfoNCE is retrained on nested prefixes containing 25%, 50%, 75%, and
+100% of each seed's train definitions. Validation/test words, architecture,
+hyperparameters, and candidate sets remain fixed. Each larger point contains every
+definition from the smaller point plus additional ones, so this measures the combined
+effect of more training pairs and more visible reference edges without changing the
+evaluation population.
+
+| train fraction | train definitions | visible edges | zero-context test words | mean incoming refs | definition AUC | 50-way MRR | 407-way MRR |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 25% | 473 | 2,164 | 60.3% | 0.81 | 0.500 ± 0.022 | 0.092 ± 0.004 | **0.0178 ± 0.0015** |
+| 50% | 947 | 4,351 | 41.0% | 1.60 | **0.516 ± 0.005** | **0.100 ± 0.007** | 0.0170 ± 0.0004 |
+| 75% | 1,420 | 6,530 | 26.7% | 2.43 | 0.513 ± 0.028 | 0.093 ± 0.008 | 0.0166 ± 0.0025 |
+| 100% | 1,894 | 8,672 | 15.6% | 3.21 | 0.511 ± 0.003 | 0.098 ± 0.006 | 0.0168 ± 0.0018 |
+
+Coverage improves strongly and monotonically, but retrieval does not. Across all 12
+runs, Spearman correlation between mean incoming references and definition ROC-AUC
+is `ρ=0.07` (`p=0.83`), with 50-way MRR `ρ=0.19` (`p=0.56`) and full MRR `ρ=-0.40`
+(`p=0.20`). None supports density as the controlling variable under this encoder.
+
+This rejects the simple extrapolation that a much larger lexicon will succeed merely
+because it supplies more edges. A 400k–500k resource may still help through richer
+language and repeated semantic evidence, but the present mean-message GraphSAGE
+cannot exploit added coverage predictably. The next architectural step should retain
+each referring definition as a separate evidence item and select among them with
+definition-level attention; raw neighbor means discard too much content and source
+identity.
+
+![Density scaling curve](results/exp7_density_curve/density_curve.png)
+
+Full seeded curves are under
+[`results/exp7_density_curve/`](results/exp7_density_curve/aggregate.json).
+
+## Experiment 8: separate definition evidence and the spelling discovery
+
+To test the remaining closed-lexicon hypothesis, up to eight train definitions that
+mention a target are retained as separate evidence items. Each is encoded separately;
+character-derived target queries attend over evidence keys/values before pure InfoNCE
+retrieval. Target tokens are removed from evidence, target-own and val/test definitions
+are unavailable, and zero-evidence targets use the character fallback.
+
+The matched character-only InfoNCE control produces a much larger result than any
+previous inductive model:
+
+| target representation | definition ROC-AUC | 50-way MRR | 407-way MRR | full Hits@1 |
+|---|---:|---:|---:|---:|
+| shuffled spelling control | 0.507 ± 0.008 | 0.095 ± 0.003 | 0.0167 ± 0.0009 | 0.0016 ± 0.0012 |
+| real spelling | **0.671 ± 0.007** | **0.236 ± 0.011** | **0.0830 ± 0.0029** | **0.0418 ± 0.0040** |
+| spelling + evidence attention | 0.664 ± 0.006 | 0.192 ± 0.001 | 0.0532 ± 0.0011 | 0.0172 ± 0.0053 |
+| 407-way random expectation | 0.500 | — | ≈0.0162 | ≈0.0025 |
+
+The shuffled control permutes the exact same spelling inventory across word IDs and
+returns every metric to chance. Only one of 2,707 definitions contains its own target
+word literally, so direct answer-token leakage cannot explain the result. Full-batch
+InfoNCE has learned transferable orthographic/morphological regularities: related word
+forms share recurring definitional language, allowing unseen target strings to align
+with plausible definitions.
+
+Separate evidence attention does not improve this strong control and consistently
+reduces retrieval. Incoming mentions are often usage/context relations rather than
+clean definitions; attending over them from a spelling query introduces noisy evidence
+and may overwrite a useful morphological representation. This rejects the first
+evidence-fusion design, not the broader closed-lexicon premise.
+
+This is the strongest inductive result in the project so far and materially supports
+the hypothesis that a closed lexicon can teach reusable structure without pretrained
+language representations. The next model should preserve the character-InfoNCE path
+as the primary encoder and add evidence only through a gated residual whose default is
+exactly zero, so validation must demonstrate incremental value before context can
+alter the proven spelling representation.
+
+![Evidence attention and spelling controls](results/exp8_evidence_attention/evidence_attention_summary.png)
+
+Full results are under
+[`results/exp8_evidence_attention/`](results/exp8_evidence_attention/aggregate.json).
+
+## Experiment 9: does morphology work beyond family memorization?
+
+The strongest character result is retested with complete orthographic families held
+together. A fixed, external-data-free rule normalizes common inflections and suffixes
+(`-s/-es`, `-ed/-ing`, `-ly`, `-ness`, `-ment`, `-ity`, `-tion`, etc.); all words with
+the same resulting key enter the same train, validation, or test partition. The 2,707
+words form 1,902 conservative groups, and every saved seed has exactly zero family-key
+overlap among splits. Because this heuristic intentionally avoids aggressive stemming,
+it is stricter than a random word split but not a claim that every linguistic family
+is perfectly identified.
+
+| protocol | definition ROC-AUC | 50-way MRR | 407-way MRR | full Hits@1 |
+|---|---:|---:|---:|---:|
+| random word split, real spelling (Exp. 8) | **0.671 ± 0.007** | **0.236 ± 0.011** | **0.0830 ± 0.0029** | **0.0418 ± 0.0040** |
+| disjoint families, real spelling | 0.630 ± 0.009 | 0.185 ± 0.007 | 0.0529 ± 0.0064 | 0.0188 ± 0.0046 |
+| disjoint families, shuffled spelling | 0.505 ± 0.013 | 0.085 ± 0.003 | 0.0152 ± 0.0005 | 0.0025 ± 0.0000 |
+
+Holding families out removes a meaningful portion of the gain, confirming that close
+inflectional/derivational relatives helped the random split. It does not erase the
+signal: real spelling remains far above its shuffled control on every metric and is
+stable across definition-AUC seeds (`0.638/0.618/0.635`). The model therefore learns
+orthographic-to-definitional regularities that generalize beyond the conservative
+families captured by the rule, though this still need not equal broad semantic
+understanding. Saved qualitative rankings illustrate both sides: `down` retrieves its
+definition at rank 1, while many sampled words remain poorly ranked and some high
+scorers are not obviously semantically related.
+
+![Morphological family audit](results/exp9_morphology_audit/morphology_audit.png)
+
+Full metrics, auditable family splits, and top-five retrieval examples are under
+[`results/exp9_morphology_audit/`](results/exp9_morphology_audit/aggregate.json).
+
+## Experiment 10: productive morphology or a bag of characters?
+
+The three real-spelling checkpoints from Experiment 9 are tested on 100 synthetic
+nonce cases: 20 unseen stems combined with five English affixes (`un-`, `-less`,
+`-ness`, `-er`, and `-ly`). Each form ranks five short affix-meaning templates. This
+is an exploratory forced-choice probe rather than a new supervised task: the models
+are frozen, the nonce words never enter training, and the templates use only the
+existing lexicon vocabulary.
+
+| nonce spelling | 5-way meaning accuracy | MRR |
+|---|---:|---:|
+| canonical affix position | 0.487 ± 0.019 | 0.673 ± 0.020 |
+| affix moved to wrong side | 0.487 ± 0.019 | 0.673 ± 0.020 |
+| all characters shuffled | 0.487 ± 0.019 | 0.673 ± 0.020 |
+| random expectation | 0.200 | ≈0.457 |
+
+The apparent above-chance nonce signal is **not** evidence of productive affix
+rules. The current character encoder mean-pools individual character embeddings, so
+all permutations of the same multiset of letters are architecturally indistinguishable.
+The audit confirms this directly: canonical, moved, and shuffled representations are
+equal for 100% of cases within `1e-6` (maximum numerical difference `<1.8e-7`) for
+all seeds, and therefore produce identical rankings. Experiment 9's surviving signal
+must presently be described as order-free character-composition correlation, not as
+learned prefix/suffix syntax.
+
+This gives a concrete architectural next step: replace the character mean with an
+order-sensitive encoder (character CNN, BiGRU, or positional character n-grams),
+retrain under the same family split, and repeat this exact audit. A genuine productive
+effect must beat chance for canonical forms while dropping for moved and shuffled
+controls.
+
+![Productive morphology audit](results/exp10_productive_morphology/productive_morphology.png)
+
+Full per-seed outputs are under
+[`results/exp10_productive_morphology/`](results/exp10_productive_morphology/aggregate.json).
+
+## Experiment 11: repairing the character-order blindness
+
+The character mean is replaced by a small boundary-aware CNN over character bigrams
+and trigrams. Everything else remains matched: 32-dimensional representations, pure
+InfoNCE, the exact Experiment-9 family split for each seed, training schedule, and
+from-scratch lexicon-only supervision. The CNN has 92,225 trainable parameters versus
+94,881 in the Experiment-9 implementation (which retains unused evidence-attention
+modules), so the improvement is not explained by a parameter-count increase.
+
+| family-split encoder | definition ROC-AUC | 50-way MRR | 407-way MRR | full Hits@1 |
+|---|---:|---:|---:|---:|
+| character mean (Exp. 9) | 0.630 ± 0.009 | 0.185 ± 0.007 | 0.0529 ± 0.0064 | 0.0188 ± 0.0046 |
+| character CNN | **0.660 ± 0.005** | **0.195 ± 0.009** | **0.0618 ± 0.0057** | **0.0254 ± 0.0050** |
+
+The same frozen-CNN nonce audit now distinguishes order:
+
+| nonce spelling | 5-way meaning accuracy | MRR |
+|---|---:|---:|
+| canonical affix position | **0.480 ± 0.041** | **0.679 ± 0.022** |
+| affix moved to wrong side | 0.340 ± 0.051 | 0.564 ± 0.043 |
+| all characters shuffled | 0.393 ± 0.046 | 0.601 ± 0.018 |
+| random expectation | 0.200 | ≈0.457 |
+
+Unlike the mean encoder's mathematically identical outputs, the CNN gives canonical
+forms higher accuracy than both controls in every seed. The gains are not merely a
+probe artifact: held-out-family AUC rises by `0.030` and full MRR by about 17% relative.
+This is positive evidence that local character order and word boundaries carry a
+transferable signal in this lexicon. It is still not proof of unrestricted semantic
+composition: moved and shuffled forms remain above chance, showing that character
+inventory remains predictive, and the five hand-written meaning templates are a
+small diagnostic. The supported claim is narrower: fixing order blindness improves
+real held-out retrieval and enables a reproducible canonical-affix preference.
+
+![Character CNN and nonce-order audit](results/exp11_character_cnn/character_cnn.png)
+
+Full per-seed histories and audit outputs are under
+[`results/exp11_character_cnn/`](results/exp11_character_cnn/aggregate.json).
+
+## Experiment 12: matched same-letter order contrast
+
+The CNN is trained with one coherent bidirectional contrastive objective. In the
+original direction, every real training spelling retrieves its real definition. In
+the reverse direction, every definition must retrieve its real spelling over all
+other real spellings plus deterministic same-letter shuffles and reversals. Only
+training-family words generate counterfactuals; validation/test families and nonce
+forms remain unseen. No synthetic meaning labels, external data, or pretrained model
+is introduced. Checkpoint selection still uses ordinary real validation retrieval,
+not the order probe.
+
+| family-split model | definition ROC-AUC | 50-way MRR | 407-way MRR | full Hits@1 |
+|---|---:|---:|---:|---:|
+| CNN InfoNCE (Exp. 11) | 0.660 ± 0.005 | 0.195 ± 0.009 | **0.0618 ± 0.0057** | **0.0254 ± 0.0050** |
+| CNN + order contrast | **0.674 ± 0.010** | **0.223 ± 0.006** | 0.0617 ± 0.0070 | 0.0188 ± 0.0076 |
+
+The primary matched control uses each of the 407 real held-out definitions to choose
+between its correct unseen spelling and a same-letter corruption:
+
+| correct-spelling pair accuracy | CNN InfoNCE | + order contrast |
+|---|---:|---:|
+| versus shuffled | 0.618 ± 0.024 | **0.710 ± 0.005** |
+| versus reversed | 0.637 ± 0.040 | **0.733 ± 0.019** |
+
+This increase occurs in every seed and is accompanied by improved definition AUC and
+50-way retrieval; full MRR is preserved, although Hits@1 falls. It establishes that
+order sensitivity is transferable beyond training families and that matched
+same-letter contrast strengthens it rather than merely fitting the nonce templates.
+
+The stricter productive-morphology claim remains mixed. Frozen-model nonce accuracy
+is `0.493 ± 0.029` canonical, `0.367 ± 0.103` with the affix moved, and
+`0.280 ± 0.051` shuffled (chance `0.200`). Canonical beats shuffled in every seed,
+but does not beat the moved-affix control in every seed. Experiment 12 therefore gives
+a firm positive answer for learned character order, but not yet a definitive claim
+that the model consistently assigns compositional meaning to affix position.
+
+![Order-contrastive real and nonce audit](results/exp12_order_contrast/order_contrast.png)
+
+Full outputs are under
+[`results/exp12_order_contrast/`](results/exp12_order_contrast/aggregate.json).
+
+## Experiment 13: does affix position carry a learned semantic function?
+
+This audit removes hand-written nonce meanings from the primary claim. Conservative
+real base/derived pairs are extracted directly from the lexicon (`accurate→accurately`,
+`accept→accepting`, `connect→connected`, etc.). For each eligible affix, a semantic
+prototype is computed solely from the mean **training-definition difference** between
+derived and base entries. Frozen CNN spelling differences from entirely held-out
+base/derived pairs must then identify the matching semantic prototype. Any pair whose
+base and derivative cross a saved split boundary is excluded, never repaired or moved.
+
+The small lexicon supports `-ly`, `-ing`, and `-ed` in all seeds and `-ness` in one;
+this yields 28/43/39 test pairs. `un-` and `-less` do not meet the predeclared minimum,
+so no result for them is claimed. Chance varies with three or four eligible affixes
+(`0.333/0.250/0.333`).
+
+| frozen encoder / test delta | affix-prototype accuracy | MRR |
+|---|---:|---:|
+| Exp. 12 definition delta (semantic oracle) | 0.641 ± 0.027 | 0.793 ± 0.012 |
+| Exp. 12 canonical spelling delta | **1.000 ± 0.000** | **1.000 ± 0.000** |
+| same affix moved to wrong side | 0.724 ± 0.139 | 0.846 ± 0.079 |
+| derived spelling shuffled | 0.488 ± 0.091 | 0.701 ± 0.055 |
+| canonical with cyclically wrong prototype labels | 0.000 ± 0.000 | 0.398 ± 0.038 |
+
+The direct paired test is stronger than comparing aggregate classification rates:
+the canonical spelling receives a higher correct-semantic-prototype score than the
+moved form for `0.969 ± 0.044` of held-out pairs and than its same-letter shuffle for
+`1.000 ± 0.000`. Both preferences are positive in every seed. The ordinary Exp.-11
+CNN already shows a signal (`0.833` moved, `0.992` shuffled), while matched order
+training strengthens it substantially.
+
+The moved control remaining well above chance (`0.724`) is informative rather than a
+failed control. Affix identity is still recoverable from its characters and local
+n-grams even at the wrong boundary; that order-free/partly local channel was already
+visible in Experiments 10–12. The matched comparison isolates the additional positional
+component: with affix characters held constant, the canonical placement receives the
+higher correct-semantic-prototype score for 96.9% of pairs. The model therefore uses
+both **which character pattern is present** and **where that pattern occurs**.
+
+Taken together with the wrong-label collapse, this supports the project's central
+information hypothesis in a precise form: definitions are not merely graph wiring or
+targets for an InfoNCE trick. Their repeated wording supplies a semantic coordinate
+system in which a spelling transformation learned on some families predicts a
+definition transformation on unseen families. InfoNCE supplies the learning pressure;
+the reusable correspondence being recovered comes from regularities inside the
+definitions themselves.
+
+Within the measured suffixes, this closes the narrow hypothesis: the model has learned
+a train-definition-derived, transferable association between affix position and a
+consistent change in definition space, rather than only recognizing the character
+inventory. It does not establish the same result for scarce prefixes/suffixes, irregular
+morphology, arbitrary new concepts, or general language understanding. The perfect
+classification also reflects an easy three/four-affix discrimination task; the paired
+controls and wrong-label falsification support the effect, while the reported scope
+prevents turning it into a broader claim than the data permits.
+
+![Data-derived semantic affix audit](results/exp13_semantic_affix/semantic_affix.png)
+
+Full per-seed pair counts, exclusions, examples, and metrics are under
+[`results/exp13_semantic_affix/`](results/exp13_semantic_affix/aggregate.json).
+
+## Experiment 14: compositional definition reconstruction
+
+The final morphology test asks for a consequence, not an affix label. For every
+held-out real base/derived pair, the query is constructed without its derived
+definition:
+
+`encoded base definition + mean train-only affix definition delta`.
+
+That query must retrieve the hidden derived definition among all 407 definitions in
+the family-held-out test split. The correct affix is compared with the unchanged base,
+a cyclically wrong affix, and the model's direct derived-spelling query. The latter is
+a native cross-modal reference, not an oracle or guaranteed upper bound. Affix
+eligibility, pair counts, and cross-split exclusions are identical to Experiment 13.
+
+| Exp.-12 representation query | 407-way MRR | Hits@5 | median rank | mean rank |
+|---|---:|---:|---:|---:|
+| base definition only | 0.116 ± 0.016 | 0.254 ± 0.049 | 35.0 | 94.0 |
+| base + **correct train affix delta** | **0.159 ± 0.021** | **0.359 ± 0.052** | **16.3** | **63.8** |
+| base + wrong affix delta | 0.070 ± 0.015 | 0.141 ± 0.035 | 68.7 | 118.7 |
+| derived spelling query | 0.075 ± 0.014 | 0.124 ± 0.027 | 86.7 | 128.3 |
+| random MRR expectation | ≈0.016 | — | ≈204 | ≈204 |
+
+On the matched per-pair comparison, correct composition gives the true derived
+definition a higher score than base-only for `0.716 ± 0.052` of pairs and a better
+rank for `0.623 ± 0.048`; versus the wrong affix these become `0.806 ± 0.031` and
+`0.762 ± 0.044`. The same qualitative result also holds for the ordinary Exp.-11 CNN
+(`MRR 0.103→0.158` for base-only→correct delta), so it is not created solely by the
+order-contrastive objective.
+
+This is positive evidence for limited compositional/analogical inference: a semantic
+operation estimated from training families improves prediction of a hidden definition
+in unseen families, and the operation's identity matters. It is not full reconstruction
+(`MRR 0.159`, not 1.0), and lexical similarity in the base definition already provides
+a strong starting point. The justified claim is therefore that the learned affix
+operation contributes reusable semantic information beyond that base—not that the
+model can generate arbitrary definitions or perform unrestricted reasoning.
+
+![Compositional definition reconstruction](results/exp14_compositional_reconstruction/compositional_reconstruction.png)
+
+Full per-seed ranks, comparisons, and examples are under
+[`results/exp14_compositional_reconstruction/`](results/exp14_compositional_reconstruction/aggregate.json).
+
+## Experiment 15: are definitions causally responsible?
+
+The strongest feasible causal intervention keeps the complete spelling inventory,
+definition-text inventory, family splits, CNN, bidirectional order-contrastive
+objective, parameter count, and training schedule fixed. In the counterfactual world,
+only train/validation word-to-definition assignments are independently deranged within
+their split: every definition is still used exactly once, but no word retains its own.
+Test definitions remain real and untouched. Each seed therefore changes only whether
+the training definitions are meaningfully attached to their spellings.
+
+| held-out metric | normal definitions | permuted assignments |
+|---|---:|---:|
+| 407-way retrieval MRR | **0.0617 ± 0.0070** | 0.0174 ± 0.0043 |
+| full Hits@1 | **0.0188 ± 0.0076** | 0.0016 ± 0.0023 |
+| affix-prototype accuracy | **1.000 ± 0.000** | 0.332 ± 0.128 |
+| canonical-over-moved preference | **0.969 ± 0.044** | 0.628 ± 0.061 |
+| compositional reconstruction MRR | **0.159 ± 0.021** | 0.083 ± 0.005 |
+| correct-over-wrong-affix score preference | **0.806 ± 0.022** | 0.570 ± 0.064 |
+
+The intervention sends ordinary full retrieval essentially to its random expectation
+(`≈0.0162`) and affix classification to the varying three/four-class chance region.
+More specifically, adding the correct affix delta improves reconstruction over
+base-only by `+0.0429` MRR in the real world but only `+0.0054` after permutation.
+Every reported degradation has the same sign in all three seeds.
+
+This supplies the missing causal control for the central information hypothesis. The
+model cannot recover the effect from the same vocabulary, character patterns,
+definition style, model architecture, or InfoNCE mechanics once meaningful assignment
+is removed. The reusable morphological and compositional signal therefore depends on
+which definitions belong to which words. Definitions are not merely passive candidate
+texts: their structured attachment is causally necessary for the measured transfer.
+
+The intervention does not show human-like understanding or prove that every token in
+a definition is used semantically. It does rule out the broad alternative that these
+results arise from spelling statistics and contrastive machinery alone. Only five
+double-affix chains exist in the 2,707-entry lexicon, so the proposed two-operation
+Test 15B is explicitly deferred rather than reported from an underpowered sample.
+
+![Causal definition-assignment intervention](results/exp15_definition_intervention/definition_intervention.png)
+
+Full seeded training histories, derangement checks, and downstream audits are under
+[`results/exp15_definition_intervention/`](results/exp15_definition_intervention/aggregate.json).
+
+## Experiments 16–19: controlled reasoning ladder
+
+The natural 2,707-entry lexicon contains only five usable two-affix chains, so it
+cannot support a powered multi-step claim. Rather than over-report those five cases,
+Experiments 16–19 use a separate, explicitly synthetic factorial microlexicon. Sixty
+nonce bases each have a unique concept token and three suffix operations with explicit
+semantic tokens. All primitives and selected two-operation combinations are trained;
+other pairs and **all** three-operation chains are held out. This tests architectural
+systematicity under perfect coverage, not natural-English understanding.
+
+Experiment 16 uses order-sensitive encoders on both spelling and definition sides.
+An initial mean-definition run was rejected because it made reversed operations
+mathematically identical; only the corrected BiGRU result is reported:
+
+| held-out composition | candidates | MRR | Hits@1 | Hits@5 |
+|---|---:|---:|---:|---:|
+| unseen two-operation combinations | 72 | **0.978 ± 0.016** | **0.958 ± 0.030** | 1.000 |
+| unseen longer three-operation chains | 360 | 0.546 ± 0.057 | 0.386 ± 0.067 | 0.746 ± 0.050 |
+
+Experiment 17 removes the candidate list with an autoregressive GRU decoder. No test
+definition can be copied exactly because its concept/operation sequence is held out;
+triple targets are also longer than every primitive training target.
+
+| freely generated definitions | exact match | all-token accuracy | non-concept sequence accuracy |
+|---|---:|---:|---:|
+| unseen doubles | **0.847 ± 0.157** | 0.947 ± 0.056 | 0.929 ± 0.074 |
+| length-extrapolated triples | **0.070 ± 0.051** | 0.616 ± 0.066 | 0.521 ± 0.082 |
+
+The model can freely express most new two-step combinations, but reliable three-step
+generation fails: it often stops early, repeats, or swaps an operation. Retrieval
+therefore substantially overstates its ability to produce a complete reasoning chain.
+
+Experiment 18 varies synthetic base concepts (`15/30/60/120`, corresponding to
+`114/228/456/912` training entries). Triple MRR is `0.549/0.590/0.546/0.667`.
+The largest condition is best, but the curve is non-monotonic and seed variance is
+large. This is evidence that the controlled task can benefit from coverage, not a
+scaling law and not evidence about 400k natural definitions. A genuine large-lexicon
+scale test remains blocked on acquiring and documenting such a dataset.
+
+Experiment 19 evaluates three matched binary skills on all 360 held-out triples:
+
+| controlled task | accuracy | chance |
+|---|---:|---:|
+| correct versus reversed operation order | **0.835 ± 0.104** | 0.500 |
+| complete chain versus last operation removed | **0.853 ± 0.028** | 0.500 |
+| correct versus wrong base concept | **0.988 ± 0.017** | 0.500 |
+
+Together these tests support systematic multi-step discrimination and strong unseen-
+combination retrieval in a controlled language. They also locate a sharp limitation:
+exact free generation at an unseen greater depth is only 7%. This is not general
+language understanding; it is a reproducible demonstration that the architecture can
+bind a base, preserve operation order, and combine learned primitives, while its
+decoder does not yet robustly execute longer chains.
+
+![Controlled reasoning ladder](results/exp19_controlled_understanding/reasoning_ladder.png)
+
+Full outputs are under
+[`Experiment 16`](results/exp16_multistep_composition/aggregate.json),
+[`Experiment 17`](results/exp17_definition_generation/aggregate.json),
+[`Experiment 18`](results/exp18_controlled_scaling/aggregate.json), and
+[`Experiment 19`](results/exp19_controlled_understanding/aggregate.json).
+
+## Scale-ready data audit
+
+Before importing a larger lexicon, `scripts/audit_lexicon.py` now creates a canonical
+JSONL record layer with content-stable IDs, source provenance, normalized fields,
+tokens, and explicit quality flags. It also audits exact duplicate definitions and
+uses deterministic MinHash/LSH candidate generation followed by exact shingle-Jaccard
+verification for near duplicates. Original source files remain immutable; suspicious
+records are flagged rather than silently discarded.
+
+Leakage groups are the union of conservative suffix families, known-root prefix
+relations (`un-/re-/dis-/non-` when the root exists), exact definitions, and verified
+near-duplicate definitions. Entire connected groups enter one strict split. On the
+current lexicon the audit reports:
+
+| audit item | result |
+|---|---:|
+| canonical / unique-word records | 2,707 / 2,707 |
+| very short definitions | 4 |
+| definitions containing their headword | 1 |
+| exact duplicate-definition groups | 4 |
+| verified near-duplicate pairs | 4 |
+| strict leakage groups / largest group | 1,860 / 10 |
+| words participating in measured affix pairs | 552 |
+| real two-affix chains | 5 |
+| definition tokens, mean / range | 7.14 / 2–17 |
+
+All three generated strict splits contain `1,895/406/406` records and zero group
+overlap by construction. Outputs are [canonical JSONL](data/processed/audit/canonical_records.jsonl),
+[the audit report](data/processed/audit/audit.json), and stable-ID split manifests
+under [`data/processed/audit/`](data/processed/audit/strict_split_seed0.json).
+
+The near-duplicate stage is deliberately auditable and dependency-free. Its SQLite-
+backed MinHash/LSH index uses token unigrams and ordered bigrams, cardinality-bounded
+candidate queries, and exact Jaccard verification. No large bucket is silently skipped.
+
+### Preflight diagnostics before a large import
+
+The open decoder question is now separated experimentally (`Experiment 20`). The
+original short-chain teacher-forced model is compared with low-rate scheduled sampling
+and with ordinary teacher forcing after adding length-matched triple examples. All
+variants are tested on held-out triple combinations:
+
+| decoder training | free exact | free token acc. | teacher-forced exact | teacher-forced token acc. |
+|---|---:|---:|---:|---:|
+| short targets, teacher forcing | 0.070 ± 0.051 | 0.616 ± 0.066 | 0.070 ± 0.051 | 0.729 ± 0.066 |
+| short targets, 10% scheduled sampling | 0.092 ± 0.114 | 0.681 ± 0.069 | 0.092 ± 0.114 | 0.728 ± 0.074 |
+| length-matched triples, teacher forcing | **0.833 ± 0.183** | **0.926 ± 0.084** | **0.833 ± 0.183** | **0.966 ± 0.038** |
+
+Teacher-forced and free-running exact accuracy are identical within every condition;
+providing correct preceding tokens therefore does not rescue the short-trained model.
+Scheduled sampling gives only a small, unstable change, whereas exposure to the target
+length raises exact generation dramatically in every seed. The primary failure is
+length extrapolation/termination, not classic exposure bias. A large natural run
+should include long targets and validate by length bucket rather than assume data
+volume alone will fix stopping behavior.
+
+The audit report now includes a broad affix inventory and per-seed power table
+(`train>=20`, `test>=10` valid within-split base/derived pairs), so a future import
+reveals *before training* which prefixes/suffixes support claims. It also exports
+MinHash/LSH p99/max bucket sizes, oversized-bucket participation, largest leakage groups,
+and records absorbed by groups over 100.
+
+This power report also exposed and fixed a preflight split-allocation bug: assigning
+groups by absolute remaining records systematically put most multi-record families in
+train. Groups are now allocated by relative remaining capacity. Split sizes stay exact,
+while `-ly/-ing/-ed` receive powered test coverage in most/all current seeds; scarce
+`un-/-less/-ness` remain explicitly underpowered. This is precisely the information
+the future 500k audit must surface before an experiment is authorized.
+
+A synthetic 500,000-record infrastructure stress test (not a linguistic experiment)
+first rejected the original four-band SimHash implementation (`0.508` injected-pair
+recall; 1,868 silently oversized buckets). Its disk-backed replacement now produces:
+
+| preflight item | result | decision |
+|---|---:|---|
+| grouped split sizes | 350,000 / 75,000 / 75,000 | **GO** |
+| injected near-duplicate recall | **1.000** | **GO** |
+| silently skipped buckets | **0** | **GO** |
+| maximum / p99 LSH bucket | 73,488 / 30 | monitored |
+| max candidates in exact recall route | 4,083 | **GO** (`<10k`) |
+| SQLite size / peak traced memory | 329 MB / 66 MB | **GO** |
+| runtime | 307 s | **GO** |
+
+The strict greedy group allocator remains exactly balanced in the simulated heavy-tail
+case, but real 500k data must still pass a largest-cluster threshold before training.
+Large common-language LSH buckets remain visible (maximum 73,488), but they are never
+discarded; length/cardinality filtering bounds candidates before exact verification.
+The replacement therefore passes the declared synthetic preflight. Real imported data
+must rerun the same recall, candidate-load, disk, and cluster checks rather than inherit
+this synthetic `GO` automatically. Reproduce it with
+`python scripts/stress_test_data_audit.py`.
 
 ## Generalization tests
 
@@ -512,8 +1141,8 @@ never claims, that any model "understands" or "learns the meaning of" these word
 Every result above is reported per negative-difficulty / corruption level and per
 generalization test **separately**, including the ones that look bad
 (`directed_common_neighbor` on hard negatives, `directed_gnn` on lexical negatives,
-`definition_swap` below chance, the real-vs-randomized-graph gap not reaching all the
-way to chance) — a model or metric that only looks good in a pooled average is called
+corrected `definition_swap` at chance, the real-vs-randomized-graph gap not reaching
+all the way to chance) — a model or metric that only looks good in a pooled average is called
 out as such above, not hidden behind it.
 
 Scope restrictions honored throughout: no pretrained language models, no external
@@ -528,13 +1157,48 @@ python -m venv .venv && source .venv/bin/activate   # or use --without-pip + get
                                                        # bootstrap if ensurepip is unavailable
 pip install -e ".[dev]"
 
-pytest tests/ -v                       # 53 tests, ~1s
+pytest tests/ -v                       # 111 tests, ~4s
 
 python scripts/build_graph.py          # graph stats + null-model sanity check -> results/graph_stats.json
 python scripts/run_exp1.py             # -> results/exp1_link_prediction/
 python scripts/run_exp2.py             # -> results/exp2_corruption_detection/
 python scripts/run_exp2_encoder_ablation.py  # reuses exp2 control; trains the 3 new ablation cells
 python scripts/plot_encoder_ablation.py      # -> ablation summary + training-curve PNGs
+python scripts/run_exp3_known_word.py        # known-word ceiling + inductive exposure buckets
+python scripts/plot_exp3_known_word.py       # -> known-vs-inductive comparison PNG
+python scripts/run_exp4_context_encoder.py   # char/context inductive encoder ablation
+python scripts/plot_exp4_context_encoder.py  # -> context encoder summary PNG
+python scripts/run_exp5_graph_retrieval.py   # directed graph + BCE/pairwise/InfoNCE
+python scripts/plot_exp5_graph_retrieval.py  # -> graph retrieval summary PNG
+python scripts/run_exp6_hard_retrieval.py    # hard InfoNCE + gradient diagnostics
+python scripts/eval_exp5_full_retrieval.py   # full retrieval for saved pure InfoNCE
+python scripts/plot_exp6_hard_retrieval.py   # -> hard retrieval diagnostic PNG
+python scripts/run_exp7_density_curve.py      # nested 25/50/75/100% InfoNCE curve
+python scripts/plot_exp7_density_curve.py     # -> coverage/performance curve PNG
+python scripts/run_exp8_evidence_attention.py # character/evidence attention InfoNCE
+python scripts/plot_exp8_evidence_attention.py # -> spelling/evidence comparison PNG
+python scripts/run_exp9_morphology_audit.py    # disjoint-family character retrieval
+python scripts/plot_exp9_morphology_audit.py   # -> family-split comparison PNG
+python scripts/run_exp10_productive_morphology.py # nonce-affix/order audit (reuses Exp. 9 checkpoints)
+python scripts/plot_exp10_productive_morphology.py # -> productive morphology audit PNG
+python scripts/run_exp11_character_cnn.py    # order-sensitive CNN on family splits
+python scripts/plot_exp11_character_cnn.py   # -> CNN/retrieval + nonce-order PNG
+python scripts/run_exp12_order_contrast.py   # bidirectional matched-order InfoNCE
+python scripts/plot_exp12_order_contrast.py  # -> real/nonce order-control PNG
+python scripts/run_exp13_semantic_affix.py   # frozen data-derived semantic affix audit
+python scripts/plot_exp13_semantic_affix.py  # -> semantic prototype/control PNG
+python scripts/run_exp14_compositional_reconstruction.py # base + affix-delta retrieval
+python scripts/plot_exp14_compositional_reconstruction.py # -> compositional retrieval PNG
+python scripts/run_exp15_definition_intervention.py # causal definition-assignment null
+python scripts/plot_exp15_definition_intervention.py # -> intervention summary PNG
+python scripts/run_exp16_multistep_composition.py # controlled held-out operation chains
+python scripts/run_exp17_definition_generation.py # free compositional definitions
+python scripts/run_exp18_controlled_scaling.py # synthetic coverage/scale curve
+python scripts/run_exp19_controlled_understanding.py # multi-task controlled battery
+python scripts/plot_exp16_to_19_reasoning_ladder.py # -> combined reasoning-ladder PNG
+python scripts/audit_lexicon.py        # canonical records + strict leakage-safe splits
+python scripts/run_exp20_decoder_diagnosis.py # length vs exposure-bias ablation
+python scripts/stress_test_data_audit.py # synthetic 500k infrastructure preflight
 python scripts/run_generalization.py   # requires run_exp1.py to have run first (reuses its checkpoints/splits)
 # or: python scripts/run_all.py
 ```

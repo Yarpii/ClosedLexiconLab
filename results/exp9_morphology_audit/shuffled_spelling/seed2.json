@@ -1,0 +1,888 @@
+{
+  "seed": 2,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "cells": [
+      {
+        "name": "real_spelling",
+        "shuffle_characters": false
+      },
+      {
+        "name": "shuffled_spelling",
+        "shuffle_characters": true
+      }
+    ],
+    "split": {
+      "train_frac": 0.7,
+      "val_frac": 0.15
+    },
+    "model": {
+      "dim": 32,
+      "dropout": 0.3,
+      "lr": 0.02,
+      "weight_decay": 0.0005,
+      "max_epochs": 300,
+      "patience": 40
+    },
+    "evaluation": {
+      "examples_per_seed": 12
+    },
+    "paths": {
+      "splits_dir": "data/processed/splits/exp9_morphology",
+      "results_dir": "results/exp9_morphology_audit",
+      "checkpoints_dir": "results/checkpoints/exp9_morphology_audit"
+    }
+  },
+  "git_commit": "217a51fcf4dade143a22610d35c3f32126514485",
+  "timestamp_utc": "2026-08-13T16:33:26.488448+00:00",
+  "cell": {
+    "name": "shuffled_spelling",
+    "shuffle_characters": true
+  },
+  "split_sizes": {
+    "train": 1894,
+    "val": 406,
+    "test": 407
+  },
+  "n_families": 1902,
+  "family_key_intersections": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "training": {
+    "n_epochs_trained": 52,
+    "best_val_mrr": 0.02059195190668106,
+    "objective": "full_in_split_infonce",
+    "history": [
+      {
+        "epoch": 0,
+        "train_loss": 8.655004501342773,
+        "val_loss": 6.87975549697876,
+        "val_roc_auc": 0.01862414740025997,
+        "val_mrr": 0.01862414740025997
+      },
+      {
+        "epoch": 1,
+        "train_loss": 8.3836030960083,
+        "val_loss": 6.559774398803711,
+        "val_roc_auc": 0.018060946837067604,
+        "val_mrr": 0.018060946837067604
+      },
+      {
+        "epoch": 2,
+        "train_loss": 7.916266441345215,
+        "val_loss": 6.4381256103515625,
+        "val_roc_auc": 0.017227409407496452,
+        "val_mrr": 0.017227409407496452
+      },
+      {
+        "epoch": 3,
+        "train_loss": 7.715940475463867,
+        "val_loss": 6.363297462463379,
+        "val_roc_auc": 0.017833178862929344,
+        "val_mrr": 0.017833178862929344
+      },
+      {
+        "epoch": 4,
+        "train_loss": 7.578642845153809,
+        "val_loss": 6.296054363250732,
+        "val_roc_auc": 0.015768464654684067,
+        "val_mrr": 0.015768464654684067
+      },
+      {
+        "epoch": 5,
+        "train_loss": 7.4494547843933105,
+        "val_loss": 6.249362468719482,
+        "val_roc_auc": 0.013325034640729427,
+        "val_mrr": 0.013325034640729427
+      },
+      {
+        "epoch": 6,
+        "train_loss": 7.320594310760498,
+        "val_loss": 6.235824108123779,
+        "val_roc_auc": 0.01462746225297451,
+        "val_mrr": 0.01462746225297451
+      },
+      {
+        "epoch": 7,
+        "train_loss": 7.1905198097229,
+        "val_loss": 6.251142978668213,
+        "val_roc_auc": 0.015937434509396553,
+        "val_mrr": 0.015937434509396553
+      },
+      {
+        "epoch": 8,
+        "train_loss": 7.054240703582764,
+        "val_loss": 6.277737617492676,
+        "val_roc_auc": 0.017293766140937805,
+        "val_mrr": 0.017293766140937805
+      },
+      {
+        "epoch": 9,
+        "train_loss": 6.9096598625183105,
+        "val_loss": 6.313258647918701,
+        "val_roc_auc": 0.018845034763216972,
+        "val_mrr": 0.018845034763216972
+      },
+      {
+        "epoch": 10,
+        "train_loss": 6.764611721038818,
+        "val_loss": 6.351339817047119,
+        "val_roc_auc": 0.018974725157022476,
+        "val_mrr": 0.018974725157022476
+      },
+      {
+        "epoch": 11,
+        "train_loss": 6.621912956237793,
+        "val_loss": 6.3887619972229,
+        "val_roc_auc": 0.02059195190668106,
+        "val_mrr": 0.02059195190668106
+      },
+      {
+        "epoch": 12,
+        "train_loss": 6.479940414428711,
+        "val_loss": 6.4153900146484375,
+        "val_roc_auc": 0.018611622974276543,
+        "val_mrr": 0.018611622974276543
+      },
+      {
+        "epoch": 13,
+        "train_loss": 6.335934638977051,
+        "val_loss": 6.442401885986328,
+        "val_roc_auc": 0.018232014030218124,
+        "val_mrr": 0.018232014030218124
+      },
+      {
+        "epoch": 14,
+        "train_loss": 6.1905517578125,
+        "val_loss": 6.474643707275391,
+        "val_roc_auc": 0.01785300485789776,
+        "val_mrr": 0.01785300485789776
+      },
+      {
+        "epoch": 15,
+        "train_loss": 6.036055564880371,
+        "val_loss": 6.5173726081848145,
+        "val_roc_auc": 0.01793617382645607,
+        "val_mrr": 0.01793617382645607
+      },
+      {
+        "epoch": 16,
+        "train_loss": 5.869108200073242,
+        "val_loss": 6.573748588562012,
+        "val_roc_auc": 0.018313711509108543,
+        "val_mrr": 0.018313711509108543
+      },
+      {
+        "epoch": 17,
+        "train_loss": 5.692971706390381,
+        "val_loss": 6.646505355834961,
+        "val_roc_auc": 0.01751854456961155,
+        "val_mrr": 0.01751854456961155
+      },
+      {
+        "epoch": 18,
+        "train_loss": 5.507421970367432,
+        "val_loss": 6.7318902015686035,
+        "val_roc_auc": 0.015398760326206684,
+        "val_mrr": 0.015398760326206684
+      },
+      {
+        "epoch": 19,
+        "train_loss": 5.309523105621338,
+        "val_loss": 6.829416275024414,
+        "val_roc_auc": 0.015185797587037086,
+        "val_mrr": 0.015185797587037086
+      },
+      {
+        "epoch": 20,
+        "train_loss": 5.101442337036133,
+        "val_loss": 6.948076248168945,
+        "val_roc_auc": 0.01494793314486742,
+        "val_mrr": 0.01494793314486742
+      },
+      {
+        "epoch": 21,
+        "train_loss": 4.88209867477417,
+        "val_loss": 7.093886375427246,
+        "val_roc_auc": 0.015859782695770264,
+        "val_mrr": 0.015859782695770264
+      },
+      {
+        "epoch": 22,
+        "train_loss": 4.651373863220215,
+        "val_loss": 7.264296531677246,
+        "val_roc_auc": 0.016926385462284088,
+        "val_mrr": 0.016926385462284088
+      },
+      {
+        "epoch": 23,
+        "train_loss": 4.4118547439575195,
+        "val_loss": 7.453823089599609,
+        "val_roc_auc": 0.017069097608327866,
+        "val_mrr": 0.017069097608327866
+      },
+      {
+        "epoch": 24,
+        "train_loss": 4.168064117431641,
+        "val_loss": 7.6519365310668945,
+        "val_roc_auc": 0.01790359430015087,
+        "val_mrr": 0.01790359430015087
+      },
+      {
+        "epoch": 25,
+        "train_loss": 3.926394462585449,
+        "val_loss": 7.854560852050781,
+        "val_roc_auc": 0.01729966700077057,
+        "val_mrr": 0.01729966700077057
+      },
+      {
+        "epoch": 26,
+        "train_loss": 3.6892311573028564,
+        "val_loss": 8.05742359161377,
+        "val_roc_auc": 0.016491694375872612,
+        "val_mrr": 0.016491694375872612
+      },
+      {
+        "epoch": 27,
+        "train_loss": 3.4586586952209473,
+        "val_loss": 8.248701095581055,
+        "val_roc_auc": 0.016231976449489594,
+        "val_mrr": 0.016231976449489594
+      },
+      {
+        "epoch": 28,
+        "train_loss": 3.237149715423584,
+        "val_loss": 8.415918350219727,
+        "val_roc_auc": 0.015608548186719418,
+        "val_mrr": 0.015608548186719418
+      },
+      {
+        "epoch": 29,
+        "train_loss": 3.0281200408935547,
+        "val_loss": 8.5597505569458,
+        "val_roc_auc": 0.015363459475338459,
+        "val_mrr": 0.015363459475338459
+      },
+      {
+        "epoch": 30,
+        "train_loss": 2.8297979831695557,
+        "val_loss": 8.691424369812012,
+        "val_roc_auc": 0.013938185758888721,
+        "val_mrr": 0.013938185758888721
+      },
+      {
+        "epoch": 31,
+        "train_loss": 2.638298988342285,
+        "val_loss": 8.81573486328125,
+        "val_roc_auc": 0.01434396393597126,
+        "val_mrr": 0.01434396393597126
+      },
+      {
+        "epoch": 32,
+        "train_loss": 2.4522597789764404,
+        "val_loss": 8.94550895690918,
+        "val_roc_auc": 0.014212056063115597,
+        "val_mrr": 0.014212056063115597
+      },
+      {
+        "epoch": 33,
+        "train_loss": 2.2700681686401367,
+        "val_loss": 9.080536842346191,
+        "val_roc_auc": 0.013589134439826012,
+        "val_mrr": 0.013589134439826012
+      },
+      {
+        "epoch": 34,
+        "train_loss": 2.093327283859253,
+        "val_loss": 9.223706245422363,
+        "val_roc_auc": 0.01347457617521286,
+        "val_mrr": 0.01347457617521286
+      },
+      {
+        "epoch": 35,
+        "train_loss": 1.923169732093811,
+        "val_loss": 9.381277084350586,
+        "val_roc_auc": 0.014120631851255894,
+        "val_mrr": 0.014120631851255894
+      },
+      {
+        "epoch": 36,
+        "train_loss": 1.7601021528244019,
+        "val_loss": 9.54165267944336,
+        "val_roc_auc": 0.014447356574237347,
+        "val_mrr": 0.014447356574237347
+      },
+      {
+        "epoch": 37,
+        "train_loss": 1.6064561605453491,
+        "val_loss": 9.698890686035156,
+        "val_roc_auc": 0.014211321249604225,
+        "val_mrr": 0.014211321249604225
+      },
+      {
+        "epoch": 38,
+        "train_loss": 1.461708426475525,
+        "val_loss": 9.8582181930542,
+        "val_roc_auc": 0.014330064877867699,
+        "val_mrr": 0.014330064877867699
+      },
+      {
+        "epoch": 39,
+        "train_loss": 1.327370047569275,
+        "val_loss": 10.008872985839844,
+        "val_roc_auc": 0.01470862329006195,
+        "val_mrr": 0.01470862329006195
+      },
+      {
+        "epoch": 40,
+        "train_loss": 1.2026143074035645,
+        "val_loss": 10.1637544631958,
+        "val_roc_auc": 0.0162709578871727,
+        "val_mrr": 0.0162709578871727
+      },
+      {
+        "epoch": 41,
+        "train_loss": 1.085358738899231,
+        "val_loss": 10.316612243652344,
+        "val_roc_auc": 0.016259025782346725,
+        "val_mrr": 0.016259025782346725
+      },
+      {
+        "epoch": 42,
+        "train_loss": 0.9767941236495972,
+        "val_loss": 10.480859756469727,
+        "val_roc_auc": 0.01671564020216465,
+        "val_mrr": 0.01671564020216465
+      },
+      {
+        "epoch": 43,
+        "train_loss": 0.8754500150680542,
+        "val_loss": 10.640575408935547,
+        "val_roc_auc": 0.01560321543365717,
+        "val_mrr": 0.01560321543365717
+      },
+      {
+        "epoch": 44,
+        "train_loss": 0.7818801999092102,
+        "val_loss": 10.818280220031738,
+        "val_roc_auc": 0.015612805262207985,
+        "val_mrr": 0.015612805262207985
+      },
+      {
+        "epoch": 45,
+        "train_loss": 0.6961719989776611,
+        "val_loss": 10.994659423828125,
+        "val_roc_auc": 0.015499060973525047,
+        "val_mrr": 0.015499060973525047
+      },
+      {
+        "epoch": 46,
+        "train_loss": 0.6184255480766296,
+        "val_loss": 11.179227828979492,
+        "val_roc_auc": 0.015533007681369781,
+        "val_mrr": 0.015533007681369781
+      },
+      {
+        "epoch": 47,
+        "train_loss": 0.5491928458213806,
+        "val_loss": 11.36302375793457,
+        "val_roc_auc": 0.015168254263699055,
+        "val_mrr": 0.015168254263699055
+      },
+      {
+        "epoch": 48,
+        "train_loss": 0.4876040518283844,
+        "val_loss": 11.542024612426758,
+        "val_roc_auc": 0.015245617367327213,
+        "val_mrr": 0.015245617367327213
+      },
+      {
+        "epoch": 49,
+        "train_loss": 0.43308407068252563,
+        "val_loss": 11.726065635681152,
+        "val_roc_auc": 0.015393842943012714,
+        "val_mrr": 0.015393842943012714
+      },
+      {
+        "epoch": 50,
+        "train_loss": 0.3840678632259369,
+        "val_loss": 11.905595779418945,
+        "val_roc_auc": 0.016617387533187866,
+        "val_mrr": 0.016617387533187866
+      },
+      {
+        "epoch": 51,
+        "train_loss": 0.3408986032009125,
+        "val_loss": 12.079414367675781,
+        "val_roc_auc": 0.016357239335775375,
+        "val_mrr": 0.016357239335775375
+      }
+    ],
+    "history_tail": [
+      {
+        "epoch": 47,
+        "train_loss": 0.5491928458213806,
+        "val_loss": 11.36302375793457,
+        "val_roc_auc": 0.015168254263699055,
+        "val_mrr": 0.015168254263699055
+      },
+      {
+        "epoch": 48,
+        "train_loss": 0.4876040518283844,
+        "val_loss": 11.542024612426758,
+        "val_roc_auc": 0.015245617367327213,
+        "val_mrr": 0.015245617367327213
+      },
+      {
+        "epoch": 49,
+        "train_loss": 0.43308407068252563,
+        "val_loss": 11.726065635681152,
+        "val_roc_auc": 0.015393842943012714,
+        "val_mrr": 0.015393842943012714
+      },
+      {
+        "epoch": 50,
+        "train_loss": 0.3840678632259369,
+        "val_loss": 11.905595779418945,
+        "val_roc_auc": 0.016617387533187866,
+        "val_mrr": 0.016617387533187866
+      },
+      {
+        "epoch": 51,
+        "train_loss": 0.3408986032009125,
+        "val_loss": 12.079414367675781,
+        "val_roc_auc": 0.016357239335775375,
+        "val_mrr": 0.016357239335775375
+      }
+    ]
+  },
+  "definition_swap": {
+    "roc_auc": 0.5169243400201631,
+    "pr_auc": 0.5099197458048869,
+    "n_pos": 407,
+    "n_neg": 407
+  },
+  "retrieval_50": {
+    "mrr": 0.08760985603927245,
+    "hits_at_1": 0.0171990171990172,
+    "hits_at_5": 0.10073710073710074,
+    "hits_at_10": 0.21375921375921375,
+    "precision_at_10": 0.021375921375921376,
+    "recall_at_10": 0.21375921375921375,
+    "n_queries": 407
+  },
+  "retrieval_full": {
+    "mrr": 0.01491610148061925,
+    "hits_at_1": 0.002457002457002457,
+    "hits_at_5": 0.007371007371007371,
+    "hits_at_10": 0.019656019656019656,
+    "precision_at_10": 0.0019656019656019656,
+    "recall_at_10": 0.019656019656019656,
+    "n_queries": 407
+  },
+  "ranked_examples": [
+    {
+      "word": "following",
+      "family_key": "follow",
+      "true_rank": 60,
+      "true_definition": "coming after or in accordance with something",
+      "top5": [
+        {
+          "definition_owner": "measurements",
+          "definition": "quantitative assessments of size or amount",
+          "score": 0.7924338579177856
+        },
+        {
+          "definition_owner": "provision",
+          "definition": "the act of supplying or making something available",
+          "score": 0.787889838218689
+        },
+        {
+          "definition_owner": "managed",
+          "definition": "directed or controlled the operation of something",
+          "score": 0.7810258269309998
+        },
+        {
+          "definition_owner": "managing",
+          "definition": "controlling or directing the operation of something",
+          "score": 0.761590838432312
+        },
+        {
+          "definition_owner": "removal",
+          "definition": "the act of taking something away or eliminating it",
+          "score": 0.7506279945373535
+        }
+      ]
+    },
+    {
+      "word": "external",
+      "family_key": "external",
+      "true_rank": 217,
+      "true_definition": "outside or beyond something else",
+      "top5": [
+        {
+          "definition_owner": "right",
+          "definition": "that which is morally good lawful or correct",
+          "score": 0.4778910279273987
+        },
+        {
+          "definition_owner": "has",
+          "definition": "possesses or holds",
+          "score": 0.46091341972351074
+        },
+        {
+          "definition_owner": "possessing",
+          "definition": "having or owning something at present",
+          "score": 0.4510432481765747
+        },
+        {
+          "definition_owner": "officially",
+          "definition": "done by or with authority",
+          "score": 0.44382110238075256
+        },
+        {
+          "definition_owner": "affection",
+          "definition": "a gentle feeling of liking or love",
+          "score": 0.4210200905799866
+        }
+      ]
+    },
+    {
+      "word": "down",
+      "family_key": "down",
+      "true_rank": 201,
+      "true_definition": "toward a lower position or level",
+      "top5": [
+        {
+          "definition_owner": "violence",
+          "definition": "physical force intended to harm or destroy",
+          "score": 0.6137450933456421
+        },
+        {
+          "definition_owner": "imitated",
+          "definition": "copied or reproduced from something else",
+          "score": 0.589329183101654
+        },
+        {
+          "definition_owner": "risk",
+          "definition": "the chance of loss harm or failure",
+          "score": 0.5756891965866089
+        },
+        {
+          "definition_owner": "performance",
+          "definition": "the act of carrying out a task or function",
+          "score": 0.5748394131660461
+        },
+        {
+          "definition_owner": "uneven",
+          "definition": "not level smooth or equal in parts",
+          "score": 0.5714389085769653
+        }
+      ]
+    },
+    {
+      "word": "distress",
+      "family_key": "distr",
+      "true_rank": 317,
+      "true_definition": "extreme pain anxiety or suffering",
+      "top5": [
+        {
+          "definition_owner": "marks",
+          "definition": "visible signs or indicators",
+          "score": 0.5732726454734802
+        },
+        {
+          "definition_owner": "number",
+          "definition": "a symbol or value representing quantity",
+          "score": 0.5372127294540405
+        },
+        {
+          "definition_owner": "refuse",
+          "definition": "to decline or reject an offer or request",
+          "score": 0.5266129374504089
+        },
+        {
+          "definition_owner": "placements",
+          "definition": "multiple acts or arrangements of placing",
+          "score": 0.4936537444591522
+        },
+        {
+          "definition_owner": "sadness",
+          "definition": "an emotional state of unhappiness or sorrow",
+          "score": 0.4892429709434509
+        }
+      ]
+    },
+    {
+      "word": "mechanism",
+      "family_key": "mechanism",
+      "true_rank": 42,
+      "true_definition": "a system of parts working together in a process or function",
+      "top5": [
+        {
+          "definition_owner": "dividing",
+          "definition": "separating into parts or sections",
+          "score": 0.710993766784668
+        },
+        {
+          "definition_owner": "systems",
+          "definition": "multiple organized sets of related parts",
+          "score": 0.6357832551002502
+        },
+        {
+          "definition_owner": "simplest",
+          "definition": "least complex or most basic in structure",
+          "score": 0.627630352973938
+        },
+        {
+          "definition_owner": "signs",
+          "definition": "multiple marks or indicators carrying meaning",
+          "score": 0.6237753629684448
+        },
+        {
+          "definition_owner": "managing",
+          "definition": "controlling or directing the operation of something",
+          "score": 0.6216377019882202
+        }
+      ]
+    },
+    {
+      "word": "above",
+      "family_key": "above",
+      "true_rank": 338,
+      "true_definition": "at a higher level or position",
+      "top5": [
+        {
+          "definition_owner": "has",
+          "definition": "possesses or holds",
+          "score": 0.5769281387329102
+        },
+        {
+          "definition_owner": "traits",
+          "definition": "distinguishing characteristics or qualities",
+          "score": 0.5722403526306152
+        },
+        {
+          "definition_owner": "self-sustaining",
+          "definition": "able to maintain existence or function without external aid",
+          "score": 0.5582470893859863
+        },
+        {
+          "definition_owner": "contains",
+          "definition": "holds or includes within",
+          "score": 0.5468176603317261
+        },
+        {
+          "definition_owner": "false",
+          "definition": "not true or incorrect",
+          "score": 0.5267962217330933
+        }
+      ]
+    },
+    {
+      "word": "possessed",
+      "family_key": "poss",
+      "true_rank": 22,
+      "true_definition": "owned or controlled",
+      "top5": [
+        {
+          "definition_owner": "opposing",
+          "definition": "acting against or resisting",
+          "score": 0.5206014513969421
+        },
+        {
+          "definition_owner": "realization",
+          "definition": "the act of making something real or understanding it clearly",
+          "score": 0.5157239437103271
+        },
+        {
+          "definition_owner": "generating",
+          "definition": "causing something to exist or come into being",
+          "score": 0.5096037983894348
+        },
+        {
+          "definition_owner": "study",
+          "definition": "the act of learning or investigating systematically",
+          "score": 0.49754467606544495
+        },
+        {
+          "definition_owner": "false",
+          "definition": "not true or incorrect",
+          "score": 0.48850178718566895
+        }
+      ]
+    },
+    {
+      "word": "studied",
+      "family_key": "study",
+      "true_rank": 54,
+      "true_definition": "examined carefully to gain knowledge or understanding",
+      "top5": [
+        {
+          "definition_owner": "flaw",
+          "definition": "a small defect or weakness",
+          "score": 0.500182032585144
+        },
+        {
+          "definition_owner": "tie",
+          "definition": "to bind or connect by string rope or relation",
+          "score": 0.4707476496696472
+        },
+        {
+          "definition_owner": "detected",
+          "definition": "discovered or identified through observation",
+          "score": 0.45958709716796875
+        },
+        {
+          "definition_owner": "statements",
+          "definition": "multiple declared sentences or expressions",
+          "score": 0.45032644271850586
+        },
+        {
+          "definition_owner": "fabric",
+          "definition": "material made by weaving or knitting fibers",
+          "score": 0.441304087638855
+        }
+      ]
+    },
+    {
+      "word": "generations",
+      "family_key": "gener",
+      "true_rank": 318,
+      "true_definition": "successive groups of living beings or systems that inherit traits from their predecessors",
+      "top5": [
+        {
+          "definition_owner": "matching",
+          "definition": "corresponding in form quality or function",
+          "score": 0.6834077835083008
+        },
+        {
+          "definition_owner": "alike",
+          "definition": "similar in nature or appearance",
+          "score": 0.5834609866142273
+        },
+        {
+          "definition_owner": "fourth",
+          "definition": "the number following third and preceding fifth representing position four in an ordered sequence",
+          "score": 0.5812373757362366
+        },
+        {
+          "definition_owner": "sign",
+          "definition": "a mark gesture or symbol conveying meaning",
+          "score": 0.5706648826599121
+        },
+        {
+          "definition_owner": "rules",
+          "definition": "established sets of principles or directives governing behavior",
+          "score": 0.5656751394271851
+        }
+      ]
+    },
+    {
+      "word": "worry",
+      "family_key": "worry",
+      "true_rank": 327,
+      "true_definition": "to feel anxiety or concern about something uncertain",
+      "top5": [
+        {
+          "definition_owner": "matching",
+          "definition": "corresponding in form quality or function",
+          "score": 0.5777844786643982
+        },
+        {
+          "definition_owner": "fourth",
+          "definition": "the number following third and preceding fifth representing position four in an ordered sequence",
+          "score": 0.5392522215843201
+        },
+        {
+          "definition_owner": "outer",
+          "definition": "situated on the outside or farther from the center",
+          "score": 0.5354865193367004
+        },
+        {
+          "definition_owner": "performing",
+          "definition": "carrying out an activity or operation",
+          "score": 0.5131351947784424
+        },
+        {
+          "definition_owner": "ending",
+          "definition": "the final part or conclusion of something",
+          "score": 0.49485015869140625
+        }
+      ]
+    },
+    {
+      "word": "arrives",
+      "family_key": "arriv",
+      "true_rank": 308,
+      "true_definition": "reaches a place or state of completion",
+      "top5": [
+        {
+          "definition_owner": "parallel",
+          "definition": "extending side by side in the same direction without meeting",
+          "score": 0.5780287384986877
+        },
+        {
+          "definition_owner": "matching",
+          "definition": "corresponding in form quality or function",
+          "score": 0.5708344578742981
+        },
+        {
+          "definition_owner": "outer",
+          "definition": "situated on the outside or farther from the center",
+          "score": 0.5638180375099182
+        },
+        {
+          "definition_owner": "justice",
+          "definition": "the principle of fairness and moral rightness",
+          "score": 0.5366788506507874
+        },
+        {
+          "definition_owner": "fourth",
+          "definition": "the number following third and preceding fifth representing position four in an ordered sequence",
+          "score": 0.5300564765930176
+        }
+      ]
+    },
+    {
+      "word": "statements",
+      "family_key": "state",
+      "true_rank": 391,
+      "true_definition": "multiple declared sentences or expressions",
+      "top5": [
+        {
+          "definition_owner": "concisely",
+          "definition": "expressed clearly and briefly without unnecessary detail",
+          "score": 0.6493808031082153
+        },
+        {
+          "definition_owner": "concise",
+          "definition": "expressed clearly and briefly",
+          "score": 0.6457029581069946
+        },
+        {
+          "definition_owner": "brain",
+          "definition": "the organ that controls thought memory and coordination",
+          "score": 0.6233094930648804
+        },
+        {
+          "definition_owner": "now",
+          "definition": "at the present time or moment",
+          "score": 0.5937036275863647
+        },
+        {
+          "definition_owner": "period",
+          "definition": "a length or segment of time",
+          "score": 0.5797035694122314
+        }
+      ]
+    }
+  ],
+  "param_count": 94881
+}

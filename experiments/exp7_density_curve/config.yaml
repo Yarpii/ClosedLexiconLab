@@ -1,0 +1,16 @@
+seeds: [0, 1, 2]
+fractions: [0.25, 0.50, 0.75, 1.00]
+
+model:
+  dim: 32
+  dropout: 0.3
+  n_layers: 2
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+paths:
+  splits_dir: data/processed/splits
+  results_dir: results/exp7_density_curve
+  checkpoints_dir: results/checkpoints/exp7_density_curve

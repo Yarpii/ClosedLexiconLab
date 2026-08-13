@@ -1,0 +1,20 @@
+seeds: [0, 1, 2]
+cells:
+  - {name: char_infonce, use_evidence: false}
+  - {name: shuffled_char_infonce, use_evidence: false, shuffle_characters: true}
+  - {name: evidence_attention, use_evidence: true}
+
+model:
+  dim: 32
+  dropout: 0.3
+  max_evidence: 8
+  max_evidence_tokens: 32
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+paths:
+  splits_dir: data/processed/splits
+  results_dir: results/exp8_evidence_attention
+  checkpoints_dir: results/checkpoints/exp8_evidence_attention

@@ -39,10 +39,18 @@ class CorruptionExample:
 
 
 class CorruptionGenerator:
-    def __init__(self, g: LexiconGraph, sampler: NegativeSampler, seed: int):
+    def __init__(
+        self, g: LexiconGraph, sampler: NegativeSampler, seed: int,
+        definition_pool: tuple[int, ...] | None = None,
+    ):
         self.g = g
         self.sampler = sampler
         self.rng = random.Random(seed)
+        self.definition_pool = definition_pool or tuple(range(g.n_nodes))
+        if len(set(self.definition_pool)) < 2:
+            raise ValueError("definition-swap pool must contain at least two different words")
+        if any(idx < 0 or idx >= g.n_nodes for idx in self.definition_pool):
+            raise ValueError("definition-swap pool contains an invalid word index")
         # word_idx -> token indices within that word's definition that are themselves
         # vocabulary entries (i.e. correspond to a graph edge word -> token).
         self._dependency_positions: dict[int, list[int]] = {}
@@ -117,12 +125,10 @@ class CorruptionGenerator:
         return self._replace_token(entry.tokens, pos, replacement)
 
     def definition_swap(self, word_idx: int) -> tuple[str, ...]:
-        """Borrow a *different* word's whole definition as this word's corrupted definition."""
-        other_idx = self.rng.randrange(self.g.n_nodes)
-        tries = 0
-        while other_idx == word_idx and tries < 10:
-            other_idx = self.rng.randrange(self.g.n_nodes)
-            tries += 1
+        """Borrow another word's definition from this generator's split-local pool."""
+        other_idx = self.rng.choice(self.definition_pool)
+        while other_idx == word_idx:
+            other_idx = self.rng.choice(self.definition_pool)
         other_entry = self._entry(other_idx)
         return other_entry.tokens
 

@@ -55,13 +55,15 @@ def run_one_seed(g, vocab, config: dict, seed: int, device: torch.device) -> dic
     # val/test word are never informed by that word's (or other held-out words')
     # graph connectivity -- only by connectivity among train words.
     train_graph_edges = induced_subgraph_edges(g, set(split.train_words))
-    def corruption_generator(stream: int) -> CorruptionGenerator:
+    def corruption_generator(stream: int, definition_pool: tuple[int, ...]) -> CorruptionGenerator:
         stream_seed = seed + stream * 1_000_000
         sampler = NegativeSampler(g, train_graph_edges, g.edges, seed=stream_seed)
-        return CorruptionGenerator(g, sampler, seed=stream_seed)
+        return CorruptionGenerator(
+            g, sampler, seed=stream_seed, definition_pool=definition_pool
+        )
 
-    train_generator = corruption_generator(0)
-    val_generator = corruption_generator(1)
+    train_generator = corruption_generator(0, split.train_words)
+    val_generator = corruption_generator(1, split.val_words)
 
     corr_cfg = config["corruption"]
     model_cfg = config["model"]
@@ -78,7 +80,7 @@ def run_one_seed(g, vocab, config: dict, seed: int, device: torch.device) -> dic
     load_checkpoint(model, ckpt_path, device)
 
     test_results = evaluate_corruption_detector(
-        model, g, vocab, split.test_words, corruption_generator(2),
+        model, g, vocab, split.test_words, corruption_generator(2, split.test_words),
         tuple(corr_cfg["eval_levels"]), device
     )
 

@@ -1,0 +1,377 @@
+{
+  "seed": 0,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split": {
+      "train_frac": 0.7,
+      "val_frac": 0.15
+    },
+    "evaluation": {
+      "min_train_pairs": 5,
+      "min_test_pairs": 2
+    },
+    "paths": {
+      "exp11_checkpoints_dir": "results/checkpoints/exp11_character_cnn",
+      "exp12_checkpoints_dir": "results/checkpoints/exp12_order_contrast",
+      "results_dir": "results/exp13_semantic_affix"
+    }
+  },
+  "git_commit": "217a51fcf4dade143a22610d35c3f32126514485",
+  "timestamp_utc": "2026-08-13T17:16:25.776029+00:00",
+  "models": {
+    "cnn_infonce": {
+      "eligible_affixes": [
+        "ly-suffix",
+        "ing-suffix",
+        "ed-suffix"
+      ],
+      "chance_accuracy": 0.3333333333333333,
+      "excluded_cross_split_pairs": {
+        "un-prefix": 8,
+        "ly-suffix": 10,
+        "ing-suffix": 3,
+        "ed-suffix": 1
+      },
+      "pair_counts": {
+        "train": {
+          "ly-suffix": 41,
+          "ing-suffix": 84,
+          "ed-suffix": 68
+        },
+        "val": {
+          "ly-suffix": 13,
+          "ing-suffix": 17,
+          "ed-suffix": 9
+        },
+        "test": {
+          "ly-suffix": 8,
+          "ing-suffix": 12,
+          "ed-suffix": 8
+        }
+      },
+      "metrics": {
+        "definition_delta_oracle": {
+          "accuracy": 0.5714285969734192,
+          "mrr": 0.7559523582458496,
+          "n": 28
+        },
+        "canonical_spelling_delta": {
+          "accuracy": 1.0,
+          "mrr": 1.0,
+          "n": 28
+        },
+        "moved_spelling_delta": {
+          "accuracy": 0.8928571343421936,
+          "mrr": 0.94047611951828,
+          "n": 28
+        },
+        "shuffled_spelling_delta": {
+          "accuracy": 0.5714285969734192,
+          "mrr": 0.761904776096344,
+          "n": 28
+        },
+        "wrong_label_prototype": {
+          "accuracy": 0.0,
+          "mrr": 0.4226190745830536,
+          "n": 28
+        }
+      },
+      "paired_preferences": {
+        "moved_spelling_delta": {
+          "canonical_preference": 0.7857142686843872,
+          "mean_correct_prototype_margin": 0.1272503137588501
+        },
+        "shuffled_spelling_delta": {
+          "canonical_preference": 1.0,
+          "mean_correct_prototype_margin": 0.4118660092353821
+        }
+      },
+      "examples": [
+        {
+          "affix": "ly-suffix",
+          "base": "consistent",
+          "derived": "consistently",
+          "moved": "lyconsistent",
+          "shuffled": "otnslnseicyt"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "equal",
+          "derived": "equally",
+          "moved": "lyequal",
+          "shuffled": "ayluelq"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "fine",
+          "derived": "finely",
+          "moved": "lyfine",
+          "shuffled": "neilyf"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "near",
+          "derived": "nearly",
+          "moved": "lynear",
+          "shuffled": "naryle"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "particular",
+          "derived": "particularly",
+          "moved": "lyparticular",
+          "shuffled": "yralcprluait"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "regular",
+          "derived": "regularly",
+          "moved": "lyregular",
+          "shuffled": "guerylral"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "skillful",
+          "derived": "skillfully",
+          "moved": "lyskillful",
+          "shuffled": "flllsiulky"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "wide",
+          "derived": "widely",
+          "moved": "lywide",
+          "shuffled": "lwyeid"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "color",
+          "derived": "coloring",
+          "moved": "ingcolor",
+          "shuffled": "oolgnicr"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "feel",
+          "derived": "feeling",
+          "moved": "ingfeel",
+          "shuffled": "ieglnfe"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "find",
+          "derived": "finding",
+          "moved": "ingfind",
+          "shuffled": "gnnifid"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "lead",
+          "derived": "leading",
+          "moved": "inglead",
+          "shuffled": "anidleg"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "look",
+          "derived": "looking",
+          "moved": "inglook",
+          "shuffled": "gonolki"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "orbit",
+          "derived": "orbiting",
+          "moved": "ingorbit",
+          "shuffled": "rntiibog"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "proceed",
+          "derived": "proceeding",
+          "moved": "ingproceed",
+          "shuffled": "ginrdeeopc"
+        }
+      ]
+    },
+    "order_contrast": {
+      "eligible_affixes": [
+        "ly-suffix",
+        "ing-suffix",
+        "ed-suffix"
+      ],
+      "chance_accuracy": 0.3333333333333333,
+      "excluded_cross_split_pairs": {
+        "un-prefix": 8,
+        "ly-suffix": 10,
+        "ing-suffix": 3,
+        "ed-suffix": 1
+      },
+      "pair_counts": {
+        "train": {
+          "ly-suffix": 41,
+          "ing-suffix": 84,
+          "ed-suffix": 68
+        },
+        "val": {
+          "ly-suffix": 13,
+          "ing-suffix": 17,
+          "ed-suffix": 9
+        },
+        "test": {
+          "ly-suffix": 8,
+          "ing-suffix": 12,
+          "ed-suffix": 8
+        }
+      },
+      "metrics": {
+        "definition_delta_oracle": {
+          "accuracy": 0.6071428656578064,
+          "mrr": 0.7857142686843872,
+          "n": 28
+        },
+        "canonical_spelling_delta": {
+          "accuracy": 1.0,
+          "mrr": 1.0,
+          "n": 28
+        },
+        "moved_spelling_delta": {
+          "accuracy": 0.5714285969734192,
+          "mrr": 0.7678571939468384,
+          "n": 28
+        },
+        "shuffled_spelling_delta": {
+          "accuracy": 0.4285714328289032,
+          "mrr": 0.6726189851760864,
+          "n": 28
+        },
+        "wrong_label_prototype": {
+          "accuracy": 0.0,
+          "mrr": 0.4404761791229248,
+          "n": 28
+        }
+      },
+      "paired_preferences": {
+        "moved_spelling_delta": {
+          "canonical_preference": 1.0,
+          "mean_correct_prototype_margin": 0.375067800283432
+        },
+        "shuffled_spelling_delta": {
+          "canonical_preference": 1.0,
+          "mean_correct_prototype_margin": 0.5067203640937805
+        }
+      },
+      "examples": [
+        {
+          "affix": "ly-suffix",
+          "base": "consistent",
+          "derived": "consistently",
+          "moved": "lyconsistent",
+          "shuffled": "otnslnseicyt"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "equal",
+          "derived": "equally",
+          "moved": "lyequal",
+          "shuffled": "ayluelq"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "fine",
+          "derived": "finely",
+          "moved": "lyfine",
+          "shuffled": "neilyf"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "near",
+          "derived": "nearly",
+          "moved": "lynear",
+          "shuffled": "naryle"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "particular",
+          "derived": "particularly",
+          "moved": "lyparticular",
+          "shuffled": "yralcprluait"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "regular",
+          "derived": "regularly",
+          "moved": "lyregular",
+          "shuffled": "guerylral"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "skillful",
+          "derived": "skillfully",
+          "moved": "lyskillful",
+          "shuffled": "flllsiulky"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "wide",
+          "derived": "widely",
+          "moved": "lywide",
+          "shuffled": "lwyeid"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "color",
+          "derived": "coloring",
+          "moved": "ingcolor",
+          "shuffled": "oolgnicr"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "feel",
+          "derived": "feeling",
+          "moved": "ingfeel",
+          "shuffled": "ieglnfe"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "find",
+          "derived": "finding",
+          "moved": "ingfind",
+          "shuffled": "gnnifid"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "lead",
+          "derived": "leading",
+          "moved": "inglead",
+          "shuffled": "anidleg"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "look",
+          "derived": "looking",
+          "moved": "inglook",
+          "shuffled": "gonolki"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "orbit",
+          "derived": "orbiting",
+          "moved": "ingorbit",
+          "shuffled": "rntiibog"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "proceed",
+          "derived": "proceeding",
+          "moved": "ingproceed",
+          "shuffled": "ginrdeeopc"
+        }
+      ]
+    }
+  }
+}

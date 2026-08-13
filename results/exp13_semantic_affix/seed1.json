@@ -1,0 +1,385 @@
+{
+  "seed": 1,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split": {
+      "train_frac": 0.7,
+      "val_frac": 0.15
+    },
+    "evaluation": {
+      "min_train_pairs": 5,
+      "min_test_pairs": 2
+    },
+    "paths": {
+      "exp11_checkpoints_dir": "results/checkpoints/exp11_character_cnn",
+      "exp12_checkpoints_dir": "results/checkpoints/exp12_order_contrast",
+      "results_dir": "results/exp13_semantic_affix"
+    }
+  },
+  "git_commit": "217a51fcf4dade143a22610d35c3f32126514485",
+  "timestamp_utc": "2026-08-13T17:16:25.962182+00:00",
+  "models": {
+    "cnn_infonce": {
+      "eligible_affixes": [
+        "ness-suffix",
+        "ly-suffix",
+        "ing-suffix",
+        "ed-suffix"
+      ],
+      "chance_accuracy": 0.25,
+      "excluded_cross_split_pairs": {
+        "un-prefix": 5,
+        "ly-suffix": 4,
+        "ing-suffix": 1,
+        "ed-suffix": 1
+      },
+      "pair_counts": {
+        "train": {
+          "ness-suffix": 11,
+          "ly-suffix": 54,
+          "ing-suffix": 76,
+          "ed-suffix": 58
+        },
+        "val": {
+          "ness-suffix": 5,
+          "ly-suffix": 5,
+          "ing-suffix": 21,
+          "ed-suffix": 13
+        },
+        "test": {
+          "ness-suffix": 2,
+          "ly-suffix": 9,
+          "ing-suffix": 18,
+          "ed-suffix": 14
+        }
+      },
+      "metrics": {
+        "definition_delta_oracle": {
+          "accuracy": 0.6744186282157898,
+          "mrr": 0.8139534592628479,
+          "n": 43
+        },
+        "canonical_spelling_delta": {
+          "accuracy": 1.0,
+          "mrr": 1.0,
+          "n": 43
+        },
+        "moved_spelling_delta": {
+          "accuracy": 0.8837209343910217,
+          "mrr": 0.9321705102920532,
+          "n": 43
+        },
+        "shuffled_spelling_delta": {
+          "accuracy": 0.604651153087616,
+          "mrr": 0.7655038833618164,
+          "n": 43
+        },
+        "wrong_label_prototype": {
+          "accuracy": 0.0,
+          "mrr": 0.33139535784721375,
+          "n": 43
+        }
+      },
+      "paired_preferences": {
+        "moved_spelling_delta": {
+          "canonical_preference": 0.7906976938247681,
+          "mean_correct_prototype_margin": 0.12397902458906174
+        },
+        "shuffled_spelling_delta": {
+          "canonical_preference": 0.9767441749572754,
+          "mean_correct_prototype_margin": 0.37552621960639954
+        }
+      },
+      "examples": [
+        {
+          "affix": "ness-suffix",
+          "base": "careful",
+          "derived": "carefulness",
+          "moved": "nesscareful",
+          "shuffled": "sfeleunscra"
+        },
+        {
+          "affix": "ness-suffix",
+          "base": "correct",
+          "derived": "correctness",
+          "moved": "nesscorrect",
+          "shuffled": "tnerosseccr"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "accurate",
+          "derived": "accurately",
+          "moved": "lyaccurate",
+          "shuffled": "ceucytrala"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "attentive",
+          "derived": "attentively",
+          "moved": "lyattentive",
+          "shuffled": "lveatyintte"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "careful",
+          "derived": "carefully",
+          "moved": "lycareful",
+          "shuffled": "uyeacrllf"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "close",
+          "derived": "closely",
+          "moved": "lyclose",
+          "shuffled": "cslelyo"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "continuous",
+          "derived": "continuously",
+          "moved": "lycontinuous",
+          "shuffled": "niucnsouyotl"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "correct",
+          "derived": "correctly",
+          "moved": "lycorrect",
+          "shuffled": "cceyrtorl"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "deep",
+          "derived": "deeply",
+          "moved": "lydeep",
+          "shuffled": "ldeyep"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "forceful",
+          "derived": "forcefully",
+          "moved": "lyforceful",
+          "shuffled": "olflfryeuc"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "skillful",
+          "derived": "skillfully",
+          "moved": "lyskillful",
+          "shuffled": "uifkslllly"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "affect",
+          "derived": "affecting",
+          "moved": "ingaffect",
+          "shuffled": "eancfitfg"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "agree",
+          "derived": "agreeing",
+          "moved": "ingagree",
+          "shuffled": "igereagn"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "allow",
+          "derived": "allowing",
+          "moved": "ingallow",
+          "shuffled": "lwinloga"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "break",
+          "derived": "breaking",
+          "moved": "ingbreak",
+          "shuffled": "erkagnbi"
+        }
+      ]
+    },
+    "order_contrast": {
+      "eligible_affixes": [
+        "ness-suffix",
+        "ly-suffix",
+        "ing-suffix",
+        "ed-suffix"
+      ],
+      "chance_accuracy": 0.25,
+      "excluded_cross_split_pairs": {
+        "un-prefix": 5,
+        "ly-suffix": 4,
+        "ing-suffix": 1,
+        "ed-suffix": 1
+      },
+      "pair_counts": {
+        "train": {
+          "ness-suffix": 11,
+          "ly-suffix": 54,
+          "ing-suffix": 76,
+          "ed-suffix": 58
+        },
+        "val": {
+          "ness-suffix": 5,
+          "ly-suffix": 5,
+          "ing-suffix": 21,
+          "ed-suffix": 13
+        },
+        "test": {
+          "ness-suffix": 2,
+          "ly-suffix": 9,
+          "ing-suffix": 18,
+          "ed-suffix": 14
+        }
+      },
+      "metrics": {
+        "definition_delta_oracle": {
+          "accuracy": 0.6744186282157898,
+          "mrr": 0.8100774884223938,
+          "n": 43
+        },
+        "canonical_spelling_delta": {
+          "accuracy": 1.0,
+          "mrr": 1.0,
+          "n": 43
+        },
+        "moved_spelling_delta": {
+          "accuracy": 0.9069767594337463,
+          "mrr": 0.9534883499145508,
+          "n": 43
+        },
+        "shuffled_spelling_delta": {
+          "accuracy": 0.41860464215278625,
+          "mrr": 0.6511628031730652,
+          "n": 43
+        },
+        "wrong_label_prototype": {
+          "accuracy": 0.0,
+          "mrr": 0.3488372266292572,
+          "n": 43
+        }
+      },
+      "paired_preferences": {
+        "moved_spelling_delta": {
+          "canonical_preference": 0.9069767594337463,
+          "mean_correct_prototype_margin": 0.14899882674217224
+        },
+        "shuffled_spelling_delta": {
+          "canonical_preference": 1.0,
+          "mean_correct_prototype_margin": 0.5154899954795837
+        }
+      },
+      "examples": [
+        {
+          "affix": "ness-suffix",
+          "base": "careful",
+          "derived": "carefulness",
+          "moved": "nesscareful",
+          "shuffled": "sfeleunscra"
+        },
+        {
+          "affix": "ness-suffix",
+          "base": "correct",
+          "derived": "correctness",
+          "moved": "nesscorrect",
+          "shuffled": "tnerosseccr"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "accurate",
+          "derived": "accurately",
+          "moved": "lyaccurate",
+          "shuffled": "ceucytrala"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "attentive",
+          "derived": "attentively",
+          "moved": "lyattentive",
+          "shuffled": "lveatyintte"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "careful",
+          "derived": "carefully",
+          "moved": "lycareful",
+          "shuffled": "uyeacrllf"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "close",
+          "derived": "closely",
+          "moved": "lyclose",
+          "shuffled": "cslelyo"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "continuous",
+          "derived": "continuously",
+          "moved": "lycontinuous",
+          "shuffled": "niucnsouyotl"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "correct",
+          "derived": "correctly",
+          "moved": "lycorrect",
+          "shuffled": "cceyrtorl"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "deep",
+          "derived": "deeply",
+          "moved": "lydeep",
+          "shuffled": "ldeyep"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "forceful",
+          "derived": "forcefully",
+          "moved": "lyforceful",
+          "shuffled": "olflfryeuc"
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "skillful",
+          "derived": "skillfully",
+          "moved": "lyskillful",
+          "shuffled": "uifkslllly"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "affect",
+          "derived": "affecting",
+          "moved": "ingaffect",
+          "shuffled": "eancfitfg"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "agree",
+          "derived": "agreeing",
+          "moved": "ingagree",
+          "shuffled": "igereagn"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "allow",
+          "derived": "allowing",
+          "moved": "ingallow",
+          "shuffled": "lwinloga"
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "break",
+          "derived": "breaking",
+          "moved": "ingbreak",
+          "shuffled": "erkagnbi"
+        }
+      ]
+    }
+  }
+}

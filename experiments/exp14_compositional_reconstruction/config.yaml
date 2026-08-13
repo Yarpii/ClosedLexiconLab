@@ -1,0 +1,14 @@
+seeds: [0, 1, 2]
+
+split:
+  train_frac: 0.70
+  val_frac: 0.15
+
+evaluation:
+  min_train_pairs: 5
+  min_test_pairs: 2
+
+paths:
+  exp11_checkpoints_dir: results/checkpoints/exp11_character_cnn
+  exp12_checkpoints_dir: results/checkpoints/exp12_order_contrast
+  results_dir: results/exp14_compositional_reconstruction

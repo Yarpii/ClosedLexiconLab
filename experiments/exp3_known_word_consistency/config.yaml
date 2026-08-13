@@ -1,0 +1,20 @@
+seeds: [0, 1, 2]
+
+model:
+  dim: 32
+  dropout: 0.3
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+corruption:
+  train_levels: [single_swap, multi_swap, neighbor_swap, definition_swap, structural_hard]
+  eval_levels: [single_swap, multi_swap, neighbor_swap, definition_swap, structural_hard]
+
+paths:
+  exp2_results_dir: results/exp2_corruption_detection
+  exp2_checkpoints_dir: results/checkpoints/exp2_corruption_detection
+  exp2_splits_dir: data/processed/splits
+  results_dir: results/exp3_known_word_consistency
+  checkpoints_dir: results/checkpoints/exp3_known_word_consistency

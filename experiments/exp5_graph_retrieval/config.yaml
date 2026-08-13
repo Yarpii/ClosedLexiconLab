@@ -1,0 +1,29 @@
+seeds: [0, 1, 2]
+
+cells:
+  - {name: graph_bce, matching_head: classifier, objective: bce}
+  - {name: graph_pairwise, matching_head: cosine, objective: pairwise}
+  - {name: graph_infonce, matching_head: cosine, objective: infonce}
+  - {name: graph_joint_005, matching_head: cosine, objective: joint, infonce_weight: 0.05}
+  - {name: graph_joint_010, matching_head: cosine, objective: joint, infonce_weight: 0.10}
+
+model:
+  dim: 32
+  dropout: 0.3
+  n_layers: 2
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+corruption:
+  train_levels: [single_swap, multi_swap, neighbor_swap, definition_swap, structural_hard]
+  eval_levels: [single_swap, multi_swap, neighbor_swap, definition_swap, structural_hard]
+
+evaluation:
+  retrieval_negatives: 49
+
+paths:
+  splits_dir: data/processed/splits
+  results_dir: results/exp5_graph_retrieval
+  checkpoints_dir: results/checkpoints/exp5_graph_retrieval

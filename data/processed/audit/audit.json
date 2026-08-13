@@ -1,0 +1,325 @@
+{
+  "source": "data/raw/knowledge-sample.txt",
+  "n_records": 2707,
+  "n_unique_words": 2707,
+  "quality_flags": {
+    "very_short_definition": 4,
+    "contains_headword": 1
+  },
+  "exact_duplicate_definition_groups": 4,
+  "near_duplicate_pairs": 4,
+  "minhash_lsh": {
+    "n_buckets": 21056,
+    "max_bucket_size": 40,
+    "p99_bucket_size": 2,
+    "oversized_bucket_count": 0,
+    "records_in_oversized_buckets_with_band_multiplicity": 0,
+    "skipped_buckets": 0,
+    "database_bytes": 1728512,
+    "mean_candidates_per_record": 0.26376062061322497,
+    "max_candidates_per_record": 15
+  },
+  "strict_group_count": 1860,
+  "largest_strict_group": 10,
+  "records_in_groups_over_100": 0,
+  "top_10_group_sizes": [
+    10,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5
+  ],
+  "affix_pair_counts": {
+    "un-prefix": 21,
+    "ness-suffix": 18,
+    "ly-suffix": 72,
+    "ing-suffix": 116,
+    "ed-suffix": 86
+  },
+  "affix_inventory": {
+    "un-prefix": {
+      "forms": 47,
+      "base_derived_pairs": 21
+    },
+    "re-prefix": {
+      "forms": 143,
+      "base_derived_pairs": 17
+    },
+    "dis-prefix": {
+      "forms": 30,
+      "base_derived_pairs": 7
+    },
+    "non-prefix": {
+      "forms": 0,
+      "base_derived_pairs": 0
+    },
+    "less-suffix": {
+      "forms": 4,
+      "base_derived_pairs": 3
+    },
+    "ness-suffix": {
+      "forms": 28,
+      "base_derived_pairs": 18
+    },
+    "ly-suffix": {
+      "forms": 110,
+      "base_derived_pairs": 72
+    },
+    "ing-suffix": {
+      "forms": 342,
+      "base_derived_pairs": 116
+    },
+    "ed-suffix": {
+      "forms": 298,
+      "base_derived_pairs": 86
+    },
+    "er-suffix": {
+      "forms": 54,
+      "base_derived_pairs": 7
+    },
+    "able-suffix": {
+      "forms": 23,
+      "base_derived_pairs": 4
+    },
+    "ment-suffix": {
+      "forms": 30,
+      "base_derived_pairs": 14
+    },
+    "tion-suffix": {
+      "forms": 120,
+      "base_derived_pairs": 0
+    }
+  },
+  "affix_split_power": {
+    "0": {
+      "un-prefix": {
+        "train_pairs": 17,
+        "test_pairs": 1,
+        "powered": false
+      },
+      "re-prefix": {
+        "train_pairs": 10,
+        "test_pairs": 2,
+        "powered": false
+      },
+      "dis-prefix": {
+        "train_pairs": 6,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "non-prefix": {
+        "train_pairs": 0,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "less-suffix": {
+        "train_pairs": 3,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "ness-suffix": {
+        "train_pairs": 13,
+        "test_pairs": 2,
+        "powered": false
+      },
+      "ly-suffix": {
+        "train_pairs": 46,
+        "test_pairs": 6,
+        "powered": false
+      },
+      "ing-suffix": {
+        "train_pairs": 91,
+        "test_pairs": 18,
+        "powered": true
+      },
+      "ed-suffix": {
+        "train_pairs": 66,
+        "test_pairs": 13,
+        "powered": true
+      },
+      "er-suffix": {
+        "train_pairs": 10,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "able-suffix": {
+        "train_pairs": 5,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "ment-suffix": {
+        "train_pairs": 10,
+        "test_pairs": 2,
+        "powered": false
+      },
+      "tion-suffix": {
+        "train_pairs": 0,
+        "test_pairs": 0,
+        "powered": false
+      }
+    },
+    "1": {
+      "un-prefix": {
+        "train_pairs": 14,
+        "test_pairs": 2,
+        "powered": false
+      },
+      "re-prefix": {
+        "train_pairs": 16,
+        "test_pairs": 2,
+        "powered": false
+      },
+      "dis-prefix": {
+        "train_pairs": 3,
+        "test_pairs": 1,
+        "powered": false
+      },
+      "non-prefix": {
+        "train_pairs": 0,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "less-suffix": {
+        "train_pairs": 1,
+        "test_pairs": 1,
+        "powered": false
+      },
+      "ness-suffix": {
+        "train_pairs": 13,
+        "test_pairs": 4,
+        "powered": false
+      },
+      "ly-suffix": {
+        "train_pairs": 44,
+        "test_pairs": 11,
+        "powered": true
+      },
+      "ing-suffix": {
+        "train_pairs": 87,
+        "test_pairs": 14,
+        "powered": true
+      },
+      "ed-suffix": {
+        "train_pairs": 55,
+        "test_pairs": 17,
+        "powered": true
+      },
+      "er-suffix": {
+        "train_pairs": 5,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "able-suffix": {
+        "train_pairs": 5,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "ment-suffix": {
+        "train_pairs": 7,
+        "test_pairs": 4,
+        "powered": false
+      },
+      "tion-suffix": {
+        "train_pairs": 0,
+        "test_pairs": 0,
+        "powered": false
+      }
+    },
+    "2": {
+      "un-prefix": {
+        "train_pairs": 13,
+        "test_pairs": 3,
+        "powered": false
+      },
+      "re-prefix": {
+        "train_pairs": 15,
+        "test_pairs": 2,
+        "powered": false
+      },
+      "dis-prefix": {
+        "train_pairs": 6,
+        "test_pairs": 1,
+        "powered": false
+      },
+      "non-prefix": {
+        "train_pairs": 0,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "less-suffix": {
+        "train_pairs": 2,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "ness-suffix": {
+        "train_pairs": 12,
+        "test_pairs": 3,
+        "powered": false
+      },
+      "ly-suffix": {
+        "train_pairs": 48,
+        "test_pairs": 10,
+        "powered": true
+      },
+      "ing-suffix": {
+        "train_pairs": 83,
+        "test_pairs": 13,
+        "powered": true
+      },
+      "ed-suffix": {
+        "train_pairs": 63,
+        "test_pairs": 11,
+        "powered": true
+      },
+      "er-suffix": {
+        "train_pairs": 8,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "able-suffix": {
+        "train_pairs": 2,
+        "test_pairs": 0,
+        "powered": false
+      },
+      "ment-suffix": {
+        "train_pairs": 10,
+        "test_pairs": 1,
+        "powered": false
+      },
+      "tion-suffix": {
+        "train_pairs": 0,
+        "test_pairs": 0,
+        "powered": false
+      }
+    }
+  },
+  "n_affix_chain_steps": 5,
+  "n_words_in_affix_pairs": 552,
+  "definition_length": {
+    "min": 2,
+    "mean": 7.141115626154415,
+    "max": 17
+  },
+  "strict_split_sizes": {
+    "0": {
+      "train": 1895,
+      "val": 406,
+      "test": 406
+    },
+    "1": {
+      "train": 1895,
+      "val": 406,
+      "test": 406
+    },
+    "2": {
+      "train": 1895,
+      "val": 406,
+      "test": 406
+    }
+  }
+}

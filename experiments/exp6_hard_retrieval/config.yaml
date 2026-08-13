@@ -1,0 +1,19 @@
+seeds: [0, 1, 2]
+
+model:
+  dim: 32
+  dropout: 0.3
+  n_layers: 2
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+retrieval:
+  hard_negative_weight: 2.0
+
+paths:
+  splits_dir: data/processed/splits
+  exp5_checkpoints_dir: results/checkpoints/exp5_graph_retrieval
+  results_dir: results/exp6_hard_retrieval
+  checkpoints_dir: results/checkpoints/exp6_hard_retrieval

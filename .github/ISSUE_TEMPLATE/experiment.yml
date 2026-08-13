@@ -1,0 +1,26 @@
+name: Experiment proposal
+description: Propose a falsifiable extension or control.
+title: "[experiment] "
+labels: [experiment]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: State the predicted result before running the experiment.
+    validations:
+      required: true
+  - type: textarea
+    id: control
+    attributes:
+      label: Control and failure criterion
+      description: What easier explanation is ruled out, and what result falsifies the hypothesis?
+    validations:
+      required: true
+  - type: textarea
+    id: protocol
+    attributes:
+      label: Protocol
+      description: Splits, seeds, metrics, compute, and expected artifacts.
+    validations:
+      required: true

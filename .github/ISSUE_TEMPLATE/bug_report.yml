@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible implementation or artifact problem.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction command
+      description: Include the command, seed, and configuration or result path.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python, OS, CPU/GPU, and relevant dependency versions.
+    validations:
+      required: true

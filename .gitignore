@@ -6,3 +6,6 @@ __pycache__/
 results/checkpoints/
 logs/
 .DS_Store
+data/processed/audit/*.sqlite
+results/data_audit_stress*.sqlite
+results/data_audit_stress_20k.json

@@ -1,0 +1,145 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "task": {
+    "n_stems": 20,
+    "n_affixes": 5,
+    "n_cases": 100,
+    "chance_accuracy": 0.2
+  },
+  "metrics": {
+    "canonical": {
+      "accuracy": {
+        "mean": 0.48666666944821674,
+        "std": 0.018856176897935405,
+        "per_seed": [
+          0.5,
+          0.46000000834465027,
+          0.5
+        ]
+      },
+      "mrr": {
+        "mean": 0.6734444499015808,
+        "std": 0.02017621839698585,
+        "per_seed": [
+          0.6778333187103271,
+          0.6468333601951599,
+          0.6956666707992554
+        ]
+      },
+      "mean_correct_score": {
+        "mean": 0.17796765764554343,
+        "std": 0.01528321480990787,
+        "per_seed": [
+          0.17767605185508728,
+          0.15939712524414062,
+          0.19682979583740234
+        ]
+      }
+    },
+    "moved": {
+      "accuracy": {
+        "mean": 0.48666666944821674,
+        "std": 0.018856176897935405,
+        "per_seed": [
+          0.5,
+          0.46000000834465027,
+          0.5
+        ]
+      },
+      "mrr": {
+        "mean": 0.6734444499015808,
+        "std": 0.02017621839698585,
+        "per_seed": [
+          0.6778333187103271,
+          0.6468333601951599,
+          0.6956666707992554
+        ]
+      },
+      "mean_correct_score": {
+        "mean": 0.17796765267848969,
+        "std": 0.015283220845342158,
+        "per_seed": [
+          0.17767605185508728,
+          0.15939711034297943,
+          0.19682979583740234
+        ]
+      }
+    },
+    "shuffled": {
+      "accuracy": {
+        "mean": 0.48666666944821674,
+        "std": 0.018856176897935405,
+        "per_seed": [
+          0.5,
+          0.46000000834465027,
+          0.5
+        ]
+      },
+      "mrr": {
+        "mean": 0.6734444499015808,
+        "std": 0.02017621839698585,
+        "per_seed": [
+          0.6778333187103271,
+          0.6468333601951599,
+          0.6956666707992554
+        ]
+      },
+      "mean_correct_score": {
+        "mean": 0.17796765764554343,
+        "std": 0.01528321480990787,
+        "per_seed": [
+          0.17767605185508728,
+          0.15939712524414062,
+          0.19682979583740234
+        ]
+      }
+    }
+  },
+  "invariance": {
+    "canonical_vs_moved_max_abs_delta": {
+      "max": 1.7881393432617188e-07,
+      "per_seed": [
+        1.7881393432617188e-07,
+        1.7881393432617188e-07,
+        1.1920928955078125e-07
+      ]
+    },
+    "canonical_vs_shuffled_max_abs_delta": {
+      "max": 1.1920928955078125e-07,
+      "per_seed": [
+        1.1920928955078125e-07,
+        1.1920928955078125e-07,
+        1.1920928955078125e-07
+      ]
+    },
+    "numerical_tolerance": {
+      "max": 1e-06,
+      "per_seed": [
+        1e-06,
+        1e-06,
+        1e-06
+      ]
+    },
+    "canonical_vs_moved_equal_within_tolerance_fraction": {
+      "max": 1.0,
+      "per_seed": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "canonical_vs_shuffled_equal_within_tolerance_fraction": {
+      "max": 1.0,
+      "per_seed": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "interpretation": "Mean pooling is exactly invariant to character order; nonce scores can diagnose character-bag associations but cannot establish productive affix rules."
+}

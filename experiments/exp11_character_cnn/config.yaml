@@ -1,0 +1,20 @@
+seeds: [0, 1, 2]
+
+split:
+  train_frac: 0.70
+  val_frac: 0.15
+
+model:
+  dim: 32
+  dropout: 0.3
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+nonce_stems: [dax, pem, vot, zib, kag, nuf, ral, teg, wim, yop, breg, clon, fesk, jorp, lunt, mave, quib, rosh, suv, tazz]
+
+paths:
+  splits_dir: data/processed/splits/exp9_morphology
+  checkpoints_dir: results/checkpoints/exp11_character_cnn
+  results_dir: results/exp11_character_cnn

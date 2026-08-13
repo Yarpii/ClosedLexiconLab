@@ -1,0 +1,6 @@
+seeds: [0, 1, 2]
+microlexicon: {n_stems: 60}
+model: {dim: 32, dropout: 0.2, lr: 0.01, weight_decay: 0.0005, max_epochs: 400, patience: 50}
+paths:
+  checkpoints_dir: results/checkpoints/exp17_definition_generation
+  results_dir: results/exp17_definition_generation

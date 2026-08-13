@@ -1,0 +1,6 @@
+seeds: [0, 1, 2]
+stem_counts: [15, 30, 60, 120]
+model: {dim: 32, dropout: 0.3, lr: 0.02, weight_decay: 0.0005, max_epochs: 300, patience: 40, definition_encoder_type: bigru}
+paths:
+  checkpoints_dir: results/checkpoints/exp18_controlled_scaling
+  results_dir: results/exp18_controlled_scaling

@@ -1,0 +1,28 @@
+seeds: [0, 1, 2]
+
+nonce_stems:
+  - dax
+  - pem
+  - vot
+  - zib
+  - kag
+  - nuf
+  - ral
+  - teg
+  - wim
+  - yop
+  - breg
+  - clon
+  - fesk
+  - jorp
+  - lunt
+  - mave
+  - quib
+  - rosh
+  - suv
+  - tazz
+
+paths:
+  checkpoints_dir: results/checkpoints/exp9_morphology_audit/real_spelling
+  results_dir: results/exp10_productive_morphology
+

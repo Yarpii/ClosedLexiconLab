@@ -1,0 +1,28 @@
+seeds: [0, 1, 2]
+
+cells:
+  - {name: char_only, use_context: false, matching_head: classifier}
+  - {name: context_char, use_context: true, matching_head: classifier}
+  - {name: char_cosine, use_context: false, matching_head: cosine}
+  - {name: context_char_cosine, use_context: true, matching_head: cosine}
+
+model:
+  dim: 32
+  dropout: 0.3
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+context:
+  max_definitions: 8
+  max_tokens: 128
+
+corruption:
+  train_levels: [single_swap, multi_swap, neighbor_swap, definition_swap, structural_hard]
+  eval_levels: [single_swap, multi_swap, neighbor_swap, definition_swap, structural_hard]
+
+paths:
+  splits_dir: data/processed/splits
+  results_dir: results/exp4_context_encoder
+  checkpoints_dir: results/checkpoints/exp4_context_encoder

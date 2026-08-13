@@ -49,6 +49,31 @@ def test_definition_swap_replaces_whole_definition():
     assert any(corrupted == e.tokens for e in g.entries.values())
 
 
+def test_definition_swap_only_borrows_from_configured_split():
+    g, _ = _setup()
+    split = split_edges(g, seed=0)
+    sampler = NegativeSampler(g, split.train_edges, g.edges, seed=0)
+    pool = tuple(g.word_to_idx[word] for word in ("act", "action", "state"))
+    generator = CorruptionGenerator(g, sampler, seed=0, definition_pool=pool)
+    allowed = {g.entries[g.words[idx]].tokens for idx in pool}
+
+    for target in pool:
+        for _ in range(20):
+            swapped = generator.definition_swap(target)
+            assert swapped in allowed
+            assert swapped != g.entries[g.words[target]].tokens
+
+
+def test_definition_swap_rejects_single_word_pool():
+    g, _ = _setup()
+    split = split_edges(g, seed=0)
+    sampler = NegativeSampler(g, split.train_edges, g.edges, seed=0)
+    with pytest.raises(ValueError, match="at least two"):
+        CorruptionGenerator(
+            g, sampler, seed=0, definition_pool=(g.word_to_idx["act"],)
+        )
+
+
 def test_neighbor_swap_produces_valid_vocab_tokens():
     g, gen = _setup()
     word_idx = g.word_to_idx["state"]

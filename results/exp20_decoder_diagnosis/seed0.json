@@ -1,0 +1,692 @@
+{
+  "seed": 0,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "microlexicon": {
+      "n_stems": 60
+    },
+    "model": {
+      "dim": 32,
+      "dropout": 0.2,
+      "lr": 0.005,
+      "weight_decay": 0.0005,
+      "max_epochs": 500,
+      "patience": 80
+    },
+    "paths": {
+      "baseline_checkpoints_dir": "results/checkpoints/exp17_definition_generation",
+      "checkpoints_dir": "results/checkpoints/exp20_decoder_diagnosis",
+      "results_dir": "results/exp20_decoder_diagnosis"
+    }
+  },
+  "git_commit": "217a51fcf4dade143a22610d35c3f32126514485",
+  "timestamp_utc": "2026-08-13T18:25:46.153549+00:00",
+  "variants": {
+    "short_teacher_forcing": {
+      "free": {
+        "exact_match": 0.0,
+        "token_accuracy": 0.5350000262260437,
+        "operation_token_accuracy": 0.41874998807907104,
+        "n": 360,
+        "examples": [
+          {
+            "word": "zavaqlynessless",
+            "target": [
+              "concept0",
+              "manner",
+              "state",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqlylessness",
+            "target": [
+              "concept0",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqnesslyless",
+            "target": [
+              "concept0",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqnesslessly",
+            "target": [
+              "concept0",
+              "state",
+              "without",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqlesslyness",
+            "target": [
+              "concept0",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqlessnessly",
+            "target": [
+              "concept0",
+              "without",
+              "state",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "without",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlynessless",
+            "target": [
+              "concept1",
+              "manner",
+              "state",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlylessness",
+            "target": [
+              "concept1",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqnesslyless",
+            "target": [
+              "concept1",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqnesslessly",
+            "target": [
+              "concept1",
+              "state",
+              "without",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlesslyness",
+            "target": [
+              "concept1",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlessnessly",
+            "target": [
+              "concept1",
+              "without",
+              "state",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "without",
+              "<eos>",
+              "<eos>"
+            ]
+          }
+        ]
+      },
+      "teacher_forced": {
+        "exact": 0.0,
+        "token": 0.6366666555404663
+      }
+    },
+    "short_scheduled_sampling": {
+      "training": {
+        "n_epochs": 389,
+        "best_val_exact": 0.9791666865348816
+      },
+      "free": {
+        "exact_match": 0.01666666753590107,
+        "token_accuracy": 0.5899999737739563,
+        "operation_token_accuracy": 0.48750001192092896,
+        "n": 360,
+        "examples": [
+          {
+            "word": "zavaqlynessless",
+            "target": [
+              "concept0",
+              "manner",
+              "state",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqlylessness",
+            "target": [
+              "concept0",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqnesslyless",
+            "target": [
+              "concept0",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqnesslessly",
+            "target": [
+              "concept0",
+              "state",
+              "without",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqlesslyness",
+            "target": [
+              "concept0",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqlessnessly",
+            "target": [
+              "concept0",
+              "without",
+              "state",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "without",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlynessless",
+            "target": [
+              "concept1",
+              "manner",
+              "state",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "state",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlylessness",
+            "target": [
+              "concept1",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqnesslyless",
+            "target": [
+              "concept1",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqnesslessly",
+            "target": [
+              "concept1",
+              "state",
+              "without",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlesslyness",
+            "target": [
+              "concept1",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlessnessly",
+            "target": [
+              "concept1",
+              "without",
+              "state",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ]
+          }
+        ]
+      },
+      "teacher_forced": {
+        "exact": 0.01666666753590107,
+        "token": 0.6494444608688354
+      }
+    },
+    "length_matched_teacher_forcing": {
+      "training": {
+        "n_epochs": 237,
+        "best_val_exact": 0.7866666913032532
+      },
+      "free": {
+        "exact_match": 0.574999988079071,
+        "token_accuracy": 0.8066666722297668,
+        "operation_token_accuracy": 0.7583333253860474,
+        "n": 120,
+        "examples": [
+          {
+            "word": "zavjqnesslessly",
+            "target": [
+              "concept9",
+              "state",
+              "without",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept9",
+              "state",
+              "manner",
+              "<eos>",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavlqlylessness",
+            "target": [
+              "concept11",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept11",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavrqlesslyness",
+            "target": [
+              "concept17",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept17",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbqlylessness",
+            "target": [
+              "concept1",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept1",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavhqlessnessly",
+            "target": [
+              "concept7",
+              "without",
+              "state",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept7",
+              "without",
+              "state",
+              "manner",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavtqnesslyless",
+            "target": [
+              "concept19",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept19",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavazqlesslyness",
+            "target": [
+              "concept51",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept51",
+              "manner",
+              "state",
+              "without",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavahqlessnessly",
+            "target": [
+              "concept33",
+              "without",
+              "state",
+              "manner",
+              "<eos>"
+            ],
+            "generated": [
+              "concept33",
+              "without",
+              "state",
+              "manner",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavbfqlesslyness",
+            "target": [
+              "concept57",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept57",
+              "manner",
+              "without",
+              "state",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavaqnesslyless",
+            "target": [
+              "concept0",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept0",
+              "state",
+              "manner",
+              "without",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavtqlynessless",
+            "target": [
+              "concept19",
+              "manner",
+              "state",
+              "without",
+              "<eos>"
+            ],
+            "generated": [
+              "concept19",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ]
+          },
+          {
+            "word": "zavarqlesslyness",
+            "target": [
+              "concept43",
+              "without",
+              "manner",
+              "state",
+              "<eos>"
+            ],
+            "generated": [
+              "concept43",
+              "manner",
+              "state",
+              "without",
+              "<eos>"
+            ]
+          }
+        ]
+      },
+      "teacher_forced": {
+        "exact": 0.574999988079071,
+        "token": 0.9116666913032532
+      }
+    }
+  }
+}

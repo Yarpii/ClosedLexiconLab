@@ -1,0 +1,22 @@
+seeds: [0, 1, 2]
+
+split:
+  train_frac: 0.70
+  val_frac: 0.15
+
+model:
+  dim: 32
+  dropout: 0.3
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+evaluation:
+  min_train_pairs: 5
+  min_test_pairs: 2
+
+paths:
+  normal_checkpoints_dir: results/checkpoints/exp12_order_contrast
+  intervention_checkpoints_dir: results/checkpoints/exp15_definition_intervention
+  results_dir: results/exp15_definition_intervention

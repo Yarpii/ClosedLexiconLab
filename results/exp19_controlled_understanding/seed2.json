@@ -1,0 +1,41 @@
+{
+  "seed": 2,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "microlexicon": {
+      "n_stems": 60
+    },
+    "paths": {
+      "retrieval_checkpoints_dir": "results/checkpoints/exp16_multistep_composition",
+      "generation_results_dir": "results/exp17_definition_generation",
+      "results_dir": "results/exp19_controlled_understanding"
+    }
+  },
+  "git_commit": "217a51fcf4dade143a22610d35c3f32126514485",
+  "timestamp_utc": "2026-08-13T18:03:02.100959+00:00",
+  "tasks": {
+    "operation_order": {
+      "accuracy": 0.7250000238418579,
+      "mean_margin": 2.9581429958343506,
+      "n": 360
+    },
+    "chain_completeness": {
+      "accuracy": 0.8416666388511658,
+      "mean_margin": 2.730205535888672,
+      "n": 360
+    },
+    "base_concept_binding": {
+      "accuracy": 1.0,
+      "mean_margin": 8.332612991333008,
+      "n": 360
+    }
+  },
+  "free_generation": {
+    "exact_match": 0.09166666865348816,
+    "token_accuracy": 0.6961110830307007
+  }
+}

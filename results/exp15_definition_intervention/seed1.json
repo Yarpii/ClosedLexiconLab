@@ -1,0 +1,2353 @@
+{
+  "seed": 1,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split": {
+      "train_frac": 0.7,
+      "val_frac": 0.15
+    },
+    "model": {
+      "dim": 32,
+      "dropout": 0.3,
+      "lr": 0.02,
+      "weight_decay": 0.0005,
+      "max_epochs": 300,
+      "patience": 40
+    },
+    "evaluation": {
+      "min_train_pairs": 5,
+      "min_test_pairs": 2
+    },
+    "paths": {
+      "normal_checkpoints_dir": "results/checkpoints/exp12_order_contrast",
+      "intervention_checkpoints_dir": "results/checkpoints/exp15_definition_intervention",
+      "results_dir": "results/exp15_definition_intervention"
+    }
+  },
+  "git_commit": "217a51fcf4dade143a22610d35c3f32126514485",
+  "timestamp_utc": "2026-08-13T17:51:48.320868+00:00",
+  "intervention": {
+    "n_assignments": 2300,
+    "n_fixed_points": 0,
+    "definition_inventory_preserved": true
+  },
+  "training": {
+    "objective": "bidirectional_order_contrastive_infonce",
+    "n_epochs_trained": 96,
+    "best_val_mrr": 0.02639809437096119,
+    "history": [
+      {
+        "epoch": 0,
+        "train_loss": 8.750954627990723,
+        "forward_loss": 8.811304092407227,
+        "counterfactual_reverse_loss": 8.690605163574219,
+        "val_loss": 6.991698741912842,
+        "val_mrr": 0.016219735145568848
+      },
+      {
+        "epoch": 1,
+        "train_loss": 8.561944961547852,
+        "forward_loss": 8.501944541931152,
+        "counterfactual_reverse_loss": 8.621946334838867,
+        "val_loss": 6.447483539581299,
+        "val_mrr": 0.01782296597957611
+      },
+      {
+        "epoch": 2,
+        "train_loss": 8.235837936401367,
+        "forward_loss": 7.881968021392822,
+        "counterfactual_reverse_loss": 8.589707374572754,
+        "val_loss": 6.324343681335449,
+        "val_mrr": 0.01606854610145092
+      },
+      {
+        "epoch": 3,
+        "train_loss": 8.153244972229004,
+        "forward_loss": 7.7487473487854,
+        "counterfactual_reverse_loss": 8.55774211883545,
+        "val_loss": 6.254298686981201,
+        "val_mrr": 0.015659451484680176
+      },
+      {
+        "epoch": 4,
+        "train_loss": 8.093273162841797,
+        "forward_loss": 7.664692401885986,
+        "counterfactual_reverse_loss": 8.521854400634766,
+        "val_loss": 6.206632137298584,
+        "val_mrr": 0.015404200181365013
+      },
+      {
+        "epoch": 5,
+        "train_loss": 8.03509521484375,
+        "forward_loss": 7.598410606384277,
+        "counterfactual_reverse_loss": 8.471779823303223,
+        "val_loss": 6.175007343292236,
+        "val_mrr": 0.015041586942970753
+      },
+      {
+        "epoch": 6,
+        "train_loss": 7.972677230834961,
+        "forward_loss": 7.540032863616943,
+        "counterfactual_reverse_loss": 8.40532112121582,
+        "val_loss": 6.15522575378418,
+        "val_mrr": 0.014063883572816849
+      },
+      {
+        "epoch": 7,
+        "train_loss": 7.897331237792969,
+        "forward_loss": 7.481851577758789,
+        "counterfactual_reverse_loss": 8.312810897827148,
+        "val_loss": 6.145413875579834,
+        "val_mrr": 0.013057989068329334
+      },
+      {
+        "epoch": 8,
+        "train_loss": 7.800653457641602,
+        "forward_loss": 7.412757396697998,
+        "counterfactual_reverse_loss": 8.188549995422363,
+        "val_loss": 6.150512218475342,
+        "val_mrr": 0.012243012897670269
+      },
+      {
+        "epoch": 9,
+        "train_loss": 7.679065704345703,
+        "forward_loss": 7.322597026824951,
+        "counterfactual_reverse_loss": 8.035534858703613,
+        "val_loss": 6.173377513885498,
+        "val_mrr": 0.012410652823746204
+      },
+      {
+        "epoch": 10,
+        "train_loss": 7.5326690673828125,
+        "forward_loss": 7.208895683288574,
+        "counterfactual_reverse_loss": 7.856442451477051,
+        "val_loss": 6.215329170227051,
+        "val_mrr": 0.01230388693511486
+      },
+      {
+        "epoch": 11,
+        "train_loss": 7.371923446655273,
+        "forward_loss": 7.074149131774902,
+        "counterfactual_reverse_loss": 7.669697284698486,
+        "val_loss": 6.280610084533691,
+        "val_mrr": 0.013086216524243355
+      },
+      {
+        "epoch": 12,
+        "train_loss": 7.1942596435546875,
+        "forward_loss": 6.911100387573242,
+        "counterfactual_reverse_loss": 7.477418422698975,
+        "val_loss": 6.348186492919922,
+        "val_mrr": 0.014464444480836391
+      },
+      {
+        "epoch": 13,
+        "train_loss": 6.997788429260254,
+        "forward_loss": 6.732908248901367,
+        "counterfactual_reverse_loss": 7.262668132781982,
+        "val_loss": 6.413912773132324,
+        "val_mrr": 0.0162691418081522
+      },
+      {
+        "epoch": 14,
+        "train_loss": 6.788419246673584,
+        "forward_loss": 6.542741298675537,
+        "counterfactual_reverse_loss": 7.034097194671631,
+        "val_loss": 6.501490592956543,
+        "val_mrr": 0.016300495713949203
+      },
+      {
+        "epoch": 15,
+        "train_loss": 6.587251663208008,
+        "forward_loss": 6.342212677001953,
+        "counterfactual_reverse_loss": 6.832290172576904,
+        "val_loss": 6.564625263214111,
+        "val_mrr": 0.018798736855387688
+      },
+      {
+        "epoch": 16,
+        "train_loss": 6.364234924316406,
+        "forward_loss": 6.1284990310668945,
+        "counterfactual_reverse_loss": 6.59997034072876,
+        "val_loss": 6.692615032196045,
+        "val_mrr": 0.0204115379601717
+      },
+      {
+        "epoch": 17,
+        "train_loss": 6.132066249847412,
+        "forward_loss": 5.898005485534668,
+        "counterfactual_reverse_loss": 6.366127014160156,
+        "val_loss": 6.814426898956299,
+        "val_mrr": 0.017740901559591293
+      },
+      {
+        "epoch": 18,
+        "train_loss": 5.900137901306152,
+        "forward_loss": 5.665587902069092,
+        "counterfactual_reverse_loss": 6.134688377380371,
+        "val_loss": 6.927811145782471,
+        "val_mrr": 0.021650567650794983
+      },
+      {
+        "epoch": 19,
+        "train_loss": 5.594023704528809,
+        "forward_loss": 5.373274803161621,
+        "counterfactual_reverse_loss": 5.814772605895996,
+        "val_loss": 7.144899368286133,
+        "val_mrr": 0.01834235154092312
+      },
+      {
+        "epoch": 20,
+        "train_loss": 5.294157981872559,
+        "forward_loss": 5.074141502380371,
+        "counterfactual_reverse_loss": 5.514174938201904,
+        "val_loss": 7.3802008628845215,
+        "val_mrr": 0.019393671303987503
+      },
+      {
+        "epoch": 21,
+        "train_loss": 5.04144287109375,
+        "forward_loss": 4.834039211273193,
+        "counterfactual_reverse_loss": 5.248846530914307,
+        "val_loss": 7.716291904449463,
+        "val_mrr": 0.018222765997052193
+      },
+      {
+        "epoch": 22,
+        "train_loss": 4.74237585067749,
+        "forward_loss": 4.543093204498291,
+        "counterfactual_reverse_loss": 4.9416584968566895,
+        "val_loss": 7.899612903594971,
+        "val_mrr": 0.01826697774231434
+      },
+      {
+        "epoch": 23,
+        "train_loss": 4.481331825256348,
+        "forward_loss": 4.264446258544922,
+        "counterfactual_reverse_loss": 4.698217391967773,
+        "val_loss": 8.201287269592285,
+        "val_mrr": 0.01775636337697506
+      },
+      {
+        "epoch": 24,
+        "train_loss": 4.148491859436035,
+        "forward_loss": 3.940981864929199,
+        "counterfactual_reverse_loss": 4.356001853942871,
+        "val_loss": 8.424976348876953,
+        "val_mrr": 0.0197895597666502
+      },
+      {
+        "epoch": 25,
+        "train_loss": 3.8692092895507812,
+        "forward_loss": 3.653874397277832,
+        "counterfactual_reverse_loss": 4.0845441818237305,
+        "val_loss": 8.606858253479004,
+        "val_mrr": 0.01816285029053688
+      },
+      {
+        "epoch": 26,
+        "train_loss": 3.6483047008514404,
+        "forward_loss": 3.4134697914123535,
+        "counterfactual_reverse_loss": 3.8831396102905273,
+        "val_loss": 8.786285400390625,
+        "val_mrr": 0.01875459775328636
+      },
+      {
+        "epoch": 27,
+        "train_loss": 3.3658180236816406,
+        "forward_loss": 3.1550450325012207,
+        "counterfactual_reverse_loss": 3.5765907764434814,
+        "val_loss": 8.93235969543457,
+        "val_mrr": 0.019545070827007294
+      },
+      {
+        "epoch": 28,
+        "train_loss": 3.1218674182891846,
+        "forward_loss": 2.914825439453125,
+        "counterfactual_reverse_loss": 3.328909397125244,
+        "val_loss": 9.156554222106934,
+        "val_mrr": 0.0159589983522892
+      },
+      {
+        "epoch": 29,
+        "train_loss": 2.8595685958862305,
+        "forward_loss": 2.6607213020324707,
+        "counterfactual_reverse_loss": 3.058415651321411,
+        "val_loss": 9.303930282592773,
+        "val_mrr": 0.017965462058782578
+      },
+      {
+        "epoch": 30,
+        "train_loss": 2.626032829284668,
+        "forward_loss": 2.4371581077575684,
+        "counterfactual_reverse_loss": 2.8149077892303467,
+        "val_loss": 9.451937675476074,
+        "val_mrr": 0.017899883911013603
+      },
+      {
+        "epoch": 31,
+        "train_loss": 2.4096875190734863,
+        "forward_loss": 2.2422921657562256,
+        "counterfactual_reverse_loss": 2.577082872390747,
+        "val_loss": 9.647043228149414,
+        "val_mrr": 0.016457563266158104
+      },
+      {
+        "epoch": 32,
+        "train_loss": 2.1793198585510254,
+        "forward_loss": 2.0179672241210938,
+        "counterfactual_reverse_loss": 2.340672254562378,
+        "val_loss": 9.859285354614258,
+        "val_mrr": 0.016467014327645302
+      },
+      {
+        "epoch": 33,
+        "train_loss": 2.03843355178833,
+        "forward_loss": 1.8992160558700562,
+        "counterfactual_reverse_loss": 2.1776509284973145,
+        "val_loss": 9.955279350280762,
+        "val_mrr": 0.017990902066230774
+      },
+      {
+        "epoch": 34,
+        "train_loss": 1.840613842010498,
+        "forward_loss": 1.6895556449890137,
+        "counterfactual_reverse_loss": 1.991672158241272,
+        "val_loss": 10.162906646728516,
+        "val_mrr": 0.0164494551718235
+      },
+      {
+        "epoch": 35,
+        "train_loss": 1.6453100442886353,
+        "forward_loss": 1.5152685642242432,
+        "counterfactual_reverse_loss": 1.7753515243530273,
+        "val_loss": 10.329763412475586,
+        "val_mrr": 0.016407988965511322
+      },
+      {
+        "epoch": 36,
+        "train_loss": 1.448777198791504,
+        "forward_loss": 1.3193162679672241,
+        "counterfactual_reverse_loss": 1.5782382488250732,
+        "val_loss": 10.490781784057617,
+        "val_mrr": 0.01560827437788248
+      },
+      {
+        "epoch": 37,
+        "train_loss": 1.3033607006072998,
+        "forward_loss": 1.179020643234253,
+        "counterfactual_reverse_loss": 1.4277006387710571,
+        "val_loss": 10.662806510925293,
+        "val_mrr": 0.018942687660455704
+      },
+      {
+        "epoch": 38,
+        "train_loss": 1.1502599716186523,
+        "forward_loss": 1.0337862968444824,
+        "counterfactual_reverse_loss": 1.2667335271835327,
+        "val_loss": 10.829192161560059,
+        "val_mrr": 0.021002627909183502
+      },
+      {
+        "epoch": 39,
+        "train_loss": 1.0302194356918335,
+        "forward_loss": 0.9195093512535095,
+        "counterfactual_reverse_loss": 1.1409295797348022,
+        "val_loss": 11.03126335144043,
+        "val_mrr": 0.017549613490700722
+      },
+      {
+        "epoch": 40,
+        "train_loss": 0.893763542175293,
+        "forward_loss": 0.7938903570175171,
+        "counterfactual_reverse_loss": 0.9936366677284241,
+        "val_loss": 11.207870483398438,
+        "val_mrr": 0.018111933022737503
+      },
+      {
+        "epoch": 41,
+        "train_loss": 0.781936764717102,
+        "forward_loss": 0.6869388818740845,
+        "counterfactual_reverse_loss": 0.8769346475601196,
+        "val_loss": 11.376373291015625,
+        "val_mrr": 0.022307010367512703
+      },
+      {
+        "epoch": 42,
+        "train_loss": 0.6862974762916565,
+        "forward_loss": 0.5975353121757507,
+        "counterfactual_reverse_loss": 0.7750596404075623,
+        "val_loss": 11.57052993774414,
+        "val_mrr": 0.023509930819272995
+      },
+      {
+        "epoch": 43,
+        "train_loss": 0.5939662456512451,
+        "forward_loss": 0.5131734609603882,
+        "counterfactual_reverse_loss": 0.6747589707374573,
+        "val_loss": 11.756525993347168,
+        "val_mrr": 0.021222636103630066
+      },
+      {
+        "epoch": 44,
+        "train_loss": 0.5172799825668335,
+        "forward_loss": 0.4446181058883667,
+        "counterfactual_reverse_loss": 0.5899417996406555,
+        "val_loss": 11.954178810119629,
+        "val_mrr": 0.023336350917816162
+      },
+      {
+        "epoch": 45,
+        "train_loss": 0.4407305419445038,
+        "forward_loss": 0.3717641830444336,
+        "counterfactual_reverse_loss": 0.509696900844574,
+        "val_loss": 12.162759780883789,
+        "val_mrr": 0.023352351039648056
+      },
+      {
+        "epoch": 46,
+        "train_loss": 0.3931680917739868,
+        "forward_loss": 0.33158189058303833,
+        "counterfactual_reverse_loss": 0.4547542631626129,
+        "val_loss": 12.342461585998535,
+        "val_mrr": 0.02222243696451187
+      },
+      {
+        "epoch": 47,
+        "train_loss": 0.332491397857666,
+        "forward_loss": 0.2763844430446625,
+        "counterfactual_reverse_loss": 0.38859832286834717,
+        "val_loss": 12.530023574829102,
+        "val_mrr": 0.024052685126662254
+      },
+      {
+        "epoch": 48,
+        "train_loss": 0.289933443069458,
+        "forward_loss": 0.2402326613664627,
+        "counterfactual_reverse_loss": 0.3396342396736145,
+        "val_loss": 12.739826202392578,
+        "val_mrr": 0.02525152638554573
+      },
+      {
+        "epoch": 49,
+        "train_loss": 0.25469788908958435,
+        "forward_loss": 0.2102695256471634,
+        "counterfactual_reverse_loss": 0.2991262674331665,
+        "val_loss": 12.948718070983887,
+        "val_mrr": 0.0256868377327919
+      },
+      {
+        "epoch": 50,
+        "train_loss": 0.21662123501300812,
+        "forward_loss": 0.17613345384597778,
+        "counterfactual_reverse_loss": 0.25710901618003845,
+        "val_loss": 13.149381637573242,
+        "val_mrr": 0.025324111804366112
+      },
+      {
+        "epoch": 51,
+        "train_loss": 0.19120144844055176,
+        "forward_loss": 0.15539969503879547,
+        "counterfactual_reverse_loss": 0.22700318694114685,
+        "val_loss": 13.33660888671875,
+        "val_mrr": 0.025139322504401207
+      },
+      {
+        "epoch": 52,
+        "train_loss": 0.1687166839838028,
+        "forward_loss": 0.1368308812379837,
+        "counterfactual_reverse_loss": 0.2006024867296219,
+        "val_loss": 13.524113655090332,
+        "val_mrr": 0.02267576940357685
+      },
+      {
+        "epoch": 53,
+        "train_loss": 0.14548496901988983,
+        "forward_loss": 0.11687513440847397,
+        "counterfactual_reverse_loss": 0.1740947961807251,
+        "val_loss": 13.709030151367188,
+        "val_mrr": 0.02449195459485054
+      },
+      {
+        "epoch": 54,
+        "train_loss": 0.12959803640842438,
+        "forward_loss": 0.10428658127784729,
+        "counterfactual_reverse_loss": 0.15490949153900146,
+        "val_loss": 13.879019737243652,
+        "val_mrr": 0.025149015709757805
+      },
+      {
+        "epoch": 55,
+        "train_loss": 0.11520998179912567,
+        "forward_loss": 0.0924578309059143,
+        "counterfactual_reverse_loss": 0.13796213269233704,
+        "val_loss": 14.041152954101562,
+        "val_mrr": 0.02639809437096119
+      },
+      {
+        "epoch": 56,
+        "train_loss": 0.1023406982421875,
+        "forward_loss": 0.08187518268823624,
+        "counterfactual_reverse_loss": 0.12280621379613876,
+        "val_loss": 14.205732345581055,
+        "val_mrr": 0.025451242923736572
+      },
+      {
+        "epoch": 57,
+        "train_loss": 0.09176726639270782,
+        "forward_loss": 0.0733940526843071,
+        "counterfactual_reverse_loss": 0.11014048755168915,
+        "val_loss": 14.367827415466309,
+        "val_mrr": 0.0233958438038826
+      },
+      {
+        "epoch": 58,
+        "train_loss": 0.08237376809120178,
+        "forward_loss": 0.06617554277181625,
+        "counterfactual_reverse_loss": 0.09857199341058731,
+        "val_loss": 14.523529052734375,
+        "val_mrr": 0.023252196609973907
+      },
+      {
+        "epoch": 59,
+        "train_loss": 0.0747242420911789,
+        "forward_loss": 0.06020064279437065,
+        "counterfactual_reverse_loss": 0.08924784511327744,
+        "val_loss": 14.669971466064453,
+        "val_mrr": 0.023809539154171944
+      },
+      {
+        "epoch": 60,
+        "train_loss": 0.06769740581512451,
+        "forward_loss": 0.054438699036836624,
+        "counterfactual_reverse_loss": 0.0809561163187027,
+        "val_loss": 14.805091857910156,
+        "val_mrr": 0.024344030767679214
+      },
+      {
+        "epoch": 61,
+        "train_loss": 0.06166163086891174,
+        "forward_loss": 0.04973416030406952,
+        "counterfactual_reverse_loss": 0.07358910143375397,
+        "val_loss": 14.930867195129395,
+        "val_mrr": 0.02430921234190464
+      },
+      {
+        "epoch": 62,
+        "train_loss": 0.05669005215167999,
+        "forward_loss": 0.04590799659490585,
+        "counterfactual_reverse_loss": 0.06747210770845413,
+        "val_loss": 15.05413818359375,
+        "val_mrr": 0.024840006604790688
+      },
+      {
+        "epoch": 63,
+        "train_loss": 0.05201154202222824,
+        "forward_loss": 0.04210861399769783,
+        "counterfactual_reverse_loss": 0.06191447004675865,
+        "val_loss": 15.179080963134766,
+        "val_mrr": 0.024956069886684418
+      },
+      {
+        "epoch": 64,
+        "train_loss": 0.048087283968925476,
+        "forward_loss": 0.03897148370742798,
+        "counterfactual_reverse_loss": 0.057203080505132675,
+        "val_loss": 15.305553436279297,
+        "val_mrr": 0.024341708049178123
+      },
+      {
+        "epoch": 65,
+        "train_loss": 0.044654522091150284,
+        "forward_loss": 0.03622426092624664,
+        "counterfactual_reverse_loss": 0.053084783256053925,
+        "val_loss": 15.428914070129395,
+        "val_mrr": 0.02545536495745182
+      },
+      {
+        "epoch": 66,
+        "train_loss": 0.04138889163732529,
+        "forward_loss": 0.03345443308353424,
+        "counterfactual_reverse_loss": 0.04932335391640663,
+        "val_loss": 15.541854858398438,
+        "val_mrr": 0.024166619405150414
+      },
+      {
+        "epoch": 67,
+        "train_loss": 0.038817137479782104,
+        "forward_loss": 0.031221961602568626,
+        "counterfactual_reverse_loss": 0.04641231521964073,
+        "val_loss": 15.641721725463867,
+        "val_mrr": 0.022493282333016396
+      },
+      {
+        "epoch": 68,
+        "train_loss": 0.03660622239112854,
+        "forward_loss": 0.02945108711719513,
+        "counterfactual_reverse_loss": 0.04376135393977165,
+        "val_loss": 15.731437683105469,
+        "val_mrr": 0.022209735587239265
+      },
+      {
+        "epoch": 69,
+        "train_loss": 0.03444932401180267,
+        "forward_loss": 0.027725763618946075,
+        "counterfactual_reverse_loss": 0.04117288440465927,
+        "val_loss": 15.81545639038086,
+        "val_mrr": 0.02274090237915516
+      },
+      {
+        "epoch": 70,
+        "train_loss": 0.03247746080160141,
+        "forward_loss": 0.025987369939684868,
+        "counterfactual_reverse_loss": 0.0389675498008728,
+        "val_loss": 15.901996612548828,
+        "val_mrr": 0.0227251797914505
+      },
+      {
+        "epoch": 71,
+        "train_loss": 0.030780280008912086,
+        "forward_loss": 0.024648543447256088,
+        "counterfactual_reverse_loss": 0.036912016570568085,
+        "val_loss": 15.99267578125,
+        "val_mrr": 0.022663196548819542
+      },
+      {
+        "epoch": 72,
+        "train_loss": 0.029296983033418655,
+        "forward_loss": 0.02351582609117031,
+        "counterfactual_reverse_loss": 0.03507814183831215,
+        "val_loss": 16.084104537963867,
+        "val_mrr": 0.022596970200538635
+      },
+      {
+        "epoch": 73,
+        "train_loss": 0.027813967317342758,
+        "forward_loss": 0.022304045036435127,
+        "counterfactual_reverse_loss": 0.03332388773560524,
+        "val_loss": 16.171823501586914,
+        "val_mrr": 0.023055391386151314
+      },
+      {
+        "epoch": 74,
+        "train_loss": 0.02638087421655655,
+        "forward_loss": 0.0211553405970335,
+        "counterfactual_reverse_loss": 0.03160640969872475,
+        "val_loss": 16.254268646240234,
+        "val_mrr": 0.02405327931046486
+      },
+      {
+        "epoch": 75,
+        "train_loss": 0.025321267545223236,
+        "forward_loss": 0.020508091896772385,
+        "counterfactual_reverse_loss": 0.030134443193674088,
+        "val_loss": 16.327735900878906,
+        "val_mrr": 0.024015041068196297
+      },
+      {
+        "epoch": 76,
+        "train_loss": 0.024179060012102127,
+        "forward_loss": 0.019531024619936943,
+        "counterfactual_reverse_loss": 0.02882709726691246,
+        "val_loss": 16.393268585205078,
+        "val_mrr": 0.02399449236690998
+      },
+      {
+        "epoch": 77,
+        "train_loss": 0.023062311112880707,
+        "forward_loss": 0.018472779542207718,
+        "counterfactual_reverse_loss": 0.027651840820908546,
+        "val_loss": 16.45736312866211,
+        "val_mrr": 0.023944081738591194
+      },
+      {
+        "epoch": 78,
+        "train_loss": 0.022167354822158813,
+        "forward_loss": 0.01779516600072384,
+        "counterfactual_reverse_loss": 0.026539543643593788,
+        "val_loss": 16.5247802734375,
+        "val_mrr": 0.023910459131002426
+      },
+      {
+        "epoch": 79,
+        "train_loss": 0.021067611873149872,
+        "forward_loss": 0.016808606684207916,
+        "counterfactual_reverse_loss": 0.025326617062091827,
+        "val_loss": 16.59496307373047,
+        "val_mrr": 0.023891985416412354
+      },
+      {
+        "epoch": 80,
+        "train_loss": 0.020130839198827744,
+        "forward_loss": 0.015972016379237175,
+        "counterfactual_reverse_loss": 0.024289662018418312,
+        "val_loss": 16.664249420166016,
+        "val_mrr": 0.024026870727539062
+      },
+      {
+        "epoch": 81,
+        "train_loss": 0.019252270460128784,
+        "forward_loss": 0.01522483117878437,
+        "counterfactual_reverse_loss": 0.023279711604118347,
+        "val_loss": 16.728302001953125,
+        "val_mrr": 0.02406620793044567
+      },
+      {
+        "epoch": 82,
+        "train_loss": 0.018419627100229263,
+        "forward_loss": 0.014506052248179913,
+        "counterfactual_reverse_loss": 0.02233320288360119,
+        "val_loss": 16.787479400634766,
+        "val_mrr": 0.02384771592915058
+      },
+      {
+        "epoch": 83,
+        "train_loss": 0.01763959228992462,
+        "forward_loss": 0.013843093998730183,
+        "counterfactual_reverse_loss": 0.021436091512441635,
+        "val_loss": 16.84175682067871,
+        "val_mrr": 0.022017480805516243
+      },
+      {
+        "epoch": 84,
+        "train_loss": 0.016892794519662857,
+        "forward_loss": 0.013208289630711079,
+        "counterfactual_reverse_loss": 0.02057730033993721,
+        "val_loss": 16.893352508544922,
+        "val_mrr": 0.02150939404964447
+      },
+      {
+        "epoch": 85,
+        "train_loss": 0.01611074060201645,
+        "forward_loss": 0.012611616402864456,
+        "counterfactual_reverse_loss": 0.01960986666381359,
+        "val_loss": 16.938175201416016,
+        "val_mrr": 0.021457212045788765
+      },
+      {
+        "epoch": 86,
+        "train_loss": 0.015352394431829453,
+        "forward_loss": 0.012006535194814205,
+        "counterfactual_reverse_loss": 0.018698254600167274,
+        "val_loss": 16.97636604309082,
+        "val_mrr": 0.021375320851802826
+      },
+      {
+        "epoch": 87,
+        "train_loss": 0.014784382656216621,
+        "forward_loss": 0.01151543203741312,
+        "counterfactual_reverse_loss": 0.018053334206342697,
+        "val_loss": 17.012544631958008,
+        "val_mrr": 0.021229015663266182
+      },
+      {
+        "epoch": 88,
+        "train_loss": 0.014818776398897171,
+        "forward_loss": 0.011189116165041924,
+        "counterfactual_reverse_loss": 0.01844843663275242,
+        "val_loss": 17.04325294494629,
+        "val_mrr": 0.02130165696144104
+      },
+      {
+        "epoch": 89,
+        "train_loss": 0.01806468889117241,
+        "forward_loss": 0.01351119764149189,
+        "counterfactual_reverse_loss": 0.022618182003498077,
+        "val_loss": 17.076156616210938,
+        "val_mrr": 0.020103994756937027
+      },
+      {
+        "epoch": 90,
+        "train_loss": 0.015943698585033417,
+        "forward_loss": 0.012385415844619274,
+        "counterfactual_reverse_loss": 0.019501980394124985,
+        "val_loss": 17.106876373291016,
+        "val_mrr": 0.020117029547691345
+      },
+      {
+        "epoch": 91,
+        "train_loss": 0.016655901446938515,
+        "forward_loss": 0.013083449564874172,
+        "counterfactual_reverse_loss": 0.020228352397680283,
+        "val_loss": 17.110754013061523,
+        "val_mrr": 0.019966358318924904
+      },
+      {
+        "epoch": 92,
+        "train_loss": 0.018134670332074165,
+        "forward_loss": 0.014760324731469154,
+        "counterfactual_reverse_loss": 0.021509015932679176,
+        "val_loss": 17.136577606201172,
+        "val_mrr": 0.021407919004559517
+      },
+      {
+        "epoch": 93,
+        "train_loss": 0.040251605212688446,
+        "forward_loss": 0.04000716283917427,
+        "counterfactual_reverse_loss": 0.04049604386091232,
+        "val_loss": 17.183841705322266,
+        "val_mrr": 0.020356450229883194
+      },
+      {
+        "epoch": 94,
+        "train_loss": 0.043098531663417816,
+        "forward_loss": 0.040009308606386185,
+        "counterfactual_reverse_loss": 0.04618775472044945,
+        "val_loss": 17.081722259521484,
+        "val_mrr": 0.02182679995894432
+      },
+      {
+        "epoch": 95,
+        "train_loss": 0.06392176449298859,
+        "forward_loss": 0.06446146219968796,
+        "counterfactual_reverse_loss": 0.06338206678628922,
+        "val_loss": 17.21232795715332,
+        "val_mrr": 0.020543476566672325
+      }
+    ],
+    "history_tail": [
+      {
+        "epoch": 91,
+        "train_loss": 0.016655901446938515,
+        "forward_loss": 0.013083449564874172,
+        "counterfactual_reverse_loss": 0.020228352397680283,
+        "val_loss": 17.110754013061523,
+        "val_mrr": 0.019966358318924904
+      },
+      {
+        "epoch": 92,
+        "train_loss": 0.018134670332074165,
+        "forward_loss": 0.014760324731469154,
+        "counterfactual_reverse_loss": 0.021509015932679176,
+        "val_loss": 17.136577606201172,
+        "val_mrr": 0.021407919004559517
+      },
+      {
+        "epoch": 93,
+        "train_loss": 0.040251605212688446,
+        "forward_loss": 0.04000716283917427,
+        "counterfactual_reverse_loss": 0.04049604386091232,
+        "val_loss": 17.183841705322266,
+        "val_mrr": 0.020356450229883194
+      },
+      {
+        "epoch": 94,
+        "train_loss": 0.043098531663417816,
+        "forward_loss": 0.040009308606386185,
+        "counterfactual_reverse_loss": 0.04618775472044945,
+        "val_loss": 17.081722259521484,
+        "val_mrr": 0.02182679995894432
+      },
+      {
+        "epoch": 95,
+        "train_loss": 0.06392176449298859,
+        "forward_loss": 0.06446146219968796,
+        "counterfactual_reverse_loss": 0.06338206678628922,
+        "val_loss": 17.21232795715332,
+        "val_mrr": 0.020543476566672325
+      }
+    ]
+  },
+  "worlds": {
+    "normal": {
+      "retrieval_full": {
+        "mrr": 0.057202512220633904,
+        "hits_at_1": 0.014742014742014743,
+        "hits_at_5": 0.07125307125307126,
+        "hits_at_10": 0.14496314496314497,
+        "precision_at_10": 0.014496314496314496,
+        "recall_at_10": 0.14496314496314497,
+        "n_queries": 407
+      },
+      "affix_semantics": {
+        "eligible_affixes": [
+          "ness-suffix",
+          "ly-suffix",
+          "ing-suffix",
+          "ed-suffix"
+        ],
+        "chance_accuracy": 0.25,
+        "excluded_cross_split_pairs": {
+          "un-prefix": 5,
+          "ly-suffix": 4,
+          "ing-suffix": 1,
+          "ed-suffix": 1
+        },
+        "pair_counts": {
+          "train": {
+            "ness-suffix": 11,
+            "ly-suffix": 54,
+            "ing-suffix": 76,
+            "ed-suffix": 58
+          },
+          "val": {
+            "ness-suffix": 5,
+            "ly-suffix": 5,
+            "ing-suffix": 21,
+            "ed-suffix": 13
+          },
+          "test": {
+            "ness-suffix": 2,
+            "ly-suffix": 9,
+            "ing-suffix": 18,
+            "ed-suffix": 14
+          }
+        },
+        "metrics": {
+          "definition_delta_oracle": {
+            "accuracy": 0.6744186282157898,
+            "mrr": 0.8100774884223938,
+            "n": 43
+          },
+          "canonical_spelling_delta": {
+            "accuracy": 1.0,
+            "mrr": 1.0,
+            "n": 43
+          },
+          "moved_spelling_delta": {
+            "accuracy": 0.9069767594337463,
+            "mrr": 0.9534883499145508,
+            "n": 43
+          },
+          "shuffled_spelling_delta": {
+            "accuracy": 0.41860464215278625,
+            "mrr": 0.6511628031730652,
+            "n": 43
+          },
+          "wrong_label_prototype": {
+            "accuracy": 0.0,
+            "mrr": 0.3488372266292572,
+            "n": 43
+          }
+        },
+        "paired_preferences": {
+          "moved_spelling_delta": {
+            "canonical_preference": 0.9069767594337463,
+            "mean_correct_prototype_margin": 0.14899882674217224
+          },
+          "shuffled_spelling_delta": {
+            "canonical_preference": 1.0,
+            "mean_correct_prototype_margin": 0.5154899954795837
+          }
+        },
+        "examples": [
+          {
+            "affix": "ness-suffix",
+            "base": "careful",
+            "derived": "carefulness",
+            "moved": "nesscareful",
+            "shuffled": "sfeleunscra"
+          },
+          {
+            "affix": "ness-suffix",
+            "base": "correct",
+            "derived": "correctness",
+            "moved": "nesscorrect",
+            "shuffled": "tnerosseccr"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "accurate",
+            "derived": "accurately",
+            "moved": "lyaccurate",
+            "shuffled": "ceucytrala"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "attentive",
+            "derived": "attentively",
+            "moved": "lyattentive",
+            "shuffled": "lveatyintte"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "careful",
+            "derived": "carefully",
+            "moved": "lycareful",
+            "shuffled": "uyeacrllf"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "close",
+            "derived": "closely",
+            "moved": "lyclose",
+            "shuffled": "cslelyo"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "continuous",
+            "derived": "continuously",
+            "moved": "lycontinuous",
+            "shuffled": "niucnsouyotl"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "correct",
+            "derived": "correctly",
+            "moved": "lycorrect",
+            "shuffled": "cceyrtorl"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "deep",
+            "derived": "deeply",
+            "moved": "lydeep",
+            "shuffled": "ldeyep"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "forceful",
+            "derived": "forcefully",
+            "moved": "lyforceful",
+            "shuffled": "olflfryeuc"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "skillful",
+            "derived": "skillfully",
+            "moved": "lyskillful",
+            "shuffled": "uifkslllly"
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "affect",
+            "derived": "affecting",
+            "moved": "ingaffect",
+            "shuffled": "eancfitfg"
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "agree",
+            "derived": "agreeing",
+            "moved": "ingagree",
+            "shuffled": "igereagn"
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "allow",
+            "derived": "allowing",
+            "moved": "ingallow",
+            "shuffled": "lwinloga"
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "break",
+            "derived": "breaking",
+            "moved": "ingbreak",
+            "shuffled": "erkagnbi"
+          }
+        ]
+      },
+      "reconstruction": {
+        "eligible_affixes": [
+          "ness-suffix",
+          "ly-suffix",
+          "ing-suffix",
+          "ed-suffix"
+        ],
+        "candidate_count": 407,
+        "excluded_cross_split_pairs": {
+          "un-prefix": 5,
+          "ly-suffix": 4,
+          "ing-suffix": 1,
+          "ed-suffix": 1
+        },
+        "pair_counts": {
+          "train": {
+            "ness-suffix": 11,
+            "ly-suffix": 54,
+            "ing-suffix": 76,
+            "ed-suffix": 58
+          },
+          "val": {
+            "ness-suffix": 5,
+            "ly-suffix": 5,
+            "ing-suffix": 21,
+            "ed-suffix": 13
+          },
+          "test": {
+            "ness-suffix": 2,
+            "ly-suffix": 9,
+            "ing-suffix": 18,
+            "ed-suffix": 14
+          }
+        },
+        "metrics": {
+          "base_only": {
+            "mrr": 0.0950513407588005,
+            "hits_at_1": 0.0,
+            "hits_at_5": 0.20930232107639313,
+            "median_rank": 53.0,
+            "mean_rank": 101.3720932006836,
+            "n": 43
+          },
+          "correct_affix_delta": {
+            "mrr": 0.12897434830665588,
+            "hits_at_1": 0.0,
+            "hits_at_5": 0.3255814015865326,
+            "median_rank": 10.0,
+            "mean_rank": 55.627906799316406,
+            "n": 43
+          },
+          "wrong_affix_delta": {
+            "mrr": 0.061523426324129105,
+            "hits_at_1": 0.0,
+            "hits_at_5": 0.11627907305955887,
+            "median_rank": 93.0,
+            "mean_rank": 129.60464477539062,
+            "n": 43
+          },
+          "derived_spelling_query": {
+            "mrr": 0.09069517254829407,
+            "hits_at_1": 0.0,
+            "hits_at_5": 0.1627907007932663,
+            "median_rank": 85.0,
+            "mean_rank": 115.86046600341797,
+            "n": 43
+          }
+        },
+        "comparisons": {
+          "base_only": {
+            "correct_score_preference": 0.8139534592628479,
+            "mean_true_score_margin": 0.14332816004753113,
+            "correct_rank_improvement": 0.6976743936538696,
+            "mean_rank_change": 45.74418640136719
+          },
+          "wrong_affix_delta": {
+            "correct_score_preference": 0.8372092843055725,
+            "mean_true_score_margin": 0.22050143778324127,
+            "correct_rank_improvement": 0.7674418687820435,
+            "mean_rank_change": 73.97674560546875
+          }
+        },
+        "examples": [
+          {
+            "affix": "ness-suffix",
+            "base": "careful",
+            "derived": "carefulness",
+            "ranks": {
+              "base_only": 3,
+              "correct_affix_delta": 10,
+              "wrong_affix_delta": 7,
+              "derived_spelling_query": 207
+            }
+          },
+          {
+            "affix": "ness-suffix",
+            "base": "correct",
+            "derived": "correctness",
+            "ranks": {
+              "base_only": 323,
+              "correct_affix_delta": 207,
+              "wrong_affix_delta": 191,
+              "derived_spelling_query": 243
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "accurate",
+            "derived": "accurately",
+            "ranks": {
+              "base_only": 100,
+              "correct_affix_delta": 18,
+              "wrong_affix_delta": 206,
+              "derived_spelling_query": 50
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "attentive",
+            "derived": "attentively",
+            "ranks": {
+              "base_only": 247,
+              "correct_affix_delta": 198,
+              "wrong_affix_delta": 174,
+              "derived_spelling_query": 99
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "careful",
+            "derived": "carefully",
+            "ranks": {
+              "base_only": 4,
+              "correct_affix_delta": 2,
+              "wrong_affix_delta": 23,
+              "derived_spelling_query": 9
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "close",
+            "derived": "closely",
+            "ranks": {
+              "base_only": 35,
+              "correct_affix_delta": 8,
+              "wrong_affix_delta": 64,
+              "derived_spelling_query": 57
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "continuous",
+            "derived": "continuously",
+            "ranks": {
+              "base_only": 42,
+              "correct_affix_delta": 21,
+              "wrong_affix_delta": 18,
+              "derived_spelling_query": 8
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "correct",
+            "derived": "correctly",
+            "ranks": {
+              "base_only": 16,
+              "correct_affix_delta": 8,
+              "wrong_affix_delta": 4,
+              "derived_spelling_query": 117
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "deep",
+            "derived": "deeply",
+            "ranks": {
+              "base_only": 112,
+              "correct_affix_delta": 21,
+              "wrong_affix_delta": 228,
+              "derived_spelling_query": 6
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "forceful",
+            "derived": "forcefully",
+            "ranks": {
+              "base_only": 170,
+              "correct_affix_delta": 77,
+              "wrong_affix_delta": 164,
+              "derived_spelling_query": 132
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "skillful",
+            "derived": "skillfully",
+            "ranks": {
+              "base_only": 7,
+              "correct_affix_delta": 4,
+              "wrong_affix_delta": 77,
+              "derived_spelling_query": 65
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "affect",
+            "derived": "affecting",
+            "ranks": {
+              "base_only": 2,
+              "correct_affix_delta": 4,
+              "wrong_affix_delta": 11,
+              "derived_spelling_query": 7
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "agree",
+            "derived": "agreeing",
+            "ranks": {
+              "base_only": 45,
+              "correct_affix_delta": 3,
+              "wrong_affix_delta": 87,
+              "derived_spelling_query": 35
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "allow",
+            "derived": "allowing",
+            "ranks": {
+              "base_only": 13,
+              "correct_affix_delta": 5,
+              "wrong_affix_delta": 28,
+              "derived_spelling_query": 2
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "break",
+            "derived": "breaking",
+            "ranks": {
+              "base_only": 7,
+              "correct_affix_delta": 10,
+              "wrong_affix_delta": 10,
+              "derived_spelling_query": 85
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "detect",
+            "derived": "detecting",
+            "ranks": {
+              "base_only": 3,
+              "correct_affix_delta": 5,
+              "wrong_affix_delta": 2,
+              "derived_spelling_query": 202
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "develop",
+            "derived": "developing",
+            "ranks": {
+              "base_only": 57,
+              "correct_affix_delta": 3,
+              "wrong_affix_delta": 66,
+              "derived_spelling_query": 54
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "draw",
+            "derived": "drawing",
+            "ranks": {
+              "base_only": 18,
+              "correct_affix_delta": 22,
+              "wrong_affix_delta": 73,
+              "derived_spelling_query": 39
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "follow",
+            "derived": "following",
+            "ranks": {
+              "base_only": 89,
+              "correct_affix_delta": 8,
+              "wrong_affix_delta": 210,
+              "derived_spelling_query": 3
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "hold",
+            "derived": "holding",
+            "ranks": {
+              "base_only": 3,
+              "correct_affix_delta": 3,
+              "wrong_affix_delta": 17,
+              "derived_spelling_query": 310
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "join",
+            "derived": "joining",
+            "ranks": {
+              "base_only": 270,
+              "correct_affix_delta": 23,
+              "wrong_affix_delta": 142,
+              "derived_spelling_query": 5
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "lift",
+            "derived": "lifting",
+            "ranks": {
+              "base_only": 20,
+              "correct_affix_delta": 3,
+              "wrong_affix_delta": 90,
+              "derived_spelling_query": 3
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "record",
+            "derived": "recording",
+            "ranks": {
+              "base_only": 51,
+              "correct_affix_delta": 120,
+              "wrong_affix_delta": 92,
+              "derived_spelling_query": 392
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "request",
+            "derived": "requesting",
+            "ranks": {
+              "base_only": 2,
+              "correct_affix_delta": 5,
+              "wrong_affix_delta": 3,
+              "derived_spelling_query": 3
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "restrict",
+            "derived": "restricting",
+            "ranks": {
+              "base_only": 290,
+              "correct_affix_delta": 92,
+              "wrong_affix_delta": 177,
+              "derived_spelling_query": 133
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "return",
+            "derived": "returning",
+            "ranks": {
+              "base_only": 120,
+              "correct_affix_delta": 186,
+              "wrong_affix_delta": 280,
+              "derived_spelling_query": 285
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "surround",
+            "derived": "surrounding",
+            "ranks": {
+              "base_only": 164,
+              "correct_affix_delta": 201,
+              "wrong_affix_delta": 334,
+              "derived_spelling_query": 349
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "think",
+            "derived": "thinking",
+            "ranks": {
+              "base_only": 325,
+              "correct_affix_delta": 270,
+              "wrong_affix_delta": 344,
+              "derived_spelling_query": 32
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "watch",
+            "derived": "watching",
+            "ranks": {
+              "base_only": 313,
+              "correct_affix_delta": 94,
+              "wrong_affix_delta": 389,
+              "derived_spelling_query": 6
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "affect",
+            "derived": "affected",
+            "ranks": {
+              "base_only": 5,
+              "correct_affix_delta": 14,
+              "wrong_affix_delta": 97,
+              "derived_spelling_query": 2
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "allow",
+            "derived": "allowed",
+            "ranks": {
+              "base_only": 226,
+              "correct_affix_delta": 141,
+              "wrong_affix_delta": 356,
+              "derived_spelling_query": 287
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "detect",
+            "derived": "detected",
+            "ranks": {
+              "base_only": 200,
+              "correct_affix_delta": 90,
+              "wrong_affix_delta": 181,
+              "derived_spelling_query": 178
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "develop",
+            "derived": "developed",
+            "ranks": {
+              "base_only": 17,
+              "correct_affix_delta": 11,
+              "wrong_affix_delta": 93,
+              "derived_spelling_query": 146
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "join",
+            "derived": "joined",
+            "ranks": {
+              "base_only": 76,
+              "correct_affix_delta": 3,
+              "wrong_affix_delta": 134,
+              "derived_spelling_query": 2
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "lift",
+            "derived": "lifted",
+            "ranks": {
+              "base_only": 2,
+              "correct_affix_delta": 6,
+              "wrong_affix_delta": 2,
+              "derived_spelling_query": 324
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "persist",
+            "derived": "persisted",
+            "ranks": {
+              "base_only": 53,
+              "correct_affix_delta": 10,
+              "wrong_affix_delta": 65,
+              "derived_spelling_query": 7
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "position",
+            "derived": "positioned",
+            "ranks": {
+              "base_only": 91,
+              "correct_affix_delta": 5,
+              "wrong_affix_delta": 137,
+              "derived_spelling_query": 117
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "prevent",
+            "derived": "prevented",
+            "ranks": {
+              "base_only": 4,
+              "correct_affix_delta": 3,
+              "wrong_affix_delta": 9,
+              "derived_spelling_query": 337
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "record",
+            "derived": "recorded",
+            "ranks": {
+              "base_only": 59,
+              "correct_affix_delta": 117,
+              "wrong_affix_delta": 192,
+              "derived_spelling_query": 183
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "request",
+            "derived": "requested",
+            "ranks": {
+              "base_only": 155,
+              "correct_affix_delta": 7,
+              "wrong_affix_delta": 175,
+              "derived_spelling_query": 17
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "restrict",
+            "derived": "restricted",
+            "ranks": {
+              "base_only": 31,
+              "correct_affix_delta": 4,
+              "wrong_affix_delta": 5,
+              "derived_spelling_query": 104
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "summon",
+            "derived": "summoned",
+            "ranks": {
+              "base_only": 298,
+              "correct_affix_delta": 83,
+              "wrong_affix_delta": 295,
+              "derived_spelling_query": 181
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "surround",
+            "derived": "surrounded",
+            "ranks": {
+              "base_only": 291,
+              "correct_affix_delta": 267,
+              "wrong_affix_delta": 321,
+              "derived_spelling_query": 159
+            }
+          }
+        ]
+      }
+    },
+    "permuted_definitions": {
+      "retrieval_full": {
+        "mrr": 0.013756392701551112,
+        "hits_at_1": 0.0,
+        "hits_at_5": 0.009828009828009828,
+        "hits_at_10": 0.019656019656019656,
+        "precision_at_10": 0.0019656019656019656,
+        "recall_at_10": 0.019656019656019656,
+        "n_queries": 407
+      },
+      "affix_semantics": {
+        "eligible_affixes": [
+          "ness-suffix",
+          "ly-suffix",
+          "ing-suffix",
+          "ed-suffix"
+        ],
+        "chance_accuracy": 0.25,
+        "excluded_cross_split_pairs": {
+          "un-prefix": 5,
+          "ly-suffix": 4,
+          "ing-suffix": 1,
+          "ed-suffix": 1
+        },
+        "pair_counts": {
+          "train": {
+            "ness-suffix": 11,
+            "ly-suffix": 54,
+            "ing-suffix": 76,
+            "ed-suffix": 58
+          },
+          "val": {
+            "ness-suffix": 5,
+            "ly-suffix": 5,
+            "ing-suffix": 21,
+            "ed-suffix": 13
+          },
+          "test": {
+            "ness-suffix": 2,
+            "ly-suffix": 9,
+            "ing-suffix": 18,
+            "ed-suffix": 14
+          }
+        },
+        "metrics": {
+          "definition_delta_oracle": {
+            "accuracy": 0.23255814611911774,
+            "mrr": 0.5174418687820435,
+            "n": 43
+          },
+          "canonical_spelling_delta": {
+            "accuracy": 0.23255814611911774,
+            "mrr": 0.5290697813034058,
+            "n": 43
+          },
+          "moved_spelling_delta": {
+            "accuracy": 0.3720930218696594,
+            "mrr": 0.6356589794158936,
+            "n": 43
+          },
+          "shuffled_spelling_delta": {
+            "accuracy": 0.302325576543808,
+            "mrr": 0.5833333730697632,
+            "n": 43
+          },
+          "wrong_label_prototype": {
+            "accuracy": 0.1627907007932663,
+            "mrr": 0.4670542776584625,
+            "n": 43
+          }
+        },
+        "paired_preferences": {
+          "moved_spelling_delta": {
+            "canonical_preference": 0.5813953280448914,
+            "mean_correct_prototype_margin": 0.014535648748278618
+          },
+          "shuffled_spelling_delta": {
+            "canonical_preference": 0.5581395626068115,
+            "mean_correct_prototype_margin": 0.019331956282258034
+          }
+        },
+        "examples": [
+          {
+            "affix": "ness-suffix",
+            "base": "careful",
+            "derived": "carefulness",
+            "moved": "nesscareful",
+            "shuffled": "sfeleunscra"
+          },
+          {
+            "affix": "ness-suffix",
+            "base": "correct",
+            "derived": "correctness",
+            "moved": "nesscorrect",
+            "shuffled": "tnerosseccr"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "accurate",
+            "derived": "accurately",
+            "moved": "lyaccurate",
+            "shuffled": "ceucytrala"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "attentive",
+            "derived": "attentively",
+            "moved": "lyattentive",
+            "shuffled": "lveatyintte"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "careful",
+            "derived": "carefully",
+            "moved": "lycareful",
+            "shuffled": "uyeacrllf"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "close",
+            "derived": "closely",
+            "moved": "lyclose",
+            "shuffled": "cslelyo"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "continuous",
+            "derived": "continuously",
+            "moved": "lycontinuous",
+            "shuffled": "niucnsouyotl"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "correct",
+            "derived": "correctly",
+            "moved": "lycorrect",
+            "shuffled": "cceyrtorl"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "deep",
+            "derived": "deeply",
+            "moved": "lydeep",
+            "shuffled": "ldeyep"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "forceful",
+            "derived": "forcefully",
+            "moved": "lyforceful",
+            "shuffled": "olflfryeuc"
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "skillful",
+            "derived": "skillfully",
+            "moved": "lyskillful",
+            "shuffled": "uifkslllly"
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "affect",
+            "derived": "affecting",
+            "moved": "ingaffect",
+            "shuffled": "eancfitfg"
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "agree",
+            "derived": "agreeing",
+            "moved": "ingagree",
+            "shuffled": "igereagn"
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "allow",
+            "derived": "allowing",
+            "moved": "ingallow",
+            "shuffled": "lwinloga"
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "break",
+            "derived": "breaking",
+            "moved": "ingbreak",
+            "shuffled": "erkagnbi"
+          }
+        ]
+      },
+      "reconstruction": {
+        "eligible_affixes": [
+          "ness-suffix",
+          "ly-suffix",
+          "ing-suffix",
+          "ed-suffix"
+        ],
+        "candidate_count": 407,
+        "excluded_cross_split_pairs": {
+          "un-prefix": 5,
+          "ly-suffix": 4,
+          "ing-suffix": 1,
+          "ed-suffix": 1
+        },
+        "pair_counts": {
+          "train": {
+            "ness-suffix": 11,
+            "ly-suffix": 54,
+            "ing-suffix": 76,
+            "ed-suffix": 58
+          },
+          "val": {
+            "ness-suffix": 5,
+            "ly-suffix": 5,
+            "ing-suffix": 21,
+            "ed-suffix": 13
+          },
+          "test": {
+            "ness-suffix": 2,
+            "ly-suffix": 9,
+            "ing-suffix": 18,
+            "ed-suffix": 14
+          }
+        },
+        "metrics": {
+          "base_only": {
+            "mrr": 0.0812702402472496,
+            "hits_at_1": 0.0,
+            "hits_at_5": 0.1860465109348297,
+            "median_rank": 55.0,
+            "mean_rank": 123.34883880615234,
+            "n": 43
+          },
+          "correct_affix_delta": {
+            "mrr": 0.0892372876405716,
+            "hits_at_1": 0.0,
+            "hits_at_5": 0.1860465109348297,
+            "median_rank": 65.0,
+            "mean_rank": 127.02325439453125,
+            "n": 43
+          },
+          "wrong_affix_delta": {
+            "mrr": 0.05713258683681488,
+            "hits_at_1": 0.0,
+            "hits_at_5": 0.09302325546741486,
+            "median_rank": 56.0,
+            "mean_rank": 123.97674560546875,
+            "n": 43
+          },
+          "derived_spelling_query": {
+            "mrr": 0.012592018581926823,
+            "hits_at_1": 0.0,
+            "hits_at_5": 0.023255813866853714,
+            "median_rank": 264.0,
+            "mean_rank": 222.27906799316406,
+            "n": 43
+          }
+        },
+        "comparisons": {
+          "base_only": {
+            "correct_score_preference": 0.41860464215278625,
+            "mean_true_score_margin": -0.005574589129537344,
+            "correct_rank_improvement": 0.39534884691238403,
+            "mean_rank_change": -3.6744186878204346
+          },
+          "wrong_affix_delta": {
+            "correct_score_preference": 0.5813953280448914,
+            "mean_true_score_margin": 0.01671515591442585,
+            "correct_rank_improvement": 0.5116279125213623,
+            "mean_rank_change": -3.046511650085449
+          }
+        },
+        "examples": [
+          {
+            "affix": "ness-suffix",
+            "base": "careful",
+            "derived": "carefulness",
+            "ranks": {
+              "base_only": 185,
+              "correct_affix_delta": 236,
+              "wrong_affix_delta": 128,
+              "derived_spelling_query": 286
+            }
+          },
+          {
+            "affix": "ness-suffix",
+            "base": "correct",
+            "derived": "correctness",
+            "ranks": {
+              "base_only": 403,
+              "correct_affix_delta": 400,
+              "wrong_affix_delta": 406,
+              "derived_spelling_query": 347
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "accurate",
+            "derived": "accurately",
+            "ranks": {
+              "base_only": 343,
+              "correct_affix_delta": 336,
+              "wrong_affix_delta": 340,
+              "derived_spelling_query": 264
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "attentive",
+            "derived": "attentively",
+            "ranks": {
+              "base_only": 83,
+              "correct_affix_delta": 67,
+              "wrong_affix_delta": 91,
+              "derived_spelling_query": 266
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "careful",
+            "derived": "carefully",
+            "ranks": {
+              "base_only": 88,
+              "correct_affix_delta": 50,
+              "wrong_affix_delta": 71,
+              "derived_spelling_query": 354
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "close",
+            "derived": "closely",
+            "ranks": {
+              "base_only": 68,
+              "correct_affix_delta": 79,
+              "wrong_affix_delta": 64,
+              "derived_spelling_query": 344
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "continuous",
+            "derived": "continuously",
+            "ranks": {
+              "base_only": 89,
+              "correct_affix_delta": 98,
+              "wrong_affix_delta": 85,
+              "derived_spelling_query": 341
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "correct",
+            "derived": "correctly",
+            "ranks": {
+              "base_only": 118,
+              "correct_affix_delta": 156,
+              "wrong_affix_delta": 154,
+              "derived_spelling_query": 43
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "deep",
+            "derived": "deeply",
+            "ranks": {
+              "base_only": 391,
+              "correct_affix_delta": 395,
+              "wrong_affix_delta": 393,
+              "derived_spelling_query": 101
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "forceful",
+            "derived": "forcefully",
+            "ranks": {
+              "base_only": 234,
+              "correct_affix_delta": 233,
+              "wrong_affix_delta": 232,
+              "derived_spelling_query": 382
+            }
+          },
+          {
+            "affix": "ly-suffix",
+            "base": "skillful",
+            "derived": "skillfully",
+            "ranks": {
+              "base_only": 55,
+              "correct_affix_delta": 100,
+              "wrong_affix_delta": 52,
+              "derived_spelling_query": 232
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "affect",
+            "derived": "affecting",
+            "ranks": {
+              "base_only": 2,
+              "correct_affix_delta": 2,
+              "wrong_affix_delta": 3,
+              "derived_spelling_query": 217
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "agree",
+            "derived": "agreeing",
+            "ranks": {
+              "base_only": 13,
+              "correct_affix_delta": 15,
+              "wrong_affix_delta": 23,
+              "derived_spelling_query": 70
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "allow",
+            "derived": "allowing",
+            "ranks": {
+              "base_only": 33,
+              "correct_affix_delta": 36,
+              "wrong_affix_delta": 40,
+              "derived_spelling_query": 109
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "break",
+            "derived": "breaking",
+            "ranks": {
+              "base_only": 265,
+              "correct_affix_delta": 291,
+              "wrong_affix_delta": 302,
+              "derived_spelling_query": 323
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "detect",
+            "derived": "detecting",
+            "ranks": {
+              "base_only": 331,
+              "correct_affix_delta": 324,
+              "wrong_affix_delta": 314,
+              "derived_spelling_query": 324
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "develop",
+            "derived": "developing",
+            "ranks": {
+              "base_only": 5,
+              "correct_affix_delta": 5,
+              "wrong_affix_delta": 4,
+              "derived_spelling_query": 73
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "draw",
+            "derived": "drawing",
+            "ranks": {
+              "base_only": 32,
+              "correct_affix_delta": 32,
+              "wrong_affix_delta": 41,
+              "derived_spelling_query": 5
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "follow",
+            "derived": "following",
+            "ranks": {
+              "base_only": 2,
+              "correct_affix_delta": 2,
+              "wrong_affix_delta": 2,
+              "derived_spelling_query": 398
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "hold",
+            "derived": "holding",
+            "ranks": {
+              "base_only": 34,
+              "correct_affix_delta": 27,
+              "wrong_affix_delta": 34,
+              "derived_spelling_query": 281
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "join",
+            "derived": "joining",
+            "ranks": {
+              "base_only": 304,
+              "correct_affix_delta": 318,
+              "wrong_affix_delta": 310,
+              "derived_spelling_query": 30
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "lift",
+            "derived": "lifting",
+            "ranks": {
+              "base_only": 4,
+              "correct_affix_delta": 2,
+              "wrong_affix_delta": 9,
+              "derived_spelling_query": 15
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "record",
+            "derived": "recording",
+            "ranks": {
+              "base_only": 281,
+              "correct_affix_delta": 283,
+              "wrong_affix_delta": 245,
+              "derived_spelling_query": 155
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "request",
+            "derived": "requesting",
+            "ranks": {
+              "base_only": 4,
+              "correct_affix_delta": 11,
+              "wrong_affix_delta": 13,
+              "derived_spelling_query": 295
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "restrict",
+            "derived": "restricting",
+            "ranks": {
+              "base_only": 282,
+              "correct_affix_delta": 285,
+              "wrong_affix_delta": 291,
+              "derived_spelling_query": 94
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "return",
+            "derived": "returning",
+            "ranks": {
+              "base_only": 3,
+              "correct_affix_delta": 3,
+              "wrong_affix_delta": 3,
+              "derived_spelling_query": 292
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "surround",
+            "derived": "surrounding",
+            "ranks": {
+              "base_only": 71,
+              "correct_affix_delta": 75,
+              "wrong_affix_delta": 103,
+              "derived_spelling_query": 361
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "think",
+            "derived": "thinking",
+            "ranks": {
+              "base_only": 15,
+              "correct_affix_delta": 27,
+              "wrong_affix_delta": 21,
+              "derived_spelling_query": 145
+            }
+          },
+          {
+            "affix": "ing-suffix",
+            "base": "watch",
+            "derived": "watching",
+            "ranks": {
+              "base_only": 77,
+              "correct_affix_delta": 65,
+              "wrong_affix_delta": 56,
+              "derived_spelling_query": 218
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "affect",
+            "derived": "affected",
+            "ranks": {
+              "base_only": 3,
+              "correct_affix_delta": 2,
+              "wrong_affix_delta": 22,
+              "derived_spelling_query": 72
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "allow",
+            "derived": "allowed",
+            "ranks": {
+              "base_only": 218,
+              "correct_affix_delta": 266,
+              "wrong_affix_delta": 292,
+              "derived_spelling_query": 282
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "detect",
+            "derived": "detected",
+            "ranks": {
+              "base_only": 350,
+              "correct_affix_delta": 340,
+              "wrong_affix_delta": 327,
+              "derived_spelling_query": 301
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "develop",
+            "derived": "developed",
+            "ranks": {
+              "base_only": 42,
+              "correct_affix_delta": 39,
+              "wrong_affix_delta": 30,
+              "derived_spelling_query": 347
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "join",
+            "derived": "joined",
+            "ranks": {
+              "base_only": 306,
+              "correct_affix_delta": 284,
+              "wrong_affix_delta": 136,
+              "derived_spelling_query": 51
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "lift",
+            "derived": "lifted",
+            "ranks": {
+              "base_only": 23,
+              "correct_affix_delta": 23,
+              "wrong_affix_delta": 54,
+              "derived_spelling_query": 260
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "persist",
+            "derived": "persisted",
+            "ranks": {
+              "base_only": 11,
+              "correct_affix_delta": 17,
+              "wrong_affix_delta": 14,
+              "derived_spelling_query": 275
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "position",
+            "derived": "positioned",
+            "ranks": {
+              "base_only": 4,
+              "correct_affix_delta": 3,
+              "wrong_affix_delta": 8,
+              "derived_spelling_query": 357
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "prevent",
+            "derived": "prevented",
+            "ranks": {
+              "base_only": 7,
+              "correct_affix_delta": 7,
+              "wrong_affix_delta": 11,
+              "derived_spelling_query": 297
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "record",
+            "derived": "recorded",
+            "ranks": {
+              "base_only": 40,
+              "correct_affix_delta": 41,
+              "wrong_affix_delta": 34,
+              "derived_spelling_query": 313
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "request",
+            "derived": "requested",
+            "ranks": {
+              "base_only": 45,
+              "correct_affix_delta": 66,
+              "wrong_affix_delta": 155,
+              "derived_spelling_query": 182
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "restrict",
+            "derived": "restricted",
+            "ranks": {
+              "base_only": 8,
+              "correct_affix_delta": 5,
+              "wrong_affix_delta": 12,
+              "derived_spelling_query": 148
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "summon",
+            "derived": "summoned",
+            "ranks": {
+              "base_only": 379,
+              "correct_affix_delta": 367,
+              "wrong_affix_delta": 352,
+              "derived_spelling_query": 200
+            }
+          },
+          {
+            "affix": "ed-suffix",
+            "base": "surround",
+            "derived": "surrounded",
+            "ranks": {
+              "base_only": 53,
+              "correct_affix_delta": 49,
+              "wrong_affix_delta": 54,
+              "derived_spelling_query": 108
+            }
+          }
+        ]
+      }
+    }
+  }
+}

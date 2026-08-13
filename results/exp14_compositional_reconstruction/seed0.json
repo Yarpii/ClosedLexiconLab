@@ -1,0 +1,805 @@
+{
+  "seed": 0,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split": {
+      "train_frac": 0.7,
+      "val_frac": 0.15
+    },
+    "evaluation": {
+      "min_train_pairs": 5,
+      "min_test_pairs": 2
+    },
+    "paths": {
+      "exp11_checkpoints_dir": "results/checkpoints/exp11_character_cnn",
+      "exp12_checkpoints_dir": "results/checkpoints/exp12_order_contrast",
+      "results_dir": "results/exp14_compositional_reconstruction"
+    }
+  },
+  "git_commit": "217a51fcf4dade143a22610d35c3f32126514485",
+  "timestamp_utc": "2026-08-13T17:24:09.813106+00:00",
+  "models": {
+    "cnn_infonce": {
+      "eligible_affixes": [
+        "ly-suffix",
+        "ing-suffix",
+        "ed-suffix"
+      ],
+      "candidate_count": 407,
+      "excluded_cross_split_pairs": {
+        "un-prefix": 8,
+        "ly-suffix": 10,
+        "ing-suffix": 3,
+        "ed-suffix": 1
+      },
+      "pair_counts": {
+        "train": {
+          "ly-suffix": 41,
+          "ing-suffix": 84,
+          "ed-suffix": 68
+        },
+        "val": {
+          "ly-suffix": 13,
+          "ing-suffix": 17,
+          "ed-suffix": 9
+        },
+        "test": {
+          "ly-suffix": 8,
+          "ing-suffix": 12,
+          "ed-suffix": 8
+        }
+      },
+      "metrics": {
+        "base_only": {
+          "mrr": 0.12418044358491898,
+          "hits_at_1": 0.0,
+          "hits_at_5": 0.2857142984867096,
+          "median_rank": 35.0,
+          "mean_rank": 109.82142639160156,
+          "n": 28
+        },
+        "correct_affix_delta": {
+          "mrr": 0.12229428440332413,
+          "hits_at_1": 0.0357142873108387,
+          "hits_at_5": 0.1785714328289032,
+          "median_rank": 23.0,
+          "mean_rank": 66.92857360839844,
+          "n": 28
+        },
+        "wrong_affix_delta": {
+          "mrr": 0.04850039258599281,
+          "hits_at_1": 0.0,
+          "hits_at_5": 0.0714285746216774,
+          "median_rank": 66.0,
+          "mean_rank": 136.32142639160156,
+          "n": 28
+        },
+        "derived_spelling_query": {
+          "mrr": 0.05821384862065315,
+          "hits_at_1": 0.0,
+          "hits_at_5": 0.0714285746216774,
+          "median_rank": 63.0,
+          "mean_rank": 103.82142639160156,
+          "n": 28
+        }
+      },
+      "comparisons": {
+        "base_only": {
+          "correct_score_preference": 0.7142857313156128,
+          "mean_true_score_margin": 0.06491170078516006,
+          "correct_rank_improvement": 0.6785714030265808,
+          "mean_rank_change": 42.89285659790039
+        },
+        "wrong_affix_delta": {
+          "correct_score_preference": 0.7857142686843872,
+          "mean_true_score_margin": 0.1752447932958603,
+          "correct_rank_improvement": 0.75,
+          "mean_rank_change": 69.39286041259766
+        }
+      },
+      "examples": [
+        {
+          "affix": "ly-suffix",
+          "base": "consistent",
+          "derived": "consistently",
+          "ranks": {
+            "base_only": 214,
+            "correct_affix_delta": 45,
+            "wrong_affix_delta": 236,
+            "derived_spelling_query": 6
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "equal",
+          "derived": "equally",
+          "ranks": {
+            "base_only": 2,
+            "correct_affix_delta": 23,
+            "wrong_affix_delta": 12,
+            "derived_spelling_query": 183
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "fine",
+          "derived": "finely",
+          "ranks": {
+            "base_only": 3,
+            "correct_affix_delta": 2,
+            "wrong_affix_delta": 7,
+            "derived_spelling_query": 63
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "near",
+          "derived": "nearly",
+          "ranks": {
+            "base_only": 264,
+            "correct_affix_delta": 166,
+            "wrong_affix_delta": 252,
+            "derived_spelling_query": 92
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "particular",
+          "derived": "particularly",
+          "ranks": {
+            "base_only": 34,
+            "correct_affix_delta": 177,
+            "wrong_affix_delta": 115,
+            "derived_spelling_query": 326
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "regular",
+          "derived": "regularly",
+          "ranks": {
+            "base_only": 9,
+            "correct_affix_delta": 21,
+            "wrong_affix_delta": 29,
+            "derived_spelling_query": 79
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "skillful",
+          "derived": "skillfully",
+          "ranks": {
+            "base_only": 4,
+            "correct_affix_delta": 12,
+            "wrong_affix_delta": 20,
+            "derived_spelling_query": 340
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "wide",
+          "derived": "widely",
+          "ranks": {
+            "base_only": 17,
+            "correct_affix_delta": 12,
+            "wrong_affix_delta": 38,
+            "derived_spelling_query": 15
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "color",
+          "derived": "coloring",
+          "ranks": {
+            "base_only": 197,
+            "correct_affix_delta": 171,
+            "wrong_affix_delta": 391,
+            "derived_spelling_query": 227
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "feel",
+          "derived": "feeling",
+          "ranks": {
+            "base_only": 2,
+            "correct_affix_delta": 3,
+            "wrong_affix_delta": 3,
+            "derived_spelling_query": 113
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "find",
+          "derived": "finding",
+          "ranks": {
+            "base_only": 196,
+            "correct_affix_delta": 84,
+            "wrong_affix_delta": 266,
+            "derived_spelling_query": 182
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "lead",
+          "derived": "leading",
+          "ranks": {
+            "base_only": 84,
+            "correct_affix_delta": 75,
+            "wrong_affix_delta": 160,
+            "derived_spelling_query": 45
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "look",
+          "derived": "looking",
+          "ranks": {
+            "base_only": 4,
+            "correct_affix_delta": 7,
+            "wrong_affix_delta": 66,
+            "derived_spelling_query": 25
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "orbit",
+          "derived": "orbiting",
+          "ranks": {
+            "base_only": 10,
+            "correct_affix_delta": 51,
+            "wrong_affix_delta": 9,
+            "derived_spelling_query": 116
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "proceed",
+          "derived": "proceeding",
+          "ranks": {
+            "base_only": 141,
+            "correct_affix_delta": 73,
+            "wrong_affix_delta": 249,
+            "derived_spelling_query": 405
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "resist",
+          "derived": "resisting",
+          "ranks": {
+            "base_only": 106,
+            "correct_affix_delta": 63,
+            "wrong_affix_delta": 90,
+            "derived_spelling_query": 203
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "result",
+          "derived": "resulting",
+          "ranks": {
+            "base_only": 35,
+            "correct_affix_delta": 26,
+            "wrong_affix_delta": 15,
+            "derived_spelling_query": 123
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "send",
+          "derived": "sending",
+          "ranks": {
+            "base_only": 4,
+            "correct_affix_delta": 3,
+            "wrong_affix_delta": 66,
+            "derived_spelling_query": 39
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "sustain",
+          "derived": "sustaining",
+          "ranks": {
+            "base_only": 256,
+            "correct_affix_delta": 65,
+            "wrong_affix_delta": 289,
+            "derived_spelling_query": 2
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "travel",
+          "derived": "traveling",
+          "ranks": {
+            "base_only": 7,
+            "correct_affix_delta": 1,
+            "wrong_affix_delta": 33,
+            "derived_spelling_query": 19
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "bound",
+          "derived": "bounded",
+          "ranks": {
+            "base_only": 68,
+            "correct_affix_delta": 18,
+            "wrong_affix_delta": 41,
+            "derived_spelling_query": 44
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "color",
+          "derived": "colored",
+          "ranks": {
+            "base_only": 221,
+            "correct_affix_delta": 141,
+            "wrong_affix_delta": 330,
+            "derived_spelling_query": 96
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "constrain",
+          "derived": "constrained",
+          "ranks": {
+            "base_only": 362,
+            "correct_affix_delta": 351,
+            "wrong_affix_delta": 320,
+            "derived_spelling_query": 6
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "cover",
+          "derived": "covered",
+          "ranks": {
+            "base_only": 89,
+            "correct_affix_delta": 19,
+            "wrong_affix_delta": 55,
+            "derived_spelling_query": 3
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "look",
+          "derived": "looked",
+          "ranks": {
+            "base_only": 384,
+            "correct_affix_delta": 241,
+            "wrong_affix_delta": 405,
+            "derived_spelling_query": 74
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "mark",
+          "derived": "marked",
+          "ranks": {
+            "base_only": 2,
+            "correct_affix_delta": 3,
+            "wrong_affix_delta": 3,
+            "derived_spelling_query": 29
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "resist",
+          "derived": "resisted",
+          "ranks": {
+            "base_only": 357,
+            "correct_affix_delta": 15,
+            "wrong_affix_delta": 237,
+            "derived_spelling_query": 32
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "travel",
+          "derived": "traveled",
+          "ranks": {
+            "base_only": 3,
+            "correct_affix_delta": 6,
+            "wrong_affix_delta": 80,
+            "derived_spelling_query": 20
+          }
+        }
+      ]
+    },
+    "order_contrast": {
+      "eligible_affixes": [
+        "ly-suffix",
+        "ing-suffix",
+        "ed-suffix"
+      ],
+      "candidate_count": 407,
+      "excluded_cross_split_pairs": {
+        "un-prefix": 8,
+        "ly-suffix": 10,
+        "ing-suffix": 3,
+        "ed-suffix": 1
+      },
+      "pair_counts": {
+        "train": {
+          "ly-suffix": 41,
+          "ing-suffix": 84,
+          "ed-suffix": 68
+        },
+        "val": {
+          "ly-suffix": 13,
+          "ing-suffix": 17,
+          "ed-suffix": 9
+        },
+        "test": {
+          "ly-suffix": 8,
+          "ing-suffix": 12,
+          "ed-suffix": 8
+        }
+      },
+      "metrics": {
+        "base_only": {
+          "mrr": 0.13496626913547516,
+          "hits_at_1": 0.0,
+          "hits_at_5": 0.3214285671710968,
+          "median_rank": 10.0,
+          "mean_rank": 83.42857360839844,
+          "n": 28
+        },
+        "correct_affix_delta": {
+          "mrr": 0.1733783334493637,
+          "hits_at_1": 0.0,
+          "hits_at_5": 0.3928571343421936,
+          "median_rank": 17.0,
+          "mean_rank": 57.07143020629883,
+          "n": 28
+        },
+        "wrong_affix_delta": {
+          "mrr": 0.08616936206817627,
+          "hits_at_1": 0.0,
+          "hits_at_5": 0.1785714328289032,
+          "median_rank": 38.0,
+          "mean_rank": 103.53571319580078,
+          "n": 28
+        },
+        "derived_spelling_query": {
+          "mrr": 0.08353567868471146,
+          "hits_at_1": 0.0357142873108387,
+          "hits_at_5": 0.1071428582072258,
+          "median_rank": 69.0,
+          "mean_rank": 139.92857360839844,
+          "n": 28
+        }
+      },
+      "comparisons": {
+        "base_only": {
+          "correct_score_preference": 0.6428571343421936,
+          "mean_true_score_margin": 0.06258293986320496,
+          "correct_rank_improvement": 0.6071428656578064,
+          "mean_rank_change": 26.35714340209961
+        },
+        "wrong_affix_delta": {
+          "correct_score_preference": 0.7857142686843872,
+          "mean_true_score_margin": 0.11797891557216644,
+          "correct_rank_improvement": 0.75,
+          "mean_rank_change": 46.46428680419922
+        }
+      },
+      "examples": [
+        {
+          "affix": "ly-suffix",
+          "base": "consistent",
+          "derived": "consistently",
+          "ranks": {
+            "base_only": 395,
+            "correct_affix_delta": 302,
+            "wrong_affix_delta": 394,
+            "derived_spelling_query": 5
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "equal",
+          "derived": "equally",
+          "ranks": {
+            "base_only": 2,
+            "correct_affix_delta": 4,
+            "wrong_affix_delta": 8,
+            "derived_spelling_query": 326
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "fine",
+          "derived": "finely",
+          "ranks": {
+            "base_only": 8,
+            "correct_affix_delta": 3,
+            "wrong_affix_delta": 16,
+            "derived_spelling_query": 174
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "near",
+          "derived": "nearly",
+          "ranks": {
+            "base_only": 10,
+            "correct_affix_delta": 2,
+            "wrong_affix_delta": 4,
+            "derived_spelling_query": 50
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "particular",
+          "derived": "particularly",
+          "ranks": {
+            "base_only": 106,
+            "correct_affix_delta": 231,
+            "wrong_affix_delta": 224,
+            "derived_spelling_query": 366
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "regular",
+          "derived": "regularly",
+          "ranks": {
+            "base_only": 25,
+            "correct_affix_delta": 65,
+            "wrong_affix_delta": 91,
+            "derived_spelling_query": 251
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "skillful",
+          "derived": "skillfully",
+          "ranks": {
+            "base_only": 4,
+            "correct_affix_delta": 17,
+            "wrong_affix_delta": 50,
+            "derived_spelling_query": 344
+          }
+        },
+        {
+          "affix": "ly-suffix",
+          "base": "wide",
+          "derived": "widely",
+          "ranks": {
+            "base_only": 135,
+            "correct_affix_delta": 124,
+            "wrong_affix_delta": 193,
+            "derived_spelling_query": 187
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "color",
+          "derived": "coloring",
+          "ranks": {
+            "base_only": 99,
+            "correct_affix_delta": 55,
+            "wrong_affix_delta": 298,
+            "derived_spelling_query": 214
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "feel",
+          "derived": "feeling",
+          "ranks": {
+            "base_only": 2,
+            "correct_affix_delta": 2,
+            "wrong_affix_delta": 2,
+            "derived_spelling_query": 6
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "find",
+          "derived": "finding",
+          "ranks": {
+            "base_only": 186,
+            "correct_affix_delta": 101,
+            "wrong_affix_delta": 325,
+            "derived_spelling_query": 69
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "lead",
+          "derived": "leading",
+          "ranks": {
+            "base_only": 131,
+            "correct_affix_delta": 144,
+            "wrong_affix_delta": 84,
+            "derived_spelling_query": 331
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "look",
+          "derived": "looking",
+          "ranks": {
+            "base_only": 5,
+            "correct_affix_delta": 3,
+            "wrong_affix_delta": 18,
+            "derived_spelling_query": 14
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "orbit",
+          "derived": "orbiting",
+          "ranks": {
+            "base_only": 4,
+            "correct_affix_delta": 50,
+            "wrong_affix_delta": 13,
+            "derived_spelling_query": 305
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "proceed",
+          "derived": "proceeding",
+          "ranks": {
+            "base_only": 72,
+            "correct_affix_delta": 25,
+            "wrong_affix_delta": 101,
+            "derived_spelling_query": 379
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "resist",
+          "derived": "resisting",
+          "ranks": {
+            "base_only": 209,
+            "correct_affix_delta": 85,
+            "wrong_affix_delta": 14,
+            "derived_spelling_query": 128
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "result",
+          "derived": "resulting",
+          "ranks": {
+            "base_only": 5,
+            "correct_affix_delta": 7,
+            "wrong_affix_delta": 3,
+            "derived_spelling_query": 303
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "send",
+          "derived": "sending",
+          "ranks": {
+            "base_only": 8,
+            "correct_affix_delta": 2,
+            "wrong_affix_delta": 19,
+            "derived_spelling_query": 69
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "sustain",
+          "derived": "sustaining",
+          "ranks": {
+            "base_only": 151,
+            "correct_affix_delta": 44,
+            "wrong_affix_delta": 217,
+            "derived_spelling_query": 152
+          }
+        },
+        {
+          "affix": "ing-suffix",
+          "base": "travel",
+          "derived": "traveling",
+          "ranks": {
+            "base_only": 3,
+            "correct_affix_delta": 4,
+            "wrong_affix_delta": 9,
+            "derived_spelling_query": 17
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "bound",
+          "derived": "bounded",
+          "ranks": {
+            "base_only": 7,
+            "correct_affix_delta": 8,
+            "wrong_affix_delta": 5,
+            "derived_spelling_query": 28
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "color",
+          "derived": "colored",
+          "ranks": {
+            "base_only": 4,
+            "correct_affix_delta": 3,
+            "wrong_affix_delta": 38,
+            "derived_spelling_query": 108
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "constrain",
+          "derived": "constrained",
+          "ranks": {
+            "base_only": 126,
+            "correct_affix_delta": 57,
+            "wrong_affix_delta": 115,
+            "derived_spelling_query": 1
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "cover",
+          "derived": "covered",
+          "ranks": {
+            "base_only": 156,
+            "correct_affix_delta": 102,
+            "wrong_affix_delta": 143,
+            "derived_spelling_query": 22
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "look",
+          "derived": "looked",
+          "ranks": {
+            "base_only": 388,
+            "correct_affix_delta": 151,
+            "wrong_affix_delta": 395,
+            "derived_spelling_query": 24
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "mark",
+          "derived": "marked",
+          "ranks": {
+            "base_only": 2,
+            "correct_affix_delta": 2,
+            "wrong_affix_delta": 3,
+            "derived_spelling_query": 29
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "resist",
+          "derived": "resisted",
+          "ranks": {
+            "base_only": 87,
+            "correct_affix_delta": 2,
+            "wrong_affix_delta": 108,
+            "derived_spelling_query": 14
+          }
+        },
+        {
+          "affix": "ed-suffix",
+          "base": "travel",
+          "derived": "traveled",
+          "ranks": {
+            "base_only": 6,
+            "correct_affix_delta": 3,
+            "wrong_affix_delta": 9,
+            "derived_spelling_query": 2
+          }
+        }
+      ]
+    }
+  }
+}

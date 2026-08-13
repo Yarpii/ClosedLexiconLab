@@ -1,0 +1,24 @@
+seeds: [0, 1, 2]
+cells:
+  - {name: real_spelling, shuffle_characters: false, use_evidence: false}
+  - {name: shuffled_spelling, shuffle_characters: true, use_evidence: false}
+
+split:
+  train_frac: 0.70
+  val_frac: 0.15
+
+model:
+  dim: 32
+  dropout: 0.3
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+
+evaluation:
+  examples_per_seed: 12
+
+paths:
+  splits_dir: data/processed/splits/exp9_morphology
+  results_dir: results/exp9_morphology_audit
+  checkpoints_dir: results/checkpoints/exp9_morphology_audit

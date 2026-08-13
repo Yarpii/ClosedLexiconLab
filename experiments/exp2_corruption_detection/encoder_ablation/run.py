@@ -37,11 +37,13 @@ from training.utils import (
 logger = logging.getLogger(__name__)
 
 
-def _generator(g, train_words, seed: int, stream: int) -> CorruptionGenerator:
+def _generator(g, train_words, definition_pool, seed: int, stream: int) -> CorruptionGenerator:
     stream_seed = seed + stream * 1_000_000
     edges = induced_subgraph_edges(g, set(train_words))
     sampler = NegativeSampler(g, edges, g.edges, seed=stream_seed)
-    return CorruptionGenerator(g, sampler, seed=stream_seed)
+    return CorruptionGenerator(
+        g, sampler, seed=stream_seed, definition_pool=definition_pool
+    )
 
 
 def _paired_analysis(model, g, vocab, split, seed, device) -> dict:
@@ -107,8 +109,8 @@ def _run_new_cell(g, vocab, config: dict, cell: dict, seed: int, device) -> dict
     checkpoint = Path(paths["checkpoints_dir"]) / cell["name"] / f"seed{seed}.pt"
     training = train_corruption_detector(
         model, g, vocab, split["train"], split["val"],
-        _generator(g, split["train"], seed, 0),
-        _generator(g, split["train"], seed, 1), device,
+        _generator(g, split["train"], split["train"], seed, 0),
+        _generator(g, split["train"], split["val"], seed, 1), device,
         tuple(config["corruption"]["train_levels"]),
         lr=model_cfg["lr"], weight_decay=model_cfg["weight_decay"],
         max_epochs=model_cfg["max_epochs"], patience=model_cfg["patience"],
@@ -118,7 +120,7 @@ def _run_new_cell(g, vocab, config: dict, cell: dict, seed: int, device) -> dict
     model.eval()
     results = evaluate_corruption_detector(
         model, g, vocab, split["test"],
-        _generator(g, split["train"], seed, 2),
+        _generator(g, split["train"], split["test"], seed, 2),
         tuple(config["corruption"]["eval_levels"]), device,
     )
     return {

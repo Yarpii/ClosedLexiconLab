@@ -1,0 +1,14 @@
+seeds: [0, 1, 2]
+microlexicon:
+  n_stems: 60
+model:
+  dim: 32
+  definition_encoder_type: bigru
+  dropout: 0.3
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+paths:
+  checkpoints_dir: results/checkpoints/exp16_multistep_composition
+  results_dir: results/exp16_multistep_composition

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or its experimental results, please cite it as below."
+title: "Closed Lexicon Lab: Auditable Structure Learning from Definitions"
+type: software
+authors:
+  - family-names: "Contributors"
+    given-names: "Closed Lexicon Lab"
+version: 0.1.0
+date-released: 2026-08-13
+license: MIT
+abstract: >-
+  A from-scratch experimental suite for testing structural, morphological, and
+  compositional generalization in a closed self-referential lexicon.
+keywords:
+  - lexical semantics
+  - compositionality
+  - contrastive learning
+  - reproducibility

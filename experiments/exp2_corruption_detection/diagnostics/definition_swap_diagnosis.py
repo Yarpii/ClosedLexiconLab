@@ -128,11 +128,13 @@ def scalar_features(tokens: tuple[str, ...], vector: np.ndarray,
 
 
 def _generator(g: LexiconGraph, train_words: tuple[int, ...], seed: int,
-               stream: int) -> CorruptionGenerator:
+               stream: int, definition_pool: tuple[int, ...]) -> CorruptionGenerator:
     stream_seed = seed + stream * 1_000_000
     edges = induced_subgraph_edges(g, set(train_words))
     sampler = NegativeSampler(g, edges, g.edges, seed=stream_seed)
-    return CorruptionGenerator(g, sampler, seed=stream_seed)
+    return CorruptionGenerator(
+        g, sampler, seed=stream_seed, definition_pool=definition_pool
+    )
 
 
 def reconstruct_test_corruptions(
@@ -140,7 +142,7 @@ def reconstruct_test_corruptions(
     test_words: tuple[int, ...], seed: int,
 ) -> dict[str, dict[int, tuple[str, ...]]]:
     """Replay the exact evaluation call order used by evaluate_corruption_detector."""
-    generator = _generator(g, train_words, seed, stream=2)
+    generator = _generator(g, train_words, seed, stream=2, definition_pool=test_words)
     corruptions: dict[str, dict[int, tuple[str, ...]]] = {}
     for level in CORRUPTION_LEVELS:
         corruptions[level] = {}

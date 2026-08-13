@@ -1,0 +1,181 @@
+{
+  "seed": 0,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "nonce_stems": [
+      "dax",
+      "pem",
+      "vot",
+      "zib",
+      "kag",
+      "nuf",
+      "ral",
+      "teg",
+      "wim",
+      "yop",
+      "breg",
+      "clon",
+      "fesk",
+      "jorp",
+      "lunt",
+      "mave",
+      "quib",
+      "rosh",
+      "suv",
+      "tazz"
+    ],
+    "paths": {
+      "checkpoints_dir": "results/checkpoints/exp9_morphology_audit/real_spelling",
+      "results_dir": "results/exp10_productive_morphology"
+    }
+  },
+  "git_commit": "217a51fcf4dade143a22610d35c3f32126514485",
+  "timestamp_utc": "2026-08-13T16:40:51.796463+00:00",
+  "source_checkpoint": "results/checkpoints/exp9_morphology_audit/real_spelling/seed0.pt",
+  "audit": {
+    "n_stems": 20,
+    "n_affixes": 5,
+    "n_cases": 100,
+    "chance_accuracy": 0.2,
+    "variants": {
+      "canonical": {
+        "accuracy": 0.5,
+        "mrr": 0.6778333187103271,
+        "mean_correct_score": 0.17767605185508728
+      },
+      "moved": {
+        "accuracy": 0.5,
+        "mrr": 0.6778333187103271,
+        "mean_correct_score": 0.17767605185508728
+      },
+      "shuffled": {
+        "accuracy": 0.5,
+        "mrr": 0.6778333187103271,
+        "mean_correct_score": 0.17767605185508728
+      }
+    },
+    "invariance": {
+      "canonical_vs_moved_max_abs_delta": 1.7881393432617188e-07,
+      "canonical_vs_shuffled_max_abs_delta": 1.1920928955078125e-07,
+      "numerical_tolerance": 1e-06,
+      "canonical_vs_moved_equal_within_tolerance_fraction": 1.0,
+      "canonical_vs_shuffled_equal_within_tolerance_fraction": 1.0
+    },
+    "examples": [
+      {
+        "stem": "dax",
+        "affix": "un",
+        "position": "prefix",
+        "label": 0,
+        "canonical": "undax",
+        "moved": "daxun",
+        "shuffled": "dnuxa",
+        "canonical_moved_max_abs_delta": 4.470348358154297e-08,
+        "canonical_shuffled_max_abs_delta": 2.9802322387695312e-08
+      },
+      {
+        "stem": "dax",
+        "affix": "less",
+        "position": "suffix",
+        "label": 1,
+        "canonical": "daxless",
+        "moved": "lessdax",
+        "shuffled": "lssxdea",
+        "canonical_moved_max_abs_delta": 8.940696716308594e-08,
+        "canonical_shuffled_max_abs_delta": 5.960464477539063e-08
+      },
+      {
+        "stem": "dax",
+        "affix": "ness",
+        "position": "suffix",
+        "label": 2,
+        "canonical": "daxness",
+        "moved": "nessdax",
+        "shuffled": "xnaesds",
+        "canonical_moved_max_abs_delta": 1.1920928955078125e-07,
+        "canonical_shuffled_max_abs_delta": 8.940696716308594e-08
+      },
+      {
+        "stem": "dax",
+        "affix": "er",
+        "position": "suffix",
+        "label": 3,
+        "canonical": "daxer",
+        "moved": "erdax",
+        "shuffled": "dxera",
+        "canonical_moved_max_abs_delta": 4.470348358154297e-08,
+        "canonical_shuffled_max_abs_delta": 6.705522537231445e-08
+      },
+      {
+        "stem": "dax",
+        "affix": "ly",
+        "position": "suffix",
+        "label": 4,
+        "canonical": "daxly",
+        "moved": "lydax",
+        "shuffled": "lydxa",
+        "canonical_moved_max_abs_delta": 5.960464477539063e-08,
+        "canonical_shuffled_max_abs_delta": 5.960464477539063e-08
+      },
+      {
+        "stem": "pem",
+        "affix": "un",
+        "position": "prefix",
+        "label": 0,
+        "canonical": "unpem",
+        "moved": "pemun",
+        "shuffled": "pumen",
+        "canonical_moved_max_abs_delta": 8.940696716308594e-08,
+        "canonical_shuffled_max_abs_delta": 8.940696716308594e-08
+      },
+      {
+        "stem": "pem",
+        "affix": "less",
+        "position": "suffix",
+        "label": 1,
+        "canonical": "pemless",
+        "moved": "lesspem",
+        "shuffled": "lpsmsee",
+        "canonical_moved_max_abs_delta": 5.960464477539063e-08,
+        "canonical_shuffled_max_abs_delta": 5.960464477539063e-08
+      },
+      {
+        "stem": "pem",
+        "affix": "ness",
+        "position": "suffix",
+        "label": 2,
+        "canonical": "pemness",
+        "moved": "nesspem",
+        "shuffled": "snpmese",
+        "canonical_moved_max_abs_delta": 7.450580596923828e-08,
+        "canonical_shuffled_max_abs_delta": 5.960464477539063e-08
+      },
+      {
+        "stem": "pem",
+        "affix": "er",
+        "position": "suffix",
+        "label": 3,
+        "canonical": "pemer",
+        "moved": "erpem",
+        "shuffled": "rpmee",
+        "canonical_moved_max_abs_delta": 7.450580596923828e-08,
+        "canonical_shuffled_max_abs_delta": 8.940696716308594e-08
+      },
+      {
+        "stem": "pem",
+        "affix": "ly",
+        "position": "suffix",
+        "label": 4,
+        "canonical": "pemly",
+        "moved": "lypem",
+        "shuffled": "lymep",
+        "canonical_moved_max_abs_delta": 5.960464477539063e-08,
+        "canonical_shuffled_max_abs_delta": 5.960464477539063e-08
+      }
+    ]
+  }
+}

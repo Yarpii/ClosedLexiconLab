@@ -1,0 +1,41 @@
+{
+  "synthetic_only": true,
+  "n_records": 500000,
+  "elapsed_seconds": 306.6253817810011,
+  "peak_memory_mb": 65.51123714447021,
+  "minhash_lsh": {
+    "n_buckets": 2293836,
+    "max_bucket_size": 73488,
+    "p99_bucket_size": 30,
+    "oversized_bucket_count": 7,
+    "records_in_oversized_buckets_with_band_multiplicity": 131935,
+    "skipped_buckets": 0,
+    "database_bytes": 328540160,
+    "candidate_recall_on_250_injected_pairs": 1.0,
+    "recall_sample_diagnostics": {
+      "n_buckets": 29216,
+      "max_bucket_size": 3102,
+      "p99_bucket_size": 4,
+      "oversized_bucket_count": 6,
+      "records_in_oversized_buckets_with_band_multiplicity": 7345,
+      "skipped_buckets": 0,
+      "database_bytes": 3354624,
+      "mean_candidates_per_record": 1205.4940952380953,
+      "max_candidates_per_record": 4083
+    }
+  },
+  "leakage_groups": {
+    "n_groups": 219728,
+    "largest_group": 50,
+    "split_sizes": {
+      "train": 350000,
+      "val": 75000,
+      "test": 75000
+    },
+    "max_fraction_error": 0.0
+  },
+  "go_no_go": {
+    "split_balancing": "go",
+    "disk_backed_minhash_lsh": "go"
+  }
+}

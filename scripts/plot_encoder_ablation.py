@@ -74,7 +74,7 @@ def plot_summary(aggregate_path: Path, output_path: Path) -> None:
     axes[1].set_yticks(y, labels, fontsize=8)
     axes[1].invert_yaxis()
     axes[1].set_xlabel("Definition minus other tasks")
-    axes[1].set_title("Unexpected definition gap")
+    axes[1].set_title("Definition performance gap")
     axes[1].grid(axis="x", alpha=0.2)
 
     axes[2].barh(y, shortcuts, color=colors, alpha=0.9)
@@ -86,7 +86,7 @@ def plot_summary(aggregate_path: Path, output_path: Path) -> None:
     axes[2].set_title("Shortcut predicts preference")
     axes[2].grid(axis="x", alpha=0.2)
 
-    fig.suptitle("Encoder/objective ablation: the definition anomaly remains", fontsize=14)
+    fig.suptitle("Corrected encoder/objective ablation: definition matching stays at chance", fontsize=14)
     fig.tight_layout()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=180, bbox_inches="tight")
