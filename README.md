@@ -282,6 +282,139 @@ details, and baseline coefficients are in the exports for
 [seed 2](results/exp2_corruption_detection/diagnostics/definition_swap_seed2.json),
 and the compact [per-seed summary](results/exp2_corruption_detection/diagnostics/definition_swap_summary.json).
 
+#### Paired-delta control
+
+The original scalar baseline classifies definitions one at a time. A follow-up asks
+the more direct question: can the six *borrowed-minus-own* scalar deltas reproduce
+which member of each pair the frozen detector prefers? A default, untuned logistic
+regression is fit per seed on train pairs. For ROC-AUC, every pair is represented in
+both orientations (`delta` and `-delta`); otherwise ground truth would always be
+“own” and contain only one class.
+
+| seed | vs. detector ROC-AUC | vs. detector accuracy | vs. ground-truth ROC-AUC | vs. ground-truth accuracy |
+|---|---:|---:|---:|---:|
+| 0 | 0.986 | 0.931 | 0.388 | 0.413 |
+| 1 | 0.999 | 0.990 | 0.393 | 0.415 |
+| 2 | 0.994 | 0.956 | 0.417 | 0.432 |
+
+This resolves the apparent conflict: absolute scalar features do not reliably label
+an individual definition, but their *relative geometry within a swapped pair* almost
+fully reproduces the detector's preference—and reproduces its error, not coherence.
+The dominant standardized coefficient is pooled-vector norm (`-7.69`, `-11.63`,
+`-8.72` for borrowed-minus-own), followed by positive cosine-distance coefficients
+(`3.17`, `3.09`, `4.26`). Their signs match the earlier pairwise correlations:
+higher borrowed norm pushes the model toward the borrowed definition, while a
+borrowed vector farther from the train centroid pushes it back toward the real one.
+All paired metrics and six coefficients are included in the same per-seed diagnostic
+exports linked above.
+
+#### Inference-only norm-normalization rescore
+
+As a causal probe, the existing checkpoints were evaluated again after L2-normalizing
+the mean-pooled definition vector immediately before the frozen classifier head. No
+weights, splits, or corruption examples changed; replayed unnormalized metrics were
+verified against all five saved per-seed results before rescoring.
+
+| level | seed 0 ROC-AUC | seed 1 ROC-AUC | seed 2 ROC-AUC |
+|---|---:|---:|---:|
+| single_swap | 0.594 → 0.583 | 0.589 → 0.547 | 0.578 → 0.549 |
+| multi_swap | 0.897 → 0.892 | 0.904 → 0.836 | 0.877 → 0.863 |
+| neighbor_swap | 0.554 → 0.550 | 0.570 → 0.528 | 0.562 → 0.532 |
+| definition_swap | **0.428 → 0.437** | **0.426 → 0.441** | **0.446 → 0.447** |
+| structural_hard | 0.570 → 0.564 | 0.558 → 0.523 | 0.565 → 0.538 |
+
+`definition_swap` improves only partially (`+0.001` to `+0.015`) and remains below
+chance for every seed. Meanwhile all four other levels decline, with the largest
+drop on seed 1's `multi_swap` (`-0.068`). The normalized paired-delta control's norm
+coefficient falls from `-7.69/-11.63/-8.72` to `-0.056/-0.075/-0.017`, confirming
+that the intervention removes the intended signal, but scalar deltas still reproduce
+the normalized detector's preference with ROC-AUC `0.828/0.991/0.891`. Directional
+geometry—particularly centroid distance—therefore survives normalization.
+
+Under the stated decision rule, fixed blanket normalization is **not** a clean cheap
+fix: norm is a real contributor but not the whole mechanism, and norm was useful for
+the other corruption levels. The evidence supports testing a larger encoder or
+training-objective change next, rather than baking unconditional L2 normalization
+into a retrained model without further study. PR-AUC changes and the normalized
+paired-control coefficients are included in the same per-seed exports.
+
+#### Encoder/objective 2×2 ablation
+
+The next experiment separates encoder choice from training objective. A0 is the
+existing 32-dimensional mean-pool; A1 is a single-layer bidirectional GRU with 16
+hidden units per direction, using its concatenated final states (32 dimensions).
+B0 is the existing independent BCE objective; B1 is the untuned logistic pairwise
+loss `softplus(-(score_own - score_corrupted))`. A0×B0 reuses the existing runs;
+the other three cells were trained from scratch on the same saved splits, corruption
+streams, hyperparameters, and seeds. No pretrained representation or test-driven
+tuning was introduced.
+
+Primary result below is `ROC-AUC mean±std / PR-AUC mean±std` over seeds 0/1/2:
+
+| cell | single | multi | neighbor | definition | structural | pooled |
+|---|---|---|---|---|---|---|
+| A0×B0 mean+BCE | 0.587±0.007 / 0.579±0.012 | **0.893±0.012 / 0.911±0.004** | **0.562±0.007 / 0.554±0.014** | 0.434±0.009 / 0.470±0.011 | 0.564±0.005 / 0.555±0.001 | **0.608±0.002 / 0.581±0.007** |
+| A0×B1 mean+pairwise | 0.581±0.008 / 0.574±0.009 | 0.884±0.007 / 0.907±0.003 | 0.556±0.010 / 0.554±0.012 | **0.439±0.020 / 0.468±0.015** | 0.557±0.004 / 0.551±0.003 | 0.603±0.003 / 0.579±0.006 |
+| A1×B0 BiGRU+BCE | 0.580±0.000 / 0.572±0.003 | 0.869±0.006 / 0.887±0.006 | 0.559±0.010 / 0.554±0.013 | 0.435±0.023 / **0.475±0.019** | **0.565±0.004 / 0.554±0.001** | 0.601±0.006 / 0.579±0.009 |
+| A1×B1 BiGRU+pairwise | 0.580±0.007 / 0.577±0.005 | 0.868±0.011 / 0.894±0.006 | 0.557±0.010 / 0.554±0.009 | 0.427±0.004 / 0.468±0.008 | 0.560±0.004 / 0.553±0.001 | 0.599±0.004 / 0.578±0.006 |
+
+Per-seed values (`ROC-AUC / PR-AUC`) show that no aggregate hides a consistently
+successful seed:
+
+| cell/seed | single | multi | neighbor | definition | structural | pooled |
+|---|---|---|---|---|---|---|
+| A0×B0 / 0 | 0.594/0.582 | 0.897/0.914 | 0.554/0.540 | 0.428/0.454 | 0.570/0.556 | 0.609/0.574 |
+| A0×B0 / 1 | 0.589/0.592 | 0.904/0.915 | 0.570/0.572 | 0.426/0.477 | 0.558/0.554 | 0.609/0.591 |
+| A0×B0 / 2 | 0.578/0.563 | 0.877/0.905 | 0.562/0.549 | 0.446/0.478 | 0.565/0.555 | 0.606/0.579 |
+| A0×B1 / 0 | 0.592/0.585 | 0.889/0.908 | 0.542/0.540 | 0.411/0.448 | 0.562/0.554 | 0.599/0.571 |
+| A0×B1 / 1 | 0.576/0.573 | 0.889/0.910 | 0.564/0.569 | 0.452/0.481 | 0.553/0.547 | 0.607/0.586 |
+| A0×B1 / 2 | 0.575/0.564 | 0.874/0.904 | 0.561/0.552 | 0.454/0.476 | 0.557/0.553 | 0.604/0.579 |
+| A1×B0 / 0 | 0.581/0.573 | 0.860/0.880 | 0.546/0.537 | 0.425/0.458 | 0.560/0.552 | 0.594/0.569 |
+| A1×B0 / 1 | 0.580/0.568 | 0.876/0.893 | 0.562/0.568 | 0.466/0.501 | 0.565/0.555 | 0.610/0.590 |
+| A1×B0 / 2 | 0.580/0.575 | 0.870/0.889 | 0.570/0.556 | 0.413/0.465 | 0.569/0.555 | 0.600/0.577 |
+| A1×B1 / 0 | 0.586/0.580 | 0.870/0.898 | 0.544/0.543 | 0.428/0.460 | 0.555/0.552 | 0.597/0.572 |
+| A1×B1 / 1 | 0.584/0.581 | 0.881/0.900 | 0.562/0.566 | 0.432/0.480 | 0.561/0.553 | 0.604/0.586 |
+| A1×B1 / 2 | 0.571/0.570 | 0.853/0.886 | 0.566/0.554 | 0.422/0.466 | 0.565/0.553 | 0.595/0.575 |
+
+The shortcut diagnostic also remains high:
+
+| cell | seed 0 | seed 1 | seed 2 | mean±std |
+|---|---:|---:|---:|---:|
+| A0×B0 | 0.986 | 0.999 | 0.994 | 0.993±0.006 |
+| A0×B1 | 0.998 | 0.999 | 0.997 | 0.998±0.001 |
+| A1×B0 | 0.941 | 0.995 | 0.746 | 0.894±0.107 |
+| A1×B1 | 1.000 | 0.998 | 0.996 | 0.998±0.002 |
+
+Neither factor fixes the anomaly. Pairwise training alone changes mean
+`definition_swap` ROC-AUC by only `+0.005` while slightly lowering every other
+aggregate and making scalar deltas even more predictive of model preference. The
+BiGRU alone changes it by `+0.001`, lowers `multi_swap` and pooled performance, and
+reduces shortcut predictability inconsistently (only seed 2 falls substantially).
+Their interaction is negative: A1×B1 reaches `0.427`, below the control, while its
+shortcut AUC returns to `0.998`. Parameter count rises only from 90,689 to 95,489,
+so this is a deliberately small encoder comparison rather than a capacity contest.
+
+The documented outcome is therefore that neither order preservation, the pairwise
+objective, nor their combination gets `definition_swap` meaningfully above chance
+while preserving the other levels. The shortcut appears more deeply tied to this
+dataset/task construction than either isolated design choice resolves. Per-seed
+training histories, metadata, parameter counts, full metrics, and paired-control
+coefficients are exported under
+[the encoder-ablation results directory](results/exp2_corruption_detection/encoder_ablation/aggregate.json).
+
+![Visual summary of the encoder/objective ablation](results/exp2_corruption_detection/encoder_ablation/ablation_summary.png)
+
+The left panel shows performance per corruption type (the dashed line is chance),
+the middle panel isolates the unusually large `definition_swap` deficit, and the
+right panel shows how strongly simple scalar deltas still predict the detector's
+preference. Training curves can be generated with
+`python scripts/plot_encoder_ablation.py`. Existing result files retained only the
+last five epochs. They are therefore shown as four separate model panels, aligned
+from four epochs before stopping to the stopping epoch (`0`); future runs export and
+show the complete history.
+
+![Training and validation curves (tail view for the existing runs)](results/exp2_corruption_detection/encoder_ablation/training_curves.png)
+
 ## Generalization tests
 
 All results below use `directed_gnn` (Experiment 1's architecture and, where noted,
@@ -400,6 +533,8 @@ pytest tests/ -v                       # 53 tests, ~1s
 python scripts/build_graph.py          # graph stats + null-model sanity check -> results/graph_stats.json
 python scripts/run_exp1.py             # -> results/exp1_link_prediction/
 python scripts/run_exp2.py             # -> results/exp2_corruption_detection/
+python scripts/run_exp2_encoder_ablation.py  # reuses exp2 control; trains the 3 new ablation cells
+python scripts/plot_encoder_ablation.py      # -> ablation summary + training-curve PNGs
 python scripts/run_generalization.py   # requires run_exp1.py to have run first (reuses its checkpoints/splits)
 # or: python scripts/run_all.py
 ```

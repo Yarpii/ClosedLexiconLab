@@ -32,6 +32,165 @@
         "n_pos": 407,
         "n_neg": 407
       },
+      "paired_delta_baseline": {
+        "task": "replicate frozen detector pairwise preference from scalar deltas",
+        "orientation": "symmetric delta and -delta; original-pair accuracy also reported",
+        "regularization": "sklearn LogisticRegression default C=1.0; no tuning",
+        "feature_order": [
+          "embedding_norm",
+          "centroid_cosine_distance",
+          "centroid_l2_distance",
+          "length",
+          "mean_token_frequency",
+          "median_token_frequency"
+        ],
+        "standardized_coefficients": {
+          "embedding_norm": -7.691807399496715,
+          "centroid_cosine_distance": 3.169635033699133,
+          "centroid_l2_distance": -0.30341856047638843,
+          "length": -0.3199847426437171,
+          "mean_token_frequency": 4.061951238508003,
+          "median_token_frequency": -0.9846025479650831
+        },
+        "against_detector_preference": {
+          "roc_auc": 0.9856296074915323,
+          "pr_auc": 0.9829945417763745,
+          "n_pos": 168,
+          "n_neg": 239,
+          "accuracy": 0.9312039312039312
+        },
+        "against_ground_truth": {
+          "roc_auc": 0.3881822407620933,
+          "pr_auc": 0.42513339769984904,
+          "n_pos": 407,
+          "n_neg": 407,
+          "accuracy": 0.41277641277641275
+        },
+        "detector_prefers_own_fraction": 0.41277641277641275
+      },
+      "normalized_inference_rescore": {
+        "intervention": "L2-normalize mean-pooled definition vector before frozen classifier head",
+        "inference_only": true,
+        "all_original_examples_verified_against_saved_results": true,
+        "levels": {
+          "single_swap": {
+            "original": {
+              "roc_auc": 0.593885263418433,
+              "pr_auc": 0.582065970759437,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5832754800813769,
+              "pr_auc": 0.56733801727148,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.010609783337056089,
+            "pr_auc_change": -0.014727953487956968
+          },
+          "multi_swap": {
+            "original": {
+              "roc_auc": 0.8974126013438053,
+              "pr_auc": 0.9137767037951312,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.8924412462496001,
+              "pr_auc": 0.8860114017143172,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.00497135509420521,
+            "pr_auc_change": -0.02776530208081396
+          },
+          "neighbor_swap": {
+            "original": {
+              "roc_auc": 0.5539242615409692,
+              "pr_auc": 0.5399022168214294,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5497709011222525,
+              "pr_auc": 0.537359003476577,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.004153360418716723,
+            "pr_auc_change": -0.002543213344852413
+          },
+          "definition_swap": {
+            "original": {
+              "roc_auc": 0.42835151434660035,
+              "pr_auc": 0.45384971111146877,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.4366823826283286,
+              "pr_auc": 0.4600440600110801,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": 0.008330868281728243,
+            "pr_auc_change": 0.006194348899611346
+          },
+          "structural_hard": {
+            "original": {
+              "roc_auc": 0.5703928185500666,
+              "pr_auc": 0.5558668104961827,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5644042523649403,
+              "pr_auc": 0.552290201002507,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.005988566185126332,
+            "pr_auc_change": -0.0035766094936756643
+          }
+        }
+      },
+      "normalized_paired_delta_baseline": {
+        "task": "replicate frozen detector pairwise preference from scalar deltas",
+        "orientation": "symmetric delta and -delta; original-pair accuracy also reported",
+        "regularization": "sklearn LogisticRegression default C=1.0; no tuning",
+        "feature_order": [
+          "embedding_norm",
+          "centroid_cosine_distance",
+          "centroid_l2_distance",
+          "length",
+          "mean_token_frequency",
+          "median_token_frequency"
+        ],
+        "standardized_coefficients": {
+          "embedding_norm": -0.055753970617648425,
+          "centroid_cosine_distance": 1.2066866299058923,
+          "centroid_l2_distance": -0.147751150671598,
+          "length": 0.18427170054809097,
+          "mean_token_frequency": 1.4958596852174215,
+          "median_token_frequency": -0.7159208129351391
+        },
+        "against_detector_preference": {
+          "roc_auc": 0.8280122830961201,
+          "pr_auc": 0.7997234606694288,
+          "n_pos": 184,
+          "n_neg": 223,
+          "accuracy": 0.7641277641277642
+        },
+        "against_ground_truth": {
+          "roc_auc": 0.4238842371520505,
+          "pr_auc": 0.4404318429862212,
+          "n_pos": 407,
+          "n_neg": 407,
+          "accuracy": 0.457002457002457
+        },
+        "detector_prefers_own_fraction": 0.4520884520884521
+      },
       "score_delta_fraction_positive": 0.41277641277641275,
       "correlations_with_score_delta": {
         "length": {
@@ -92,6 +251,165 @@
         "n_pos": 407,
         "n_neg": 407
       },
+      "paired_delta_baseline": {
+        "task": "replicate frozen detector pairwise preference from scalar deltas",
+        "orientation": "symmetric delta and -delta; original-pair accuracy also reported",
+        "regularization": "sklearn LogisticRegression default C=1.0; no tuning",
+        "feature_order": [
+          "embedding_norm",
+          "centroid_cosine_distance",
+          "centroid_l2_distance",
+          "length",
+          "mean_token_frequency",
+          "median_token_frequency"
+        ],
+        "standardized_coefficients": {
+          "embedding_norm": -11.630244549001537,
+          "centroid_cosine_distance": 3.0879098635967663,
+          "centroid_l2_distance": -0.08073806941670404,
+          "length": -0.38988283427757037,
+          "mean_token_frequency": 1.7255812097961525,
+          "median_token_frequency": -0.5844106387702819
+        },
+        "against_detector_preference": {
+          "roc_auc": 0.9993038635572572,
+          "pr_auc": 0.9990240165315907,
+          "n_pos": 169,
+          "n_neg": 238,
+          "accuracy": 0.9901719901719902
+        },
+        "against_ground_truth": {
+          "roc_auc": 0.39283967908046535,
+          "pr_auc": 0.42795743897945804,
+          "n_pos": 407,
+          "n_neg": 407,
+          "accuracy": 0.4152334152334152
+        },
+        "detector_prefers_own_fraction": 0.4152334152334152
+      },
+      "normalized_inference_rescore": {
+        "intervention": "L2-normalize mean-pooled definition vector before frozen classifier head",
+        "inference_only": true,
+        "all_original_examples_verified_against_saved_results": true,
+        "levels": {
+          "single_swap": {
+            "original": {
+              "roc_auc": 0.5885516966598048,
+              "pr_auc": 0.5915795093810424,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5468943368206267,
+              "pr_auc": 0.52701461519851,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.041657359839178065,
+            "pr_auc_change": -0.06456489418253242
+          },
+          "multi_swap": {
+            "original": {
+              "roc_auc": 0.9039957983446927,
+              "pr_auc": 0.9145890942958397,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.8363799358885353,
+              "pr_auc": 0.777435380067879,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.06761586245615736,
+            "pr_auc_change": -0.13715371422796063
+          },
+          "neighbor_swap": {
+            "original": {
+              "roc_auc": 0.5699581645527592,
+              "pr_auc": 0.5719169046875292,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5275341233572192,
+              "pr_auc": 0.5160165172784097,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.042424041195539997,
+            "pr_auc_change": -0.05590038740911951
+          },
+          "definition_swap": {
+            "original": {
+              "roc_auc": 0.42603939655536704,
+              "pr_auc": 0.4774960219682074,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.4408870563661718,
+              "pr_auc": 0.46956172627628046,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": 0.01484765981080477,
+            "pr_auc_change": -0.00793429569192694
+          },
+          "structural_hard": {
+            "original": {
+              "roc_auc": 0.5577516314617053,
+              "pr_auc": 0.5536152465088604,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5229129062052895,
+              "pr_auc": 0.5124584737118036,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.03483872525641574,
+            "pr_auc_change": -0.04115677279705676
+          }
+        }
+      },
+      "normalized_paired_delta_baseline": {
+        "task": "replicate frozen detector pairwise preference from scalar deltas",
+        "orientation": "symmetric delta and -delta; original-pair accuracy also reported",
+        "regularization": "sklearn LogisticRegression default C=1.0; no tuning",
+        "feature_order": [
+          "embedding_norm",
+          "centroid_cosine_distance",
+          "centroid_l2_distance",
+          "length",
+          "mean_token_frequency",
+          "median_token_frequency"
+        ],
+        "standardized_coefficients": {
+          "embedding_norm": -0.07464170313973038,
+          "centroid_cosine_distance": 1.3961627311954996,
+          "centroid_l2_distance": -0.8041028814076612,
+          "length": 0.059274326107173585,
+          "mean_token_frequency": 0.05746886840051816,
+          "median_token_frequency": 0.02732460146411374
+        },
+        "against_detector_preference": {
+          "roc_auc": 0.9907853403141361,
+          "pr_auc": 0.9511767551931776,
+          "n_pos": 25,
+          "n_neg": 382,
+          "accuracy": 0.6142506142506142
+        },
+        "against_ground_truth": {
+          "roc_auc": 0.37598778139318684,
+          "pr_auc": 0.41516070068345917,
+          "n_pos": 407,
+          "n_neg": 407,
+          "accuracy": 0.44717444717444715
+        },
+        "detector_prefers_own_fraction": 0.06142506142506143
+      },
       "score_delta_fraction_positive": 0.4152334152334152,
       "correlations_with_score_delta": {
         "length": {
@@ -151,6 +469,165 @@
         "pr_auc": 0.5595511671947051,
         "n_pos": 407,
         "n_neg": 407
+      },
+      "paired_delta_baseline": {
+        "task": "replicate frozen detector pairwise preference from scalar deltas",
+        "orientation": "symmetric delta and -delta; original-pair accuracy also reported",
+        "regularization": "sklearn LogisticRegression default C=1.0; no tuning",
+        "feature_order": [
+          "embedding_norm",
+          "centroid_cosine_distance",
+          "centroid_l2_distance",
+          "length",
+          "mean_token_frequency",
+          "median_token_frequency"
+        ],
+        "standardized_coefficients": {
+          "embedding_norm": -8.718442840789086,
+          "centroid_cosine_distance": 4.262873380696238,
+          "centroid_l2_distance": -1.160539172157487,
+          "length": -0.4013374863688947,
+          "mean_token_frequency": 4.09710371188354,
+          "median_token_frequency": -1.0482388683961275
+        },
+        "against_detector_preference": {
+          "roc_auc": 0.9936705755360384,
+          "pr_auc": 0.9914725707005118,
+          "n_pos": 178,
+          "n_neg": 229,
+          "accuracy": 0.9557739557739557
+        },
+        "against_ground_truth": {
+          "roc_auc": 0.4169448653478137,
+          "pr_auc": 0.4471019586238188,
+          "n_pos": 407,
+          "n_neg": 407,
+          "accuracy": 0.43243243243243246
+        },
+        "detector_prefers_own_fraction": 0.43734643734643736
+      },
+      "normalized_inference_rescore": {
+        "intervention": "L2-normalize mean-pooled definition vector before frozen classifier head",
+        "inference_only": true,
+        "all_original_examples_verified_against_saved_results": true,
+        "levels": {
+          "single_swap": {
+            "original": {
+              "roc_auc": 0.5778604156982535,
+              "pr_auc": 0.5628563277797332,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5486903029900573,
+              "pr_auc": 0.5292035224927207,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.02917011270819625,
+            "pr_auc_change": -0.03365280528701242
+          },
+          "multi_swap": {
+            "original": {
+              "roc_auc": 0.8768299235129701,
+              "pr_auc": 0.9047216194776094,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.8626191525454425,
+              "pr_auc": 0.853307251858721,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.014210770967527542,
+            "pr_auc_change": -0.0514143676188884
+          },
+          "neighbor_swap": {
+            "original": {
+              "roc_auc": 0.5617842546589475,
+              "pr_auc": 0.548685370765069,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5318202947195576,
+              "pr_auc": 0.5184045474298538,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.02996395993938994,
+            "pr_auc_change": -0.0302808233352152
+          },
+          "definition_swap": {
+            "original": {
+              "roc_auc": 0.44648020815096984,
+              "pr_auc": 0.47840663563262076,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.4469239174398879,
+              "pr_auc": 0.47214503360628945,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": 0.0004437092889180705,
+            "pr_auc_change": -0.006261602026331303
+          },
+          "structural_hard": {
+            "original": {
+              "roc_auc": 0.5653490211229769,
+              "pr_auc": 0.5547557537167445,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "l2_normalized_inference": {
+              "roc_auc": 0.5379718561536744,
+              "pr_auc": 0.5229040018931523,
+              "n_pos": 407,
+              "n_neg": 407
+            },
+            "roc_auc_change": -0.027377164969302537,
+            "pr_auc_change": -0.03185175182359212
+          }
+        }
+      },
+      "normalized_paired_delta_baseline": {
+        "task": "replicate frozen detector pairwise preference from scalar deltas",
+        "orientation": "symmetric delta and -delta; original-pair accuracy also reported",
+        "regularization": "sklearn LogisticRegression default C=1.0; no tuning",
+        "feature_order": [
+          "embedding_norm",
+          "centroid_cosine_distance",
+          "centroid_l2_distance",
+          "length",
+          "mean_token_frequency",
+          "median_token_frequency"
+        ],
+        "standardized_coefficients": {
+          "embedding_norm": -0.01652073379399519,
+          "centroid_cosine_distance": 0.6769801326595141,
+          "centroid_l2_distance": 0.5198146680730852,
+          "length": 0.15900035070389953,
+          "mean_token_frequency": 0.846855241385385,
+          "median_token_frequency": -0.4239834040450194
+        },
+        "against_detector_preference": {
+          "roc_auc": 0.8912079510703363,
+          "pr_auc": 0.735344504733572,
+          "n_pos": 80,
+          "n_neg": 327,
+          "accuracy": 0.7199017199017199
+        },
+        "against_ground_truth": {
+          "roc_auc": 0.40897319029997165,
+          "pr_auc": 0.4376003097291495,
+          "n_pos": 407,
+          "n_neg": 407,
+          "accuracy": 0.43243243243243246
+        },
+        "detector_prefers_own_fraction": 0.19656019656019655
       },
       "score_delta_fraction_positive": 0.43734643734643736,
       "correlations_with_score_delta": {

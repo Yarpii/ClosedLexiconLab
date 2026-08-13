@@ -15,8 +15,10 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from scipy.stats import pearsonr, spearmanr
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -34,6 +36,11 @@ FEATURE_NAMES = (
     "length", "embedding_norm", "centroid_cosine_distance",
     "centroid_l2_distance", "mean_token_frequency", "median_token_frequency",
 )
+DELTA_FEATURE_NAMES = (
+    "embedding_norm", "centroid_cosine_distance", "centroid_l2_distance",
+    "length", "mean_token_frequency", "median_token_frequency",
+)
+DELTA_FEATURE_INDICES = tuple(FEATURE_NAMES.index(name) for name in DELTA_FEATURE_NAMES)
 
 
 def load_word_split(g: LexiconGraph, path: str | Path) -> dict[str, tuple[int, ...]]:
@@ -128,17 +135,23 @@ def _generator(g: LexiconGraph, train_words: tuple[int, ...], seed: int,
     return CorruptionGenerator(g, sampler, seed=stream_seed)
 
 
-def reconstruct_test_swaps(g: LexiconGraph, train_words: tuple[int, ...],
-                           test_words: tuple[int, ...], seed: int) -> dict[int, tuple[str, ...]]:
+def reconstruct_test_corruptions(
+    g: LexiconGraph, train_words: tuple[int, ...],
+    test_words: tuple[int, ...], seed: int,
+) -> dict[str, dict[int, tuple[str, ...]]]:
     """Replay the exact evaluation call order used by evaluate_corruption_detector."""
     generator = _generator(g, train_words, seed, stream=2)
-    swaps: dict[int, tuple[str, ...]] = {}
+    corruptions: dict[str, dict[int, tuple[str, ...]]] = {}
     for level in CORRUPTION_LEVELS:
+        corruptions[level] = {}
         for word_idx in test_words:
-            corrupted = generator.corrupt(word_idx, level)
-            if level == "definition_swap":
-                swaps[word_idx] = corrupted
-    return swaps
+            corruptions[level][word_idx] = generator.corrupt(word_idx, level)
+    return corruptions
+
+
+def reconstruct_test_swaps(g: LexiconGraph, train_words: tuple[int, ...],
+                           test_words: tuple[int, ...], seed: int) -> dict[int, tuple[str, ...]]:
+    return reconstruct_test_corruptions(g, train_words, test_words, seed)["definition_swap"]
 
 
 def _restricted_train_swaps(g: LexiconGraph, train_words: tuple[int, ...], seed: int) -> dict[int, tuple[str, ...]]:
@@ -156,7 +169,7 @@ def _restricted_train_swaps(g: LexiconGraph, train_words: tuple[int, ...], seed:
 
 def _scores(model: CorruptionDetector, vocab: TextVocab, word_indices: tuple[int, ...],
             token_lists: list[tuple[str, ...]], g: LexiconGraph,
-            device: torch.device) -> np.ndarray:
+            device: torch.device, normalize_definition: bool = False) -> np.ndarray:
     word_ids = torch.tensor(
         [vocab.token_to_idx[g.words[i]] for i in word_indices],
         dtype=torch.long, device=device,
@@ -165,7 +178,67 @@ def _scores(model: CorruptionDetector, vocab: TextVocab, word_indices: tuple[int
         [vocab.encode(t) for t in token_lists], vocab.pad_idx, device=device
     )
     with torch.no_grad():
-        return torch.sigmoid(model(word_ids, padded, lengths)).cpu().numpy()
+        if not normalize_definition:
+            logits = model(word_ids, padded, lengths)
+        else:
+            word_repr = model.token_embedding(word_ids)
+            definition_repr = F.normalize(
+                model.encode_definition(padded, lengths), p=2, dim=-1
+            )
+            combined = torch.cat([
+                word_repr, definition_repr, word_repr * definition_repr
+            ], dim=-1)
+            logits = model.classifier(combined).squeeze(-1)
+        return torch.sigmoid(logits).cpu().numpy()
+
+
+def normalized_inference_rescore(
+    model: CorruptionDetector,
+    vocab: TextVocab,
+    g: LexiconGraph,
+    train_words: tuple[int, ...],
+    test_words: tuple[int, ...],
+    seed: int,
+    device: torch.device,
+    saved_results: dict,
+) -> tuple[dict, dict[str, dict[int, tuple[str, ...]]]]:
+    """Compare frozen-head inference with and without unit-normalized def vectors."""
+    own_tokens = [g.entries[g.words[i]].tokens for i in test_words]
+    corruptions = reconstruct_test_corruptions(g, train_words, test_words, seed)
+    own_raw = _scores(model, vocab, test_words, own_tokens, g, device)
+    own_normalized = _scores(
+        model, vocab, test_words, own_tokens, g, device, normalize_definition=True
+    )
+    levels = {}
+    for level in CORRUPTION_LEVELS:
+        corrupted_tokens = [corruptions[level][i] for i in test_words]
+        corrupted_raw = _scores(model, vocab, test_words, corrupted_tokens, g, device)
+        corrupted_normalized = _scores(
+            model, vocab, test_words, corrupted_tokens, g, device,
+            normalize_definition=True,
+        )
+        labels = [1] * len(test_words) + [0] * len(test_words)
+        raw_metrics = binary_classification_metrics(
+            np.concatenate([own_raw, corrupted_raw]), labels
+        ).to_dict()
+        normalized_metrics = binary_classification_metrics(
+            np.concatenate([own_normalized, corrupted_normalized]), labels
+        ).to_dict()
+        expected = saved_results[level]["classification"]
+        if not math.isclose(raw_metrics["roc_auc"], expected["roc_auc"], abs_tol=1e-6):
+            raise RuntimeError(f"reconstructed {level} examples do not match saved evaluation")
+        levels[level] = {
+            "original": raw_metrics,
+            "l2_normalized_inference": normalized_metrics,
+            "roc_auc_change": normalized_metrics["roc_auc"] - raw_metrics["roc_auc"],
+            "pr_auc_change": normalized_metrics["pr_auc"] - raw_metrics["pr_auc"],
+        }
+    return {
+        "intervention": "L2-normalize mean-pooled definition vector before frozen classifier head",
+        "inference_only": True,
+        "all_original_examples_verified_against_saved_results": True,
+        "levels": levels,
+    }, corruptions
 
 
 def _token_detail(model: CorruptionDetector, vocab: TextVocab, tokens: tuple[str, ...],
@@ -180,6 +253,77 @@ def _token_detail(model: CorruptionDetector, vocab: TextVocab, tokens: tuple[str
         "tokens": list(tokens), "token_embedding_norms": norms,
         "token_train_frequencies": [int(frequencies.get(t, 0)) for t in tokens],
         "after_mean_pool": dict(zip(FEATURE_NAMES, features.tolist())),
+    }
+
+
+def fit_paired_delta_baseline(
+    train_own_features: np.ndarray,
+    train_borrowed_features: np.ndarray,
+    train_own_scores: np.ndarray,
+    train_borrowed_scores: np.ndarray,
+    test_own_features: np.ndarray,
+    test_borrowed_features: np.ndarray,
+    test_own_scores: np.ndarray,
+    test_borrowed_scores: np.ndarray,
+    seed: int,
+) -> dict:
+    """Fit scalar deltas to the frozen detector's pairwise preference.
+
+    Every pair is represented in both orientations.  This is required to compute a
+    meaningful ground-truth ROC-AUC: in the original orientation ``own`` is always
+    correct, so the ground-truth label would otherwise contain only one class.
+    """
+    train_delta = (train_borrowed_features - train_own_features)[:, DELTA_FEATURE_INDICES]
+    test_delta = (test_borrowed_features - test_own_features)[:, DELTA_FEATURE_INDICES]
+    train_prefers_own = (train_own_scores > train_borrowed_scores).astype(int)
+    test_prefers_own = (test_own_scores > test_borrowed_scores).astype(int)
+
+    x_train = np.vstack([train_delta, -train_delta])
+    y_train = np.concatenate([train_prefers_own, 1 - train_prefers_own])
+    baseline = make_pipeline(
+        StandardScaler(),
+        LogisticRegression(random_state=seed, max_iter=1000),  # default C; no tuning
+    )
+    baseline.fit(x_train, y_train)
+
+    # Probability that the first member of the original pair (own) is preferred.
+    own_preference_probability = baseline.predict_proba(test_delta)[:, 1]
+    detector_metrics = binary_classification_metrics(
+        own_preference_probability, test_prefers_own
+    ).to_dict()
+    detector_accuracy = float(accuracy_score(
+        test_prefers_own, own_preference_probability >= 0.5
+    ))
+
+    # Symmetric orientation makes ground-truth ROC-AUC defined without inventing
+    # negatives: own is correct for delta, borrowed is correct for -delta.
+    symmetric_scores = np.concatenate([
+        own_preference_probability,
+        baseline.predict_proba(-test_delta)[:, 1],
+    ])
+    ground_truth_labels = np.asarray([1] * len(test_delta) + [0] * len(test_delta))
+    ground_truth_metrics = binary_classification_metrics(
+        symmetric_scores, ground_truth_labels
+    ).to_dict()
+    ground_truth_accuracy = float(accuracy_score(
+        ground_truth_labels, symmetric_scores >= 0.5
+    ))
+    return {
+        "task": "replicate frozen detector pairwise preference from scalar deltas",
+        "orientation": "symmetric delta and -delta; original-pair accuracy also reported",
+        "regularization": "sklearn LogisticRegression default C=1.0; no tuning",
+        "feature_order": list(DELTA_FEATURE_NAMES),
+        "standardized_coefficients": dict(zip(
+            DELTA_FEATURE_NAMES,
+            baseline.named_steps["logisticregression"].coef_[0].tolist(),
+        )),
+        "against_detector_preference": {
+            **detector_metrics, "accuracy": detector_accuracy,
+        },
+        "against_ground_truth": {
+            **ground_truth_metrics, "accuracy": ground_truth_accuracy,
+        },
+        "detector_prefers_own_fraction": float(np.mean(test_prefers_own)),
     }
 
 
@@ -201,7 +345,13 @@ def diagnose_seed(g: LexiconGraph, vocab: TextVocab, config: dict, seed: int,
 
     test_words = split["test"]
     own_tokens = [g.entries[g.words[i]].tokens for i in test_words]
-    swaps = reconstruct_test_swaps(g, split["train"], test_words, seed)
+    saved_seed_results = json.loads(
+        (Path(config["paths"]["results_dir"]) / f"exp2_seed{seed}.json").read_text(encoding="utf-8")
+    )["results"]
+    normalized_rescore, all_corruptions = normalized_inference_rescore(
+        model, vocab, g, split["train"], test_words, seed, device, saved_seed_results
+    )
+    swaps = all_corruptions["definition_swap"]
     borrowed_tokens = [swaps[i] for i in test_words]
     own_vectors = mean_pool(model, vocab, own_tokens, device)
     borrowed_vectors = mean_pool(model, vocab, borrowed_tokens, device)
@@ -221,10 +371,7 @@ def diagnose_seed(g: LexiconGraph, vocab: TextVocab, config: dict, seed: int,
         np.concatenate([own_scores, borrowed_scores]),
         np.asarray([1] * len(test_words) + [0] * len(test_words)),
     ).to_dict()
-    expected_path = Path(config["paths"]["results_dir"]) / f"exp2_seed{seed}.json"
-    expected = json.loads(expected_path.read_text(encoding="utf-8"))[
-        "results"
-    ]["definition_swap"]["classification"]
+    expected = saved_seed_results["definition_swap"]["classification"]
     # CPU/GPU kernels can differ in their last few floating-point digits.
     if not math.isclose(neural_metrics["roc_auc"], expected["roc_auc"], abs_tol=1e-6):
         raise RuntimeError("reconstructed definition_swap examples do not match saved evaluation")
@@ -246,6 +393,10 @@ def diagnose_seed(g: LexiconGraph, vocab: TextVocab, config: dict, seed: int,
         scalar_features(t, v, centroid, frequencies)
         for t, v in zip(train_borrowed_tokens, train_borrowed_vectors)
     ])
+    train_own_scores = _scores(model, vocab, split["train"], train_tokens, g, device)
+    train_borrowed_scores = _scores(
+        model, vocab, split["train"], train_borrowed_tokens, g, device
+    )
     baseline = make_pipeline(StandardScaler(), LogisticRegression(random_state=seed, max_iter=1000))
     baseline.fit(
         np.vstack([train_own_features, train_borrowed_features]),
@@ -255,6 +406,63 @@ def diagnose_seed(g: LexiconGraph, vocab: TextVocab, config: dict, seed: int,
     baseline_metrics = binary_classification_metrics(
         baseline_scores, [1] * len(test_words) + [0] * len(test_words)
     ).to_dict()
+    paired_delta_baseline = fit_paired_delta_baseline(
+        train_own_features, train_borrowed_features,
+        train_own_scores, train_borrowed_scores,
+        own_features, borrowed_features, own_scores, borrowed_scores, seed,
+    )
+
+    # Repeat the paired control on exactly the same definitions after applying the
+    # intervention to their vectors and frozen-head scores.
+    normalized_train_vectors = train_vectors / np.clip(
+        np.linalg.norm(train_vectors, axis=1, keepdims=True), 1e-12, None
+    )
+    normalized_train_borrowed_vectors = train_borrowed_vectors / np.clip(
+        np.linalg.norm(train_borrowed_vectors, axis=1, keepdims=True), 1e-12, None
+    )
+    normalized_own_vectors = own_vectors / np.clip(
+        np.linalg.norm(own_vectors, axis=1, keepdims=True), 1e-12, None
+    )
+    normalized_borrowed_vectors = borrowed_vectors / np.clip(
+        np.linalg.norm(borrowed_vectors, axis=1, keepdims=True), 1e-12, None
+    )
+    normalized_centroid = compute_centroid(normalized_train_vectors)
+    normalized_train_own_features = np.vstack([
+        scalar_features(t, v, normalized_centroid, frequencies)
+        for t, v in zip(train_tokens, normalized_train_vectors)
+    ])
+    normalized_train_borrowed_features = np.vstack([
+        scalar_features(t, v, normalized_centroid, frequencies)
+        for t, v in zip(train_borrowed_tokens, normalized_train_borrowed_vectors)
+    ])
+    normalized_own_features = np.vstack([
+        scalar_features(t, v, normalized_centroid, frequencies)
+        for t, v in zip(own_tokens, normalized_own_vectors)
+    ])
+    normalized_borrowed_features = np.vstack([
+        scalar_features(t, v, normalized_centroid, frequencies)
+        for t, v in zip(borrowed_tokens, normalized_borrowed_vectors)
+    ])
+    normalized_train_own_scores = _scores(
+        model, vocab, split["train"], train_tokens, g, device, normalize_definition=True
+    )
+    normalized_train_borrowed_scores = _scores(
+        model, vocab, split["train"], train_borrowed_tokens, g, device,
+        normalize_definition=True,
+    )
+    normalized_own_scores = _scores(
+        model, vocab, test_words, own_tokens, g, device, normalize_definition=True
+    )
+    normalized_borrowed_scores = _scores(
+        model, vocab, test_words, borrowed_tokens, g, device,
+        normalize_definition=True,
+    )
+    normalized_paired_delta_baseline = fit_paired_delta_baseline(
+        normalized_train_own_features, normalized_train_borrowed_features,
+        normalized_train_own_scores, normalized_train_borrowed_scores,
+        normalized_own_features, normalized_borrowed_features,
+        normalized_own_scores, normalized_borrowed_scores, seed,
+    )
 
     sample = []
     for word in shared_sample_words:
@@ -292,6 +500,21 @@ def diagnose_seed(g: LexiconGraph, vocab: TextVocab, config: dict, seed: int,
             FEATURE_NAMES,
             baseline.named_steps["logisticregression"].coef_[0].tolist(),
         )),
+        "paired_delta_baseline": paired_delta_baseline,
+        "normalized_inference_rescore": normalized_rescore,
+        "normalized_paired_delta_baseline": normalized_paired_delta_baseline,
+        "per_example_scalar_features": [
+            {
+                "word": g.words[idx],
+                "own": dict(zip(FEATURE_NAMES, own_features[pos].tolist())),
+                "borrowed": dict(zip(FEATURE_NAMES, borrowed_features[pos].tolist())),
+                "borrowed_minus_own": dict(zip(FEATURE_NAMES, deltas[pos].tolist())),
+                "own_probability": float(own_scores[pos]),
+                "borrowed_probability": float(borrowed_scores[pos]),
+                "detector_prefers_own": bool(score_delta[pos] > 0),
+            }
+            for pos, idx in enumerate(test_words)
+        ],
         "sample_before_after_pooling": sample,
     }
 
@@ -321,6 +544,9 @@ def run(config: dict, seeds: list[int], device: torch.device) -> list[dict]:
             "seed": r["seed"],
             "corruption_detector": r["corruption_detector"],
             "scalar_feature_baseline": r["scalar_feature_baseline"],
+            "paired_delta_baseline": r["paired_delta_baseline"],
+            "normalized_inference_rescore": r["normalized_inference_rescore"],
+            "normalized_paired_delta_baseline": r["normalized_paired_delta_baseline"],
             "score_delta_fraction_positive": r["score_delta_fraction_positive"],
             "correlations_with_score_delta": r["correlations_with_score_delta"],
         } for r in outputs],

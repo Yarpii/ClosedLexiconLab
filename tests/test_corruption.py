@@ -1,3 +1,4 @@
+import pytest
 import torch
 
 from data.adapter import load_default_lexicon
@@ -5,6 +6,7 @@ from data.text_vocab import build_text_vocab
 from graph.build import build_graph
 from models.corruption_model import CorruptionDetector, pad_token_batch
 from training.corruption import CORRUPTION_LEVELS, CorruptionGenerator
+from training.corruption_train_loop import pairwise_logistic_loss
 from training.negatives import NegativeSampler
 from training.splits import split_edges
 
@@ -80,3 +82,34 @@ def test_corruption_model_param_count():
     vocab = build_text_vocab(list(g.entries.values()))
     model = CorruptionDetector(vocab, dim=8)
     assert model.n_parameters() > 0
+
+
+def test_bigru_corruption_encoder_forward_and_gradient():
+    g = build_graph(load_default_lexicon())
+    vocab = build_text_vocab(list(g.entries.values()))
+    model = CorruptionDetector(vocab, dim=16, encoder_type="bigru")
+    words = ["act", "state"]
+    word_ids = torch.tensor([vocab.token_to_idx[w] for w in words])
+    padded, lengths = pad_token_batch(
+        [vocab.encode(g.entries[w].tokens) for w in words], vocab.pad_idx
+    )
+    logits = model(word_ids, padded, lengths)
+    logits.sum().backward()
+    assert logits.shape == (2,)
+    assert model.definition_gru.weight_ih_l0.grad is not None
+
+
+def test_pairwise_logistic_loss_prefers_larger_positive_score():
+    positive = torch.tensor([0.0], requires_grad=True)
+    negative = torch.tensor([0.0], requires_grad=True)
+    tied = pairwise_logistic_loss(positive, negative)
+    better = pairwise_logistic_loss(positive + 2.0, negative)
+    tied.backward()
+    assert better < tied
+    assert positive.grad.item() < 0
+    assert negative.grad.item() > 0
+
+
+def test_pairwise_logistic_loss_rejects_shape_mismatch():
+    with pytest.raises(ValueError):
+        pairwise_logistic_loss(torch.zeros(2), torch.zeros(3))

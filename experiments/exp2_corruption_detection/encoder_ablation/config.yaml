@@ -1,0 +1,31 @@
+seeds: [0, 1, 2]
+
+# A0xB0 is reused from Experiment 2. The other three cells share these fixed
+# settings; no cell-specific or test-driven tuning is performed.
+cells:
+  - {name: a0_mean_b0_bce, encoder: mean, objective: bce, reuse_control: true}
+  - {name: a0_mean_b1_pairwise, encoder: mean, objective: pairwise}
+  - {name: a1_bigru_b0_bce, encoder: bigru, objective: bce}
+  - {name: a1_bigru_b1_pairwise, encoder: bigru, objective: pairwise}
+
+model:
+  dim: 32
+  dropout: 0.3
+  lr: 0.02
+  weight_decay: 0.0005
+  max_epochs: 300
+  patience: 40
+  # BiGRU uses hidden_size=16 per direction -> a 32-dimensional final state.
+  # Pairwise objective is softplus(-(score_own-score_corrupted)).
+
+corruption:
+  train_levels: [single_swap, multi_swap, neighbor_swap, definition_swap, structural_hard]
+  eval_levels: [single_swap, multi_swap, neighbor_swap, definition_swap, structural_hard]
+
+paths:
+  splits_dir: data/processed/splits
+  base_results_dir: results/exp2_corruption_detection
+  base_checkpoints_dir: results/checkpoints/exp2_corruption_detection
+  diagnostics_dir: results/exp2_corruption_detection/diagnostics
+  results_dir: results/exp2_corruption_detection/encoder_ablation
+  checkpoints_dir: results/checkpoints/exp2_corruption_detection/encoder_ablation

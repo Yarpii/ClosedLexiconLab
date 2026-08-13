@@ -9,6 +9,7 @@ import logging
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 from data.text_vocab import TextVocab
 from graph.build import LexiconGraph
@@ -18,6 +19,13 @@ from training.metrics import binary_classification_metrics
 from training.utils import EarlyStopping, save_checkpoint
 
 logger = logging.getLogger(__name__)
+
+
+def pairwise_logistic_loss(positive_scores: torch.Tensor, negative_scores: torch.Tensor) -> torch.Tensor:
+    """Stable ``-log(sigmoid(pos-neg))`` ranking loss."""
+    if positive_scores.shape != negative_scores.shape:
+        raise ValueError("positive and negative score tensors must have the same shape")
+    return F.softplus(-(positive_scores - negative_scores)).mean()
 
 
 def _build_examples(
@@ -40,6 +48,21 @@ def _build_examples(
     return word_ids, token_id_lists, labels
 
 
+def _build_pairs(
+    g: LexiconGraph, vocab: TextVocab, words: tuple[int, ...],
+    generator: CorruptionGenerator, levels: tuple[str, ...],
+) -> tuple[list[int], list[list[int]], list[list[int]]]:
+    word_ids, positive_tokens, negative_tokens = [], [], []
+    for widx in words:
+        word = g.words[widx]
+        own = vocab.encode(g.entries[word].tokens)
+        for level in levels:
+            word_ids.append(vocab.token_to_idx[word])
+            positive_tokens.append(own)
+            negative_tokens.append(vocab.encode(generator.corrupt(widx, level)))
+    return word_ids, positive_tokens, negative_tokens
+
+
 def train_corruption_detector(
     model: CorruptionDetector,
     g: LexiconGraph,
@@ -55,7 +78,10 @@ def train_corruption_detector(
     max_epochs: int,
     patience: int,
     checkpoint_path: str,
+    objective: str = "bce",
 ) -> dict:
+    if objective not in {"bce", "pairwise"}:
+        raise ValueError(f"unknown corruption objective: {objective!r}")
     model = model.to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
     loss_fn = nn.BCEWithLogitsLoss()
@@ -75,14 +101,26 @@ def train_corruption_detector(
     for epoch in range(max_epochs):
         final_epoch = epoch
         model.train()
-        tr_word_ids, tr_token_lists, tr_labels = _build_examples(g, vocab, train_words, generator, train_levels)
-        tr_word_t = torch.tensor(tr_word_ids, dtype=torch.long, device=device)
-        tr_padded, tr_lengths = pad_token_batch(tr_token_lists, vocab.pad_idx, device=device)
-        tr_labels_t = torch.tensor(tr_labels, dtype=torch.float32, device=device)
-
         optimizer.zero_grad()
-        logits = model(tr_word_t, tr_padded, tr_lengths)
-        loss = loss_fn(logits, tr_labels_t)
+        if objective == "bce":
+            tr_word_ids, tr_token_lists, tr_labels = _build_examples(
+                g, vocab, train_words, generator, train_levels
+            )
+            tr_word_t = torch.tensor(tr_word_ids, dtype=torch.long, device=device)
+            tr_padded, tr_lengths = pad_token_batch(tr_token_lists, vocab.pad_idx, device=device)
+            tr_labels_t = torch.tensor(tr_labels, dtype=torch.float32, device=device)
+            logits = model(tr_word_t, tr_padded, tr_lengths)
+            loss = loss_fn(logits, tr_labels_t)
+        else:
+            tr_word_ids, tr_pos_lists, tr_neg_lists = _build_pairs(
+                g, vocab, train_words, generator, train_levels
+            )
+            tr_word_t = torch.tensor(tr_word_ids, dtype=torch.long, device=device)
+            pos_padded, pos_lengths = pad_token_batch(tr_pos_lists, vocab.pad_idx, device=device)
+            neg_padded, neg_lengths = pad_token_batch(tr_neg_lists, vocab.pad_idx, device=device)
+            pos_logits = model(tr_word_t, pos_padded, pos_lengths)
+            neg_logits = model(tr_word_t, neg_padded, neg_lengths)
+            loss = pairwise_logistic_loss(pos_logits, neg_logits)
         loss.backward()
         optimizer.step()
 
@@ -107,5 +145,7 @@ def train_corruption_detector(
     return {
         "n_epochs_trained": final_epoch + 1,
         "best_val_roc_auc": stopper.best_score,
+        "objective": objective,
+        "history": history,
         "history_tail": history[-5:],
     }

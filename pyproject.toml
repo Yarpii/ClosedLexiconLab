@@ -26,6 +26,7 @@ packages = [
     "experiments.exp1_link_prediction",
     "experiments.exp2_corruption_detection",
     "experiments.exp2_corruption_detection.diagnostics",
+    "experiments.exp2_corruption_detection.encoder_ablation",
     "experiments.generalization",
     "scripts",
 ]

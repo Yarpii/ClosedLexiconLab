@@ -1,0 +1,203 @@
+{
+  "seed": 2,
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "cells": [
+      {
+        "name": "a0_mean_b0_bce",
+        "encoder": "mean",
+        "objective": "bce",
+        "reuse_control": true
+      },
+      {
+        "name": "a0_mean_b1_pairwise",
+        "encoder": "mean",
+        "objective": "pairwise"
+      },
+      {
+        "name": "a1_bigru_b0_bce",
+        "encoder": "bigru",
+        "objective": "bce"
+      },
+      {
+        "name": "a1_bigru_b1_pairwise",
+        "encoder": "bigru",
+        "objective": "pairwise"
+      }
+    ],
+    "model": {
+      "dim": 32,
+      "dropout": 0.3,
+      "lr": 0.02,
+      "weight_decay": 0.0005,
+      "max_epochs": 300,
+      "patience": 40
+    },
+    "corruption": {
+      "train_levels": [
+        "single_swap",
+        "multi_swap",
+        "neighbor_swap",
+        "definition_swap",
+        "structural_hard"
+      ],
+      "eval_levels": [
+        "single_swap",
+        "multi_swap",
+        "neighbor_swap",
+        "definition_swap",
+        "structural_hard"
+      ]
+    },
+    "paths": {
+      "splits_dir": "data/processed/splits",
+      "base_results_dir": "results/exp2_corruption_detection",
+      "base_checkpoints_dir": "results/checkpoints/exp2_corruption_detection",
+      "diagnostics_dir": "results/exp2_corruption_detection/diagnostics",
+      "results_dir": "results/exp2_corruption_detection/encoder_ablation",
+      "checkpoints_dir": "results/checkpoints/exp2_corruption_detection/encoder_ablation"
+    }
+  },
+  "git_commit": "b54c6eb2aca682212e86f12574e39614ae379538",
+  "timestamp_utc": "2026-08-11T03:29:28.321424+00:00",
+  "cell": {
+    "name": "a1_bigru_b1_pairwise",
+    "encoder": "bigru",
+    "objective": "pairwise"
+  },
+  "reused_existing_control": false,
+  "results": {
+    "single_swap": {
+      "classification": {
+        "roc_auc": 0.5710146152406594,
+        "pr_auc": 0.5701782370197677,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "multi_swap": {
+      "classification": {
+        "roc_auc": 0.8531775018261505,
+        "pr_auc": 0.88563520171884,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "neighbor_swap": {
+      "classification": {
+        "roc_auc": 0.5662394581313499,
+        "pr_auc": 0.5541572631947589,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "definition_swap": {
+      "classification": {
+        "roc_auc": 0.4216445616937018,
+        "pr_auc": 0.4655039920337195,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "structural_hard": {
+      "classification": {
+        "roc_auc": 0.564621579363594,
+        "pr_auc": 0.5534991285838511,
+        "n_pos": 407,
+        "n_neg": 407
+      },
+      "n_words": 407
+    },
+    "pooled_all_levels": {
+      "classification": {
+        "roc_auc": 0.5953395432510911,
+        "pr_auc": 0.5753441000078052,
+        "n_pos": 2035,
+        "n_neg": 2035
+      },
+      "n_words": 407
+    }
+  },
+  "training": {
+    "n_epochs_trained": 51,
+    "best_val_roc_auc": 0.5944672280327113,
+    "objective": "pairwise",
+    "history_tail": [
+      {
+        "epoch": 46,
+        "train_loss": 0.40773269534111023,
+        "val_loss": 0.9843412041664124,
+        "val_roc_auc": 0.5554793855711131
+      },
+      {
+        "epoch": 47,
+        "train_loss": 0.37323617935180664,
+        "val_loss": 0.8957849144935608,
+        "val_roc_auc": 0.5514875391298018
+      },
+      {
+        "epoch": 48,
+        "train_loss": 0.3739997148513794,
+        "val_loss": 0.9327401518821716,
+        "val_roc_auc": 0.5525868135601446
+      },
+      {
+        "epoch": 49,
+        "train_loss": 0.37103405594825745,
+        "val_loss": 1.037705421447754,
+        "val_roc_auc": 0.555366546142833
+      },
+      {
+        "epoch": 50,
+        "train_loss": 0.3800819218158722,
+        "val_loss": 0.9895377159118652,
+        "val_roc_auc": 0.5528755854303672
+      }
+    ]
+  },
+  "param_count": 95489,
+  "paired_delta_baseline": {
+    "task": "replicate frozen detector pairwise preference from scalar deltas",
+    "orientation": "symmetric delta and -delta; original-pair accuracy also reported",
+    "regularization": "sklearn LogisticRegression default C=1.0; no tuning",
+    "feature_order": [
+      "embedding_norm",
+      "centroid_cosine_distance",
+      "centroid_l2_distance",
+      "length",
+      "mean_token_frequency",
+      "median_token_frequency"
+    ],
+    "standardized_coefficients": {
+      "embedding_norm": -10.075251044504748,
+      "centroid_cosine_distance": 3.3197510679592916,
+      "centroid_l2_distance": -1.017486393789734,
+      "length": 0.5789250182015424,
+      "mean_token_frequency": 0.20113643773699724,
+      "median_token_frequency": 0.0176596556567926
+    },
+    "against_detector_preference": {
+      "roc_auc": 0.9958196841539139,
+      "pr_auc": 0.995023670991441,
+      "n_pos": 181,
+      "n_neg": 226,
+      "accuracy": 0.9705159705159705
+    },
+    "against_ground_truth": {
+      "roc_auc": 0.39014422061105114,
+      "pr_auc": 0.4239647127478272,
+      "n_pos": 407,
+      "n_neg": 407,
+      "accuracy": 0.4348894348894349
+    },
+    "detector_prefers_own_fraction": 0.44471744471744473
+  }
+}
